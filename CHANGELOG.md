@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Release archives are built for Linux x86-64 and Linux ARM. macOS archives are
+  no longer built; on macOS, install with `cargo install deloreis --locked`.
+
 ## 0.1.0 — 2026-11-05
 
 - A Sherlock Holmes casebook follows sourced claims through continuity checks,

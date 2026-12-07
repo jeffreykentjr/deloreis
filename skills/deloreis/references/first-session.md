@@ -1,6 +1,6 @@
 # First session
 
-Install the runtime from crates.io or use a Linux x86-64 or macOS ARM release archive:
+Install the runtime from crates.io, or on Linux use a release archive:
 
 ```sh
 cargo install deloreis --locked
