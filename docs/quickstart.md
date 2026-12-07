@@ -6,7 +6,7 @@ Install De Lore Is with Cargo:
 cargo install deloreis --locked
 ```
 
-You can also download a Linux x86-64 or macOS ARM archive from the [releases page](https://github.com/jeffreykentjr/deloreis/releases). Unpack it and put `bin/deloreis` somewhere on your `PATH`. Each archive has a SHA-256 checksum alongside it.
+On Linux, you can also download an archive from the [releases page](https://github.com/jeffreykentjr/deloreis/releases). Unpack it and put `bin/deloreis` somewhere on your `PATH`. Each archive has a SHA-256 checksum alongside it.
 
 If you installed with Cargo, make sure Cargo's binary directory is on your
 `PATH`. You also need an MCP client; these steps use Claude Code.

@@ -48,8 +48,8 @@ keep machine-readable calls available without making them the main story.
 DLI's GitHub Pages site will carry the book, casebook, guides, and browsable
 static wiki. Build and check the site during this work; publish it when the
 release is cut. The release remains on hold until the understanding epic is
-complete. Keep the existing Linux x86-64 and approved-RC-only macOS ARM release
-arrangements.
+complete. Release archives are Linux-only; macOS users install with Cargo
+(DL-0123).
 
 Another agent owns the mesite site and post. This repository supplies a resource
 pack with a brief, source-pinned excerpts and hashes, PNGs, and a blog outline;

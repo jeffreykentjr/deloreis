@@ -429,3 +429,25 @@ write or publish the mesite post.
 
 **Rationale.** A release needs an example and guidance that help people learn
 the tool and use it on their own fiction.
+
+## DL-0123 — Linux-only release archives
+
+*Date: 2026-12-07*
+
+**Attribution:** human.
+
+**Ruling.** The owner directed:
+
+> remove the mac runners for both. and yes, produce installable archives where
+> you can
+
+Supersede the macOS part of DL-0122. No workflow runs on a macOS runner: the
+manual macOS release-candidate workflow and its `macos-rc` environment gate are
+retired, and release validation accepts only Linux targets. Release archives
+are built for `x86_64-unknown-linux-gnu` and `aarch64-unknown-linux-gnu`, each
+on a Linux runner of its own architecture. On macOS, users install with
+`cargo install deloreis --locked`. Published releases keep their existing
+assets.
+
+**Rationale.** macOS runners are billed; Linux runners for both architectures
+are free for a public repository and produce archives users can install.

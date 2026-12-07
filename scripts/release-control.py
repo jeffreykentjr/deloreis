@@ -7,7 +7,6 @@ import re
 import subprocess
 import sys
 import tomllib
-import urllib.request
 
 
 def validate(tag, commit, version, head, tagged, ancestor, release, target):
@@ -15,14 +14,10 @@ def validate(tag, commit, version, head, tagged, ancestor, release, target):
         raise ValueError("commit must be a full SHA")
     stable = f"v{version}"
     rc = re.fullmatch(re.escape(stable) + r"-rc\.[1-9][0-9]*", tag) is not None
-    if target == "x86_64-unknown-linux-gnu":
-        if tag != stable and not rc:
-            raise ValueError("tag must match the workspace version or its RC")
-    elif target == "aarch64-apple-darwin":
-        if not rc:
-            raise ValueError("macOS builds are limited to release candidates")
-    else:
+    if target not in ("x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu"):
         raise ValueError("unsupported release target")
+    if tag != stable and not rc:
+        raise ValueError("tag must match the workspace version or its RC")
     if head != commit or tagged != commit or not ancestor:
         raise ValueError("checkout, tag and main ancestry must match the commit")
     if release.get("tagName") != tag or release.get("isDraft") is not True:
@@ -39,19 +34,6 @@ def validate_published_release(tag, release):
         or not release.get("publishedAt")
     ):
         raise ValueError("crate publication requires the matching stable published release")
-
-
-def validate_macos_environment(environment, owner_id):
-    if environment.get("name") != "macos-rc" or environment.get("can_admins_bypass") is not False:
-        raise ValueError("macos-rc must prevent administrator bypass")
-    for rule in environment.get("protection_rules", []):
-        if rule.get("type") == "required_reviewers":
-            reviewers = rule.get("reviewers", [])
-            if (len(reviewers) == 1
-                and reviewers[0].get("type") == "User"
-                and reviewers[0].get("reviewer", {}).get("id") == owner_id):
-                return
-    raise ValueError("macos-rc must require only the owner's review")
 
 
 def main():
@@ -80,20 +62,6 @@ def main():
         )
     )
     validate(tag, commit, version, head, tagged, ancestor, release, target)
-    if target == "aarch64-apple-darwin":
-        # The repository is public; this read needs no elevated token. Fail
-        # closed before allocating a macOS runner if the gate was removed.
-        repository = os.environ["GITHUB_REPOSITORY"]
-        if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository):
-            raise ValueError("invalid repository name")
-        request = urllib.request.Request(
-            f"https://api.github.com/repos/{repository}/environments/macos-rc",
-            headers={"Accept": "application/vnd.github+json", "User-Agent": "deloreis-release"},
-        )
-        with urllib.request.urlopen(request, timeout=10) as response:
-            environment = json.load(response)
-        validate_macos_environment(environment, 2244907)
-
 
 if __name__ == "__main__":
     try:
