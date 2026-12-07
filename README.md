@@ -71,7 +71,7 @@ story.
 - [Agent guide](skills/deloreis/SKILL.md) — authoring tools and session workflow.
 - [Maintainer guide](AGENTS.md) — working on the project.
 
-Linux x86-64 and macOS ARM archives are available on the [releases page](https://github.com/jeffreykentjr/deloreis/releases). De Lore Is is MIT licensed; see [LICENSE](LICENSE). Issues are welcome. Outside pull requests aren't accepted at the moment; see [CONTRIBUTING.md](CONTRIBUTING.md).
+Linux x86-64 and macOS ARM archives are available on the [releases page](https://github.com/jeffreykentjr/deloreis/releases). De Lore Is is MIT licensed; see [LICENSE](https://github.com/jeffreykentjr/deloreis/blob/main/LICENSE). Issues are welcome. Outside pull requests aren't accepted at the moment; see [CONTRIBUTING.md](https://github.com/jeffreykentjr/deloreis/blob/main/CONTRIBUTING.md).
 
 ## Use with a writing assistant
 
