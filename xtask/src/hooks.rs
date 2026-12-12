@@ -17,7 +17,7 @@ pub fn run_hooks_check() -> Result<()> {
         Ok(())
     } else {
         bail!(
-            "hooks-check: core.hooksPath is '{value}', expected .githooks; run scripts/install-hooks.sh"
+            "hooks-check: core.hooksPath is '{value}', expected .githooks; run python3 scripts/install-hooks.py"
         )
     }
 }

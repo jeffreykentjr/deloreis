@@ -430,7 +430,7 @@ fn execute_step(step: &GateStep) -> Result<i32> {
                 Ok(0)
             } else {
                 eprintln!(
-                    "gate: core.hooksPath is '{}', expected .githooks; run scripts/install-hooks.sh",
+                    "gate: core.hooksPath is '{}', expected .githooks; run python3 scripts/install-hooks.py",
                     value.trim()
                 );
                 Ok(1)

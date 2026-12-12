@@ -1,35 +1,43 @@
-#!/usr/bin/env bash
-# commit-msg — reject commit messages carrying AI-tool authorship markers.
-# Activate with: scripts/install-hooks.sh  (sets core.hooksPath = .githooks)
+#!/usr/bin/env python3
+"""commit-msg: reject commit messages carrying AI-tool authorship markers.
 
-set -euo pipefail
+Activate with ``python3 scripts/install-hooks.py`` (sets core.hooksPath =
+.githooks). Checks run in order and the first match rejects the message:
+a Co-Authored-By line naming a tool, a Claude-Session or session-id trailer,
+"generated with" naming a tool, and the robot emoji. Exit 1 on a match.
+"""
 
-MSG_FILE="$1"
+from __future__ import annotations
 
-fail() {
-  echo "commit-msg: REJECTED — $1" >&2
-  echo "commit-msg: this repo keeps plain commit messages; no AI-authorship trailers." >&2
-  exit 1
-}
+import argparse
+from pathlib import Path
+import re
+import sys
 
-# Co-Authored-By naming an AI tool.
-if grep -qiE '^Co-Authored-By:.*(claude|anthropic|openai|chatgpt|copilot|codex|kiro|gemini|cursor|windsurf|devin|aider|bot)' "$MSG_FILE"; then
-  fail "Co-Authored-By names an AI tool"
-fi
+TOOLS = "claude|anthropic|openai|chatgpt|copilot|codex|kiro|gemini|cursor|windsurf|devin|aider"
+CHECKS = (
+    (re.compile(rf"^Co-Authored-By:.*({TOOLS}|bot)", re.I | re.M), "Co-Authored-By names an AI tool"),
+    (re.compile(r"(Claude-Session:|session_[0-9a-zA-Z]{20,})", re.I), "contains a Claude-Session / session-id trailer"),
+    (re.compile(rf"generated with[^\n]*({TOOLS})", re.I), "'generated with' names an AI tool"),
+    (re.compile("\U0001F916"), "contains the robot emoji"),
+)
 
-# Session/trailer leakage.
-if grep -qiE '(Claude-Session:|session_[0-9a-zA-Z]{20,})' "$MSG_FILE"; then
-  fail "contains a Claude-Session / session-id trailer"
-fi
 
-# "generated with" on a line that also names a marker.
-if grep -qiE 'generated with.*(claude|anthropic|openai|chatgpt|copilot|codex|kiro|gemini|cursor|windsurf|devin|aider)' "$MSG_FILE"; then
-  fail "'generated with' names an AI tool"
-fi
+def reason(message: str) -> str | None:
+    """The first rule the message breaks, or None."""
+    return next((why for pattern, why in CHECKS if pattern.search(message)), None)
 
-# The robot emoji.
-if grep -qF '🤖' "$MSG_FILE"; then
-  fail "contains the robot emoji"
-fi
 
-exit 0
+def main(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("message", type=Path, help="the commit message file git passes")
+    why = reason(parser.parse_args(argv).message.read_text(encoding="utf-8", errors="replace"))
+    if why is None:
+        return 0
+    print(f"commit-msg: REJECTED — {why}", file=sys.stderr)
+    print("commit-msg: this repo keeps plain commit messages; no AI-authorship trailers.", file=sys.stderr)
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

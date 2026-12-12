@@ -47,6 +47,7 @@ jobs:
           tool: nextest,cargo-deny
       - run: python3 scripts/test-publish-crates.py
       - run: python3 scripts/test-release-controls.py
+      - run: python3 scripts/test-repo-scripts.py
       - run: cargo run -p xtask --locked -- gate --ci --receipt out/greengate/ci
 
   docs-oracle:
@@ -88,7 +89,7 @@ jobs:
         with:
           fetch-depth: 0
       - run: >-
-          scripts/no-ai-authorship.sh
+          python3 scripts/no-ai-authorship.py
           "${{ github.event_name }}"
           "${{ github.event.pull_request.base.sha }}"
           "${{ github.event.pull_request.head.sha }}"
