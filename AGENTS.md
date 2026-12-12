@@ -89,8 +89,8 @@ Discipline (`decisions.md` DL-0011):
 - **Plain git is fine.** Commit with ordinary `git add <file…>` + `git commit`.
   Run the check that matches your blast radius before pushing — docs-only
   changes want `cargo xtask docs-oracle` and `cargo xtask authority`; code
-  changes want the gate. `scripts/safe-commit.sh`, `scripts/greengate.sh`, and
-  `scripts/ci-wait.sh` remain available as the belt-and-suspenders path for
+  changes want the gate. `scripts/safe-commit.py`, `scripts/greengate.py`, and
+  `scripts/ci-wait.py` remain available as the belt-and-suspenders path for
   risky or multi-agent-contended moments, not as a mandatory ritual.
 - **Never `git add -A`, `git add .`, or `git commit -a`.** Another agent's staged
   work rides along into your commit. Stage by explicit filename only. Leave the
@@ -106,7 +106,7 @@ Discipline (`decisions.md` DL-0011):
   (gitignored) — not as `~/dli-*` siblings.
 - **Each worktree builds into its own `target/`.** Never point
   `CARGO_TARGET_DIR` at a shared or home-level dir (`~/tg-*`); no test needs a
-  short target path. `scripts/greengate.sh` keeps its own cache dir.
+  short target path. `scripts/greengate.py` keeps its own cache dir.
 - The workspace profiles keep dev/test debug info to line tables; set
   `CARGO_PROFILE_DEV_DEBUG=2` for a debugger session.
 - **After merge or abandon:** `cargo clean` in the worktree, then

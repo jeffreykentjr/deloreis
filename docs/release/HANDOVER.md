@@ -39,7 +39,7 @@ tracking issue is labelled `release-1`, and each task below has its own issue.
 - **Stage by explicit filename.** Never use `git add -A`, `git add .` or
   `commit -a`. No AI co-author trailers; the `.githooks/commit-msg` hook
   rejects them. The CI `no-ai-authorship` lane
-  (`scripts/no-ai-authorship.sh:34`) also fails any commit message that
+  (`scripts/no-ai-authorship.py:20`) also fails any commit message that
   contains a standalone `ai` or `llm`, or a tool name such as `claude`,
   `codex` or `gpt-4`. Write "benchmark-era", not "LLM benchmark", and keep
   squash-merge bodies clean too.
