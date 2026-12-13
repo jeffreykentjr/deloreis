@@ -95,6 +95,11 @@ Discipline (`decisions.md` DL-0011):
 - **Never `git add -A`, `git add .`, or `git commit -a`.** Another agent's staged
   work rides along into your commit. Stage by explicit filename only. Leave the
   staging area empty when you finish.
+- **No shell scripts.** `tools/bin/ai-markers shell` (in the `no-ai-authorship`
+  CI job, against the base branch) fails on any tracked shell file not in
+  `tools/shell-allowlist.txt`, which is empty and, with
+  `tools/shell-allowlist.baseline`, only shrinks. `tools/bin/ai-markers` is the
+  pinned ai-markers release, locked by `tools/bin/ai-markers.sha256`.
 - **A red main is a drop-everything event.** Whoever pushed it (or first sees it)
   fixes forward or reverts within one cycle. No new work lands on red main.
 - **Plain commit messages. No AI `Co-Authored-By` trailers** — hook-enforced via

@@ -95,3 +95,10 @@ jobs:
           "${{ github.event.pull_request.head.sha }}"
           "${{ github.event.before }}"
           "${{ github.sha }}"
+      - name: Shell ratchet
+        # tools/bin/ai-markers is the pinned ai-markers release; the lock checks it first.
+        env:
+          BASE_REF: ${{ github.base_ref || 'main' }}
+        run: |
+          (cd tools/bin && sha256sum --quiet -c ai-markers.sha256)
+          tools/bin/ai-markers shell --base "origin/$BASE_REF"
