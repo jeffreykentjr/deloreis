@@ -1,0 +1,40 @@
+{
+  "fixture": "golden/author-record-decision-v1",
+  "note": "Contract 1.9 author.record_decision: record a baseline ratified (supporting) decision on the workspace branch. Writes a `ratify` carriage for `d-record-1` and grows the commit's known-decision list, so a later fact citing it reads certain — the wire way to reach certainty, no `.dli ratify` and no `fixture-authority` flip (DL-0083). Recording a fresh decision is clean and advances the branch to a new commit.",
+  "precondition": [
+    {
+      "dli": "2.0.0",
+      "id": "pre-1",
+      "op": "author.open",
+      "params": {
+        "scope": "storybook"
+      }
+    }
+  ],
+  "project": true,
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "rendered": [],
+          "root_hash": "sha256:c9a9b191a2e1555cef7f2075c56307a1cd59c0abfd293edb3114159d56634b15",
+          "workspace_digest": "jcs:sha256:8d10d48012bcedc2a376b3a1bda2979ffa39455c5caf5083707091cb6a32e503"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.record_decision",
+        "params": {
+          "decision": "d-record-1",
+          "workspace": "ws-1"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

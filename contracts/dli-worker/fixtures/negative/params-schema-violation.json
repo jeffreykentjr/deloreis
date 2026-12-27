@@ -1,0 +1,16 @@
+{
+  "fixture": "negative/params-schema-violation",
+  "version": 1,
+  "note": "dli.check requires `document`; params omit it and add an unknown field.",
+  "send": {
+    "dli": "2.0.0",
+    "id": "1",
+    "op": "dli.check",
+    "params": {
+      "documnet": "storybook"
+    }
+  },
+  "expect_error": {
+    "code": "schema-violation"
+  }
+}

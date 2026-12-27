@@ -1,0 +1,46 @@
+{
+  "fixture": "negative/corpus-import-mislabelled-claim-id",
+  "version": 1,
+  "note": "Corpus import rejects a claim identifier that does not match the supplied fact content.",
+  "project": true,
+  "send": {
+    "dli": "2.0.0",
+    "id": "1",
+    "op": "dli.corpus.import",
+    "params": {
+      "document": "corpus",
+      "mode": "append",
+      "interner": [
+        "d-1"
+      ],
+      "decisions": [
+        "d-1"
+      ],
+      "objects": [
+        {
+          "schema_version": 3,
+          "authority": null,
+          "claim_id": "sha256:e64d705bc4ddb6c196bc1beef383cb66c07df4edf1078e9e464b5b41664c53d4",
+          "atom": {
+            "pred": "person",
+            "args": [
+              "rowan"
+            ]
+          },
+          "support": {
+            "monomials": []
+          },
+          "defeaters": {
+            "monomials": []
+          },
+          "conditions": [],
+          "grade": "asserted",
+          "expert_body": null
+        }
+      ]
+    }
+  },
+  "expect_error": {
+    "code": "schema-violation"
+  }
+}

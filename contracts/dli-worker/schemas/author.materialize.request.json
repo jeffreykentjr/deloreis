@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AuthorMaterializeParams",
+  "description": "`author.materialize` params.",
+  "type": "object",
+  "properties": {
+    "decision": {
+      "description": "When committing staged facts to a lorestore, record this defeasible\ndecision and stamp previously uncited facts `Ratified` under it.\nExisting citations and declaration objects are preserved.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rendered": {
+      "description": "For a lorestore-backed workspace, opt into the `.dli` rendering in the\nresult. Committed fact objects are returned as JSON by default. A\nworkspace without a lorestore returns rendered lines when a renderer is\navailable and otherwise refuses.",
+      "type": "boolean",
+      "default": false
+    },
+    "workspace": {
+      "description": "The workspace id.",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "workspace"
+  ]
+}

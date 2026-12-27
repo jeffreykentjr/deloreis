@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ExportRunParams",
+  "description": "`dli.export.run` params.",
+  "type": "object",
+  "properties": {
+    "as_of": {
+      "description": "Optional era or event at which to project temporal states.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "document": {
+      "description": "The document id.",
+      "type": "string"
+    },
+    "profile": {
+      "description": "The export profile.",
+      "$ref": "#/$defs/ExportProfile"
+    },
+    "profile_name": {
+      "description": "Optional qualified profile name from the caller project's catalog.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "document",
+    "profile"
+  ],
+  "$defs": {
+    "ExportProfile": {
+      "description": "The export target.",
+      "oneOf": [
+        {
+          "description": "A context pack for downstream generation.",
+          "type": "string",
+          "const": "context-pack"
+        },
+        {
+          "description": "Articy-shaped video-game JSON.",
+          "type": "string",
+          "const": "articy"
+        },
+        {
+          "description": "Producer-facing flat CSV.",
+          "type": "string",
+          "const": "csv"
+        },
+        {
+          "description": "A static Markdown wiki bundle.",
+          "type": "string",
+          "const": "static-wiki"
+        }
+      ]
+    }
+  }
+}

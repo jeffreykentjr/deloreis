@@ -1,0 +1,56 @@
+{
+  "fixture": "golden/author-predicates-v1",
+  "note": "Contract 1.9 predicate census: author.predicates lists the distinct predicates present in the staged world (base + staged), each with its observed arity and whether it was DECLARED functional or inertial. Over the base storybook scope with nothing staged, the census is the two base predicates (era, marker), all flags false, anchored to the workspace digest.",
+  "precondition": [
+    {
+      "dli": "2.0.0",
+      "id": "pre-1",
+      "op": "author.open",
+      "params": {
+        "scope": "storybook"
+      }
+    }
+  ],
+  "project": true,
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "predicates": [
+            {
+              "arity": 1,
+              "functional": false,
+              "inertial": false,
+              "pred": "era"
+            },
+            {
+              "arity": 2,
+              "functional": false,
+              "inertial": false,
+              "pred": "marker"
+            },
+            {
+              "arity": 1,
+              "functional": false,
+              "inertial": false,
+              "pred": "thing"
+            }
+          ],
+          "root_hash": "jcs:sha256:856e17b42d08edacfd6db1799f5654e40e5868eed953a6b87a62787cbd4701ef"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.predicates",
+        "params": {
+          "workspace": "ws-1"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

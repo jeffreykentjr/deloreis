@@ -1,0 +1,50 @@
+{
+  "fixture": "golden/author-entity-candidates-declared-v1",
+  "note": "Contract 1.11 coreference candidates: author.entity_candidates filters the staged world to declared entities before ranking. Over the storybook scope, surface 'baseline' has no declared-entity match; the era first-tides is returned at distance 8. limit bounds the count; the engine caps it.",
+  "precondition": [
+    {
+      "dli": "2.0.0",
+      "id": "pre-1",
+      "op": "author.open",
+      "params": {
+        "scope": "storybook"
+      }
+    }
+  ],
+  "project": true,
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "candidates": [
+            {
+              "distance": 8,
+              "name": "first-tides",
+              "sort": "era"
+            },
+            {
+              "distance": 8,
+              "name": "witness",
+              "sort": "thing"
+            }
+          ],
+          "root_hash": "jcs:sha256:856e17b42d08edacfd6db1799f5654e40e5868eed953a6b87a62787cbd4701ef"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.entity_candidates",
+        "params": {
+          "limit": 5,
+          "surface": "baseline",
+          "workspace": "ws-1"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

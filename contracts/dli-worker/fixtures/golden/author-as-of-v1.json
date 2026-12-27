@@ -1,0 +1,186 @@
+{
+  "fixture": "golden/author-as-of-v1",
+  "note": "Contract 1.9 author.as_of: the inertia-aware point read. A predicate declared inertial, `status`, holds `commons` since `the-crossing` and `enclosed` since `the-reclaiming` (the-crossing before the-reclaiming); at `the-reclaiming` the value is `enclosed`, unbounded (no later certain defeater).",
+  "precondition": [
+    {
+      "dli": "2.0.0",
+      "id": "pre-1",
+      "op": "author.open",
+      "params": {
+        "scope": "storybook"
+      }
+    },
+    {
+      "dli": "2.0.0",
+      "id": "pre-2",
+      "op": "author.add_entity",
+      "params": {
+        "id": "lyra",
+        "kind": "person",
+        "name": "Lyra",
+        "provenance": {
+          "decisions": [
+            "d-1"
+          ],
+          "kind": "cited",
+          "state": "ratified"
+        },
+        "workspace": "ws-1"
+      }
+    },
+    {
+      "dli": "2.0.0",
+      "id": "pre-3",
+      "op": "author.add_event",
+      "params": {
+        "era": "first-tides",
+        "id": "the-crossing",
+        "provenance": {
+          "decisions": [
+            "d-1"
+          ],
+          "kind": "cited",
+          "state": "ratified"
+        },
+        "workspace": "ws-1"
+      }
+    },
+    {
+      "dli": "2.0.0",
+      "id": "pre-4",
+      "op": "author.add_event",
+      "params": {
+        "era": "first-tides",
+        "id": "the-reclaiming",
+        "provenance": {
+          "decisions": [
+            "d-1"
+          ],
+          "kind": "cited",
+          "state": "ratified"
+        },
+        "workspace": "ws-1"
+      }
+    },
+    {
+      "dli": "2.0.0",
+      "id": "pre-5",
+      "op": "author.add_before",
+      "params": {
+        "earlier": "the-crossing",
+        "later": "the-reclaiming",
+        "provenance": {
+          "decisions": [
+            "d-1"
+          ],
+          "kind": "cited",
+          "state": "ratified"
+        },
+        "workspace": "ws-1"
+      }
+    },
+    {
+      "dli": "2.0.0",
+      "id": "pre-6",
+      "op": "author.declare_inertial",
+      "params": {
+        "pred": "status",
+        "provenance": {
+          "decisions": [
+            "d-1"
+          ],
+          "kind": "cited",
+          "state": "ratified"
+        },
+        "workspace": "ws-1"
+      }
+    },
+    {
+      "dli": "2.0.0",
+      "id": "pre-7",
+      "op": "author.add_state",
+      "params": {
+        "id": "lyra.status",
+        "provenance": {
+          "decisions": [
+            "d-1"
+          ],
+          "kind": "cited",
+          "state": "ratified"
+        },
+        "time": {
+          "kind": "since",
+          "point": "the-crossing"
+        },
+        "value": "commons",
+        "workspace": "ws-1"
+      }
+    },
+    {
+      "dli": "2.0.0",
+      "id": "pre-8",
+      "op": "author.add_state",
+      "params": {
+        "id": "lyra.status",
+        "provenance": {
+          "decisions": [
+            "d-1"
+          ],
+          "kind": "cited",
+          "state": "ratified"
+        },
+        "time": {
+          "kind": "since",
+          "point": "the-reclaiming"
+        },
+        "value": "enclosed",
+        "workspace": "ws-1"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "at": "the-reclaiming",
+          "capping": true,
+          "contested": false,
+          "holdings": [
+            {
+              "citations": [
+                "d-1"
+              ],
+              "projection": "holds-certainly",
+              "since": "the-reclaiming",
+              "support": "certain",
+              "temporal": "covers",
+              "value": "enclosed"
+            }
+          ],
+          "inertial": true,
+          "inertial_citations": [
+            "d-1"
+          ],
+          "pred": "status",
+          "root_hash": "jcs:sha256:7f72655443865854a2359f96edf3931dd80b29244472e8051fc85359aea079a3",
+          "subject": "lyra"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.as_of",
+        "params": {
+          "at": "the-reclaiming",
+          "pred": "status",
+          "subject": "lyra",
+          "workspace": "ws-1"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

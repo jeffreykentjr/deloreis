@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CorpusExportParams",
+  "description": "`dli.corpus.export` params.",
+  "type": "object",
+  "properties": {
+    "at": {
+      "description": "The store commit to export at. Defaults to the served head.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "document": {
+      "description": "The logical document to export.",
+      "type": "string"
+    },
+    "format": {
+      "description": "The emission form.",
+      "$ref": "#/$defs/CorpusExportFormat",
+      "default": "objects"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "document"
+  ],
+  "$defs": {
+    "CorpusExportFormat": {
+      "description": "The form an export emits.",
+      "oneOf": [
+        {
+          "description": "The folded facts, plus historical attack carriers required for replay.",
+          "type": "string",
+          "const": "objects"
+        },
+        {
+          "description": "The `.dli` rendering. Syntax builds only; elsewhere a loud refusal.",
+          "type": "string",
+          "const": "rendered"
+        },
+        {
+          "description": "Live fact objects grouped by predicate, with the interner, decisions,\nand conditional attacks needed to interpret their support. Dead facts\nremain available in the ordinary object export and store history.",
+          "type": "string",
+          "const": "canon"
+        }
+      ]
+    }
+  }
+}

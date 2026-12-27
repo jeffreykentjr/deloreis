@@ -1,0 +1,75 @@
+{
+  "fixture": "golden/query-support-v1",
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "root_hash": "world:sha256:f481cce16ec748aa86efb2a18417fe377d5daa108c625adb4dac46db7092053a",
+          "rows": [
+            {
+              "atom": "adjacent(camelot, the-lake)",
+              "bindings": {},
+              "citations": [
+                "D-0001"
+              ],
+              "grade": "asserted",
+              "rendered": "certain  adjacent(camelot, the-lake)  (asserted)",
+              "root_hash": "world:sha256:f481cce16ec748aa86efb2a18417fe377d5daa108c625adb4dac46db7092053a",
+              "status": "certain",
+              "support": {
+                "monomials": [
+                  [
+                    "+0"
+                  ]
+                ]
+              },
+              "valuation": [
+                {
+                  "atom": "D-0001",
+                  "value": true
+                },
+                {
+                  "atom": "D-0002",
+                  "value": true
+                }
+              ]
+            }
+          ],
+          "valuation": [
+            {
+              "atom": "D-0001",
+              "value": true
+            },
+            {
+              "atom": "D-0002",
+              "value": true
+            }
+          ]
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "dli.query",
+        "params": {
+          "document": "camelot",
+          "goal_atom": {
+            "args": [
+              {
+                "Sym": "camelot"
+              },
+              {
+                "Sym": "the-lake"
+              }
+            ],
+            "pred": "adjacent"
+          }
+        }
+      }
+    }
+  ],
+  "version": 1
+}

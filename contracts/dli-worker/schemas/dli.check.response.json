@@ -1,0 +1,511 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CheckResult",
+  "description": "`dli.check` result.",
+  "type": "object",
+  "properties": {
+    "findings": {
+      "description": "World and attestation findings, if any.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/CheckFinding"
+      }
+    },
+    "grade": {
+      "description": "The weakest procedure grade used by the complete check.",
+      "$ref": "#/$defs/Grade"
+    },
+    "ok": {
+      "description": "Whether the document has no blocking error or attestation outcome.\nAdvisory findings may be present when this is true.",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "ok",
+    "grade",
+    "findings"
+  ],
+  "$defs": {
+    "AttestationAnswer": {
+      "description": "The closed bounded answer accepted by new attestation records.",
+      "oneOf": [
+        {
+          "description": "The model affirms the bounded proposition.",
+          "type": "string",
+          "const": "yes"
+        },
+        {
+          "description": "The model rejects the bounded proposition.",
+          "type": "string",
+          "const": "no"
+        }
+      ]
+    },
+    "AttestationErrorSeverity": {
+      "description": "The only severity carried by a blocking attestation outcome.",
+      "oneOf": [
+        {
+          "description": "The outcome blocks the document verdict.",
+          "type": "string",
+          "const": "error"
+        }
+      ]
+    },
+    "AttestationFailCode": {
+      "description": "The singleton code serialized by an attestation failure.",
+      "oneOf": [
+        {
+          "description": "`attest.fail`.",
+          "type": "string",
+          "const": "attest.fail"
+        }
+      ]
+    },
+    "AttestationMissingCode": {
+      "description": "The singleton code serialized by a missing attestation.",
+      "oneOf": [
+        {
+          "description": "`attest.missing`.",
+          "type": "string",
+          "const": "attest.missing"
+        }
+      ]
+    },
+    "AttestationPassCode": {
+      "description": "The singleton code serialized by an attestation pass.",
+      "oneOf": [
+        {
+          "description": "`attest.pass`.",
+          "type": "string",
+          "const": "attest.pass"
+        }
+      ]
+    },
+    "AttestationStaleCode": {
+      "description": "The singleton code serialized by a stale attestation.",
+      "oneOf": [
+        {
+          "description": "`attest.stale`.",
+          "type": "string",
+          "const": "attest.stale"
+        }
+      ]
+    },
+    "AttestedProcedureGrade": {
+      "description": "The only grade carried by a current model judgment.",
+      "oneOf": [
+        {
+          "description": "The procedure consumed a stored model judgment.",
+          "type": "string",
+          "const": "attested"
+        }
+      ]
+    },
+    "CheckFinding": {
+      "description": "A document-wide check finding without flattening domain-specific evidence.",
+      "oneOf": [
+        {
+          "description": "A world/compiler finding.",
+          "type": "object",
+          "properties": {
+            "domain": {
+              "type": "string",
+              "const": "world"
+            }
+          },
+          "$ref": "#/$defs/Finding",
+          "required": [
+            "domain"
+          ]
+        },
+        {
+          "description": "A durable attestation dependency and its pass/fail state.",
+          "type": "object",
+          "properties": {
+            "domain": {
+              "type": "string",
+              "const": "attestation"
+            }
+          },
+          "oneOf": [
+            {
+              "description": "A current affirmative answer.",
+              "type": "object",
+              "properties": {
+                "code": {
+                  "description": "Stable code, fixed to `attest.pass`.",
+                  "$ref": "#/$defs/AttestationPassCode"
+                },
+                "current_fingerprint": {
+                  "description": "Fingerprint recomputed from the current compiled world.",
+                  "$ref": "#/$defs/ContentHash"
+                },
+                "grade": {
+                  "description": "Procedure grade, fixed to `attested`.",
+                  "$ref": "#/$defs/AttestedProcedureGrade"
+                },
+                "message": {
+                  "description": "Domain-spoken rendering.",
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string",
+                  "const": "pass"
+                },
+                "previous_answer": {
+                  "description": "The previous bounded answer, when the head supersedes a typed record.",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/AttestationAnswer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "question": {
+                  "description": "The configured bounded question.",
+                  "$ref": "#/$defs/Question"
+                },
+                "record_id": {
+                  "description": "Identity of the stored head record.",
+                  "type": "string"
+                },
+                "stored_fingerprint": {
+                  "description": "Fingerprint captured by the stored head.",
+                  "$ref": "#/$defs/ContentHash"
+                },
+                "supersedes": {
+                  "description": "Identity of the record superseded by the head, when one exists.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "outcome",
+                "code",
+                "grade",
+                "message",
+                "question",
+                "record_id",
+                "stored_fingerprint",
+                "current_fingerprint"
+              ]
+            },
+            {
+              "description": "A current negative answer.",
+              "type": "object",
+              "properties": {
+                "code": {
+                  "description": "Stable code, fixed to `attest.fail`.",
+                  "$ref": "#/$defs/AttestationFailCode"
+                },
+                "current_fingerprint": {
+                  "description": "Fingerprint recomputed from the current compiled world.",
+                  "$ref": "#/$defs/ContentHash"
+                },
+                "grade": {
+                  "description": "Procedure grade, fixed to `attested`.",
+                  "$ref": "#/$defs/AttestedProcedureGrade"
+                },
+                "message": {
+                  "description": "Domain-spoken rendering.",
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string",
+                  "const": "fail"
+                },
+                "previous_answer": {
+                  "description": "The previous bounded answer, when the head supersedes a typed record.",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/AttestationAnswer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "question": {
+                  "description": "The configured bounded question.",
+                  "$ref": "#/$defs/Question"
+                },
+                "record_id": {
+                  "description": "Identity of the stored head record.",
+                  "type": "string"
+                },
+                "severity": {
+                  "description": "Blocking severity, fixed to `error`.",
+                  "$ref": "#/$defs/AttestationErrorSeverity"
+                },
+                "stored_fingerprint": {
+                  "description": "Fingerprint captured by the stored head.",
+                  "$ref": "#/$defs/ContentHash"
+                },
+                "supersedes": {
+                  "description": "Identity of the record superseded by the head, when one exists.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "outcome",
+                "code",
+                "severity",
+                "grade",
+                "message",
+                "question",
+                "record_id",
+                "stored_fingerprint",
+                "current_fingerprint"
+              ]
+            },
+            {
+              "description": "No answer has been committed.",
+              "type": "object",
+              "properties": {
+                "code": {
+                  "description": "Stable code, fixed to `attest.missing`.",
+                  "$ref": "#/$defs/AttestationMissingCode"
+                },
+                "current_fingerprint": {
+                  "description": "Fingerprint recomputed from the current compiled world.",
+                  "$ref": "#/$defs/ContentHash"
+                },
+                "grade": {
+                  "description": "Procedure grade, fixed to `checked`.",
+                  "$ref": "#/$defs/CheckedProcedureGrade"
+                },
+                "message": {
+                  "description": "Domain-spoken rendering.",
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string",
+                  "const": "missing"
+                },
+                "question": {
+                  "description": "The configured bounded question.",
+                  "$ref": "#/$defs/Question"
+                },
+                "severity": {
+                  "description": "Blocking severity, fixed to `error`.",
+                  "$ref": "#/$defs/AttestationErrorSeverity"
+                }
+              },
+              "required": [
+                "outcome",
+                "code",
+                "severity",
+                "grade",
+                "message",
+                "question",
+                "current_fingerprint"
+              ]
+            },
+            {
+              "description": "The committed answer is not current.",
+              "type": "object",
+              "properties": {
+                "code": {
+                  "description": "Stable code, fixed to `attest.stale`.",
+                  "$ref": "#/$defs/AttestationStaleCode"
+                },
+                "current_fingerprint": {
+                  "description": "Fingerprint recomputed from the current compiled world.",
+                  "$ref": "#/$defs/ContentHash"
+                },
+                "grade": {
+                  "description": "Procedure grade, fixed to `checked`.",
+                  "$ref": "#/$defs/CheckedProcedureGrade"
+                },
+                "message": {
+                  "description": "Domain-spoken rendering.",
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string",
+                  "const": "stale"
+                },
+                "previous_answer": {
+                  "description": "The previous bounded answer, when the head supersedes a typed record.",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/AttestationAnswer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "question": {
+                  "description": "The configured bounded question.",
+                  "$ref": "#/$defs/Question"
+                },
+                "record_id": {
+                  "description": "Identity of the stored head record.",
+                  "type": "string"
+                },
+                "severity": {
+                  "description": "Blocking severity, fixed to `error`.",
+                  "$ref": "#/$defs/AttestationErrorSeverity"
+                },
+                "stored_fingerprint": {
+                  "description": "Fingerprint captured by the stored head.",
+                  "$ref": "#/$defs/ContentHash"
+                },
+                "supersedes": {
+                  "description": "Identity of the record superseded by the head, when one exists.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "outcome",
+                "code",
+                "severity",
+                "grade",
+                "message",
+                "question",
+                "record_id",
+                "stored_fingerprint",
+                "current_fingerprint"
+              ]
+            }
+          ],
+          "required": [
+            "domain"
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "CheckedProcedureGrade": {
+      "description": "The only grade carried by deterministic absence or staleness detection.",
+      "oneOf": [
+        {
+          "description": "The procedure re-derived the outcome exactly.",
+          "type": "string",
+          "const": "checked"
+        }
+      ]
+    },
+    "ContentHash": {
+      "description": "A content fingerprint of what an attestation judged.\n\nRendered as `fnv1a64:<hex>`. This is the kernel's *staleness* fingerprint —\na deterministic, offline digest recomputed by [`crate::sweep`] and compared\nfor change detection. Subject fingerprints cover fact content, standing,\nand resolved support; [`fingerprint_facts`] remains the atom-only primitive\nfor callers that explicitly need that projection. It needs no cryptographic\nstrength because the application that writes the store is trusted and the threat\nis accidental drift, not adversarial collision. It is deliberately distinct\nfrom the caller-supplied `sha256:` hashes carried in\n[`Attestation::rationale_hash`] and [`PromptRef::hash`].",
+      "type": "string"
+    },
+    "Finding": {
+      "description": "A single finding attached to a result: a coded, graded observation with an\noptional machine-applicable repair.",
+      "type": "object",
+      "properties": {
+        "citations": {
+          "description": "Supporting citations.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "code": {
+          "description": "A stable finding code.",
+          "type": "string"
+        },
+        "data": {
+          "description": "Structured details for finding classes that provide them. Consumers can\nuse these fields without parsing [`message`](Finding::message). Omitted\nwhen the finding has no structured payload."
+        },
+        "grade": {
+          "description": "The grade at which the finding is asserted.",
+          "$ref": "#/$defs/Grade"
+        },
+        "message": {
+          "description": "A human-readable message. Serialized with every control, bidi, and\nzero-width character escaped (DL-0061): this message is the LS-5 review\nsurface a reviewer reads, and caller-supplied text (ids, values) is\n`format!`-ed into it — the escape is what stops a newline in a caller id\nfrom forging a second line, exactly as the render channel escapes the\n`.dli` diff (DM-4). See the `serialize_message` function.",
+          "type": "string"
+        },
+        "repair": {
+          "description": "An optional structured repair suggestion."
+        },
+        "severity": {
+          "description": "The severity, which gates materialization.",
+          "$ref": "#/$defs/Severity"
+        }
+      },
+      "required": [
+        "severity",
+        "code",
+        "message",
+        "grade"
+      ]
+    },
+    "Grade": {
+      "description": "How strongly a claim is known, weakest to strongest.\n\nThe derived `Ord` is the semantics: `Asserted < Attested < Tested <\nChecked`. A claim's grade can only rise as evidence accumulates.\n\nThe grade axis measures the *recheckability of the establishing procedure*,\nnot the authority of the speaker (`docs/spec/07-verdicts-and-llm-boundary.md`\n§1). `Asserted` is the strongest word and the weakest evidence: authorial\nfiat grades below a model's opinion because there is nothing to re-run — not\nbecause the author is outranked. Authority lives in the valuation layer; the\nlattice ranks evidence, the ledger ranks authority (charter koan 6).",
+      "oneOf": [
+        {
+          "description": "Grounded in will; there is nothing to re-run — author's word.",
+          "type": "string",
+          "const": "asserted"
+        },
+        {
+          "description": "A stored model judgment: re-posable and contestable, not re-derivable.",
+          "type": "string",
+          "const": "attested"
+        },
+        {
+          "description": "Re-derives statistically — a battery over a committed spec and seed.",
+          "type": "string",
+          "const": "tested"
+        },
+        {
+          "description": "Re-derives exactly — anyone re-runs it and gets the same result.",
+          "type": "string",
+          "const": "checked"
+        }
+      ]
+    },
+    "Question": {
+      "description": "The bounded question an attestation answers — a claim with a fact-of-the-\nmatter *outside* the repo (a dialect's real basis, homophone plausibility,\ntone-fit), exactly the kind of question to spend model time and zero author\ntime on.",
+      "type": "object",
+      "properties": {
+        "atom": {
+          "description": "The rendered atom under judgment, e.g. `name-basis(linet, welsh-common-given)`.",
+          "type": "string"
+        },
+        "kind": {
+          "description": "The question class, e.g. `dialect-real-basis`.",
+          "type": "string"
+        },
+        "subject": {
+          "description": "The world entity whose current content decides staleness, e.g. `linet`.\nThe staleness anchor: when the world's facts about this subject change,\nthe attestation goes stale and joins the re-attestation queue.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "atom",
+        "subject"
+      ]
+    },
+    "Severity": {
+      "description": "A finding's severity. Orthogonal to grade (evidence strength): severity gates\n`author.materialize` — an `error` blocks it, a `warn` passes.",
+      "oneOf": [
+        {
+          "description": "Blocks `author.materialize`.",
+          "type": "string",
+          "const": "error"
+        },
+        {
+          "description": "Advisory; does not block materialization.",
+          "type": "string",
+          "const": "warn"
+        }
+      ]
+    }
+  }
+}

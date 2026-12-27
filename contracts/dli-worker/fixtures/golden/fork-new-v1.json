@@ -1,0 +1,24 @@
+{
+  "fixture": "golden/fork-new-v1",
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "fork": "fork-1"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "dli.fork.new",
+        "params": {
+          "document": "camelot"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

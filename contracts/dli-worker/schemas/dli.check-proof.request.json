@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CheckProofParams",
+  "description": "`dli.check-proof` params.",
+  "type": "object",
+  "properties": {
+    "document": {
+      "description": "The document id.",
+      "type": "string"
+    },
+    "proof": {
+      "description": "The proof declaration to replay. May be omitted only when the document\ndeclares exactly one proof.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "document"
+  ]
+}

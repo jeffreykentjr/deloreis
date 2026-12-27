@@ -1,0 +1,15 @@
+{
+  "fixture": "negative/missing-id",
+  "version": 1,
+  "note": "A frame missing the required correlation id is a bad frame.",
+  "send": {
+    "dli": "2.0.0",
+    "op": "dli.check",
+    "params": {
+      "document": "storybook"
+    }
+  },
+  "expect_error": {
+    "code": "bad-frame"
+  }
+}

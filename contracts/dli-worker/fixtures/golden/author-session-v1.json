@@ -1,0 +1,269 @@
+{
+  "fixture": "golden/author-session-v1",
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "workspace": "ws-1",
+          "workspace_digest": "jcs:sha256:f40ab97e9fa5ebb1201e97a9201d730c7766bd93f37376b8450744cbe38688f3"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.open",
+        "params": {
+          "scope": "storybook"
+        }
+      }
+    },
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "2",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "rendered": [
+            "person lyra \"Lyra\" proposed session-fx01"
+          ],
+          "workspace_digest": "jcs:sha256:c57318a64b9b54c3be06566a8a414a617daf25c72a2c91eb856eceab253a268e"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "2",
+        "op": "author.add_entity",
+        "params": {
+          "id": "lyra",
+          "kind": "person",
+          "name": "Lyra",
+          "provenance": {
+            "kind": "proposed",
+            "origin": "session-fx01"
+          },
+          "workspace": "ws-1"
+        }
+      }
+    },
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "3",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "rendered": [
+            "place riverside \"Riverside\" proposed session-fx01"
+          ],
+          "workspace_digest": "jcs:sha256:2e64cb4b6112a7a131ef022dfaa232250c519d622d24690845b432dd5f608ad5"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "3",
+        "op": "author.add_entity",
+        "params": {
+          "id": "riverside",
+          "kind": "place",
+          "name": "Riverside",
+          "provenance": {
+            "kind": "proposed",
+            "origin": "session-fx01"
+          },
+          "workspace": "ws-1"
+        }
+      }
+    },
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "4",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "rendered": [
+            "lyra.home = riverside proposed session-fx01"
+          ],
+          "workspace_digest": "jcs:sha256:1d1273bfce11b1bf4c1b2846f5ee9621371663996b388bd3f37c7d7e5f03924e"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "4",
+        "op": "author.add_fact",
+        "params": {
+          "entity": "lyra",
+          "key": "home",
+          "provenance": {
+            "kind": "proposed",
+            "origin": "session-fx01"
+          },
+          "value": "riverside",
+          "workspace": "ws-1"
+        }
+      }
+    },
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "5",
+        "ok": true,
+        "result": {
+          "consequences": {
+            "conflicts": [],
+            "grade_changed": [],
+            "newly_certain": [],
+            "newly_dead": [],
+            "newly_possible": [
+              {
+                "after": {
+                  "grade": "asserted",
+                  "status": "possible"
+                },
+                "atom": {
+                  "args": [
+                    "lyra",
+                    "riverside"
+                  ],
+                  "pred": "home"
+                },
+                "before": {
+                  "grade": "asserted",
+                  "status": "dead"
+                },
+                "rendered": "home(lyra, riverside): dead (asserted) -> possible (asserted)"
+              },
+              {
+                "after": {
+                  "grade": "asserted",
+                  "status": "possible"
+                },
+                "atom": {
+                  "args": [
+                    "lyra"
+                  ],
+                  "pred": "person"
+                },
+                "before": {
+                  "grade": "asserted",
+                  "status": "dead"
+                },
+                "rendered": "person(lyra): dead (asserted) -> possible (asserted)"
+              },
+              {
+                "after": {
+                  "grade": "asserted",
+                  "status": "possible"
+                },
+                "atom": {
+                  "args": [
+                    "riverside"
+                  ],
+                  "pred": "place"
+                },
+                "before": {
+                  "grade": "asserted",
+                  "status": "dead"
+                },
+                "rendered": "place(riverside): dead (asserted) -> possible (asserted)"
+              }
+            ]
+          },
+          "findings": [],
+          "rendered": [
+            "person lyra \"Lyra\" proposed session-fx01",
+            "place riverside \"Riverside\" proposed session-fx01",
+            "lyra.home = riverside proposed session-fx01"
+          ],
+          "rows": [
+            {
+              "after": {
+                "grade": "asserted",
+                "status": "possible",
+                "support": [
+                  [
+                    "+h.session-fx01"
+                  ]
+                ]
+              },
+              "atom": "home(lyra, riverside)",
+              "introduced": true,
+              "rendered": "home(lyra, riverside): absent -> possible (asserted)",
+              "retracted": false
+            },
+            {
+              "after": {
+                "grade": "asserted",
+                "status": "possible",
+                "support": [
+                  [
+                    "+h.session-fx01"
+                  ]
+                ]
+              },
+              "atom": "person(lyra)",
+              "introduced": true,
+              "rendered": "person(lyra): absent -> possible (asserted)",
+              "retracted": false
+            },
+            {
+              "after": {
+                "grade": "asserted",
+                "status": "possible",
+                "support": [
+                  [
+                    "+h.session-fx01"
+                  ]
+                ]
+              },
+              "atom": "place(riverside)",
+              "introduced": true,
+              "rendered": "place(riverside): absent -> possible (asserted)",
+              "retracted": false
+            }
+          ],
+          "workspace_digest": "jcs:sha256:1d1273bfce11b1bf4c1b2846f5ee9621371663996b388bd3f37c7d7e5f03924e"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "5",
+        "op": "author.diff",
+        "params": {
+          "workspace": "ws-1"
+        }
+      }
+    },
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "6",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "rendered": [
+            "scope storybook",
+            "",
+            "person lyra \"Lyra\" proposed session-fx01",
+            "place riverside \"Riverside\" proposed session-fx01",
+            "lyra.home = riverside proposed session-fx01"
+          ],
+          "workspace_digest": "jcs:sha256:1d1273bfce11b1bf4c1b2846f5ee9621371663996b388bd3f37c7d7e5f03924e"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "6",
+        "op": "author.materialize",
+        "params": {
+          "workspace": "ws-1"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

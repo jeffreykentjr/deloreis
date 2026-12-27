@@ -1,0 +1,316 @@
+{
+  "fixture": "golden/author-expert-session-v1",
+  "note": "Stage expert declarations for language, state, and an attestation request against a question.",
+  "precondition": [
+    {
+      "dli": "2.0.0",
+      "id": "pre",
+      "op": "author.open",
+      "params": {
+        "scope": "storybook"
+      }
+    },
+    {
+      "dli": "2.0.0",
+      "id": "pre-2",
+      "op": "author.open_question",
+      "params": {
+        "id": "who-holds-the-ford",
+        "prompt": "Who holds the ford?",
+        "workspace": "ws-1"
+      }
+    },
+    {
+      "dli": "2.0.0",
+      "id": "pre-3",
+      "op": "author.add_entity",
+      "params": {
+        "id": "lyra",
+        "kind": "person",
+        "name": "Lyra",
+        "provenance": {
+          "kind": "proposed",
+          "origin": "session-fx01"
+        },
+        "workspace": "ws-1"
+      }
+    }
+  ],
+  "project": true,
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "rendered": [
+            "dialect elder-tongue-fringe \"Elder-tongue fringe\" proposed session-fx01 {",
+            "  vowels a e y",
+            "  endings wyn eth",
+            "  cluster-max 3",
+            "  name-kind person.given = given-proto",
+            "}"
+          ],
+          "workspace_digest": "jcs:sha256:4a36755b1ff116fa7041e16df92a4eb1f20ac8e4b53f26fe8a2452e4119233e4"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.add_dialect",
+        "params": {
+          "body": [
+            {
+              "Vowels": [
+                "a",
+                "e",
+                "y"
+              ]
+            },
+            {
+              "Endings": [
+                "wyn",
+                "eth"
+              ]
+            },
+            {
+              "ClusterMax": 3
+            },
+            {
+              "NameKind": {
+                "kind": "person.given",
+                "patterns": [
+                  [
+                    "given-proto"
+                  ]
+                ]
+              }
+            }
+          ],
+          "id": "elder-tongue-fringe",
+          "label": "Elder-tongue fringe",
+          "provenance": {
+            "kind": "proposed",
+            "origin": "session-fx01"
+          },
+          "workspace": "ws-1"
+        }
+      }
+    },
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "2",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "rendered": [
+            "name-part wyn \"fair\" role given-proto proposed session-fx01"
+          ],
+          "workspace_digest": "jcs:sha256:3f58aaba156ff90226ee4401d560937ca6d748c36d45245b2bdf34c0f4dc9899"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "2",
+        "op": "author.add_name_part",
+        "params": {
+          "gloss": "fair",
+          "head": [
+            "role",
+            "given-proto"
+          ],
+          "id": "wyn",
+          "provenance": {
+            "kind": "proposed",
+            "origin": "session-fx01"
+          },
+          "workspace": "ws-1"
+        }
+      }
+    },
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "3",
+        "ok": true,
+        "result": {
+          "findings": [
+            {
+              "citations": [],
+              "code": "name.unvetted",
+              "grade": "asserted",
+              "message": "The name \"gwenwyn\" has not passed the naming oracle; it enters proposed and unvetted.",
+              "repair": {
+                "kind": "run-check",
+                "op": "dli.name.check",
+                "params": {
+                  "dialect": "elder-tongue-fringe",
+                  "name": "gwenwyn",
+                  "workspace": "ws-1"
+                }
+              },
+              "severity": "warn"
+            }
+          ],
+          "rendered": [
+            "name gwenwyn \"Gwenwyn\" person.given in elder-tongue-fringe proposed session-fx01",
+            "  = given-proto wyn",
+            "  bearer lyra"
+          ],
+          "workspace_digest": "jcs:sha256:cd9afedf2227eca98488d7216076c9175d0977ca5cd1e592629b40bf93644632"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "3",
+        "op": "author.add_name",
+        "params": {
+          "bearer": "lyra",
+          "composition": [
+            {
+              "morpheme": "wyn",
+              "role": "given-proto"
+            }
+          ],
+          "head": [
+            "person.given",
+            "in",
+            "elder-tongue-fringe"
+          ],
+          "id": "gwenwyn",
+          "label": "Gwenwyn",
+          "provenance": {
+            "kind": "proposed",
+            "origin": "session-fx01"
+          },
+          "workspace": "ws-1"
+        }
+      }
+    },
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "4",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "rendered": [
+            "term orchard-lane \"the old orchard lane\" proposed session-fx01"
+          ],
+          "workspace_digest": "jcs:sha256:7de0a9ee9be6ee86302d01e40560fcb40f932f9cdb2449ddd33e4eef14aa20d2"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "4",
+        "op": "author.add_term",
+        "params": {
+          "id": "orchard-lane",
+          "label": "the old orchard lane",
+          "provenance": {
+            "kind": "proposed",
+            "origin": "session-fx01"
+          },
+          "workspace": "ws-1"
+        }
+      }
+    },
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "5",
+        "ok": true,
+        "result": {
+          "findings": [
+            {
+              "citations": [],
+              "code": "render.provenance-unrepresentable",
+              "grade": "checked",
+              "message": "The declaration is staged, but its text was omitted: the rendered text would change provenance. Use fact objects, or revise the declaration if text is required.",
+              "severity": "warn"
+            }
+          ],
+          "rendered": [],
+          "workspace_digest": "jcs:sha256:4e0f804c79c6feaea48396a9695879810494c8d6ddf92820c51cba0e14b6fb82"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "5",
+        "op": "author.add_banned",
+        "params": {
+          "provenance": {
+            "kind": "proposed",
+            "origin": "session-fx01"
+          },
+          "reason": "no bladed weapons in this setting",
+          "word": "sword",
+          "workspace": "ws-1"
+        }
+      }
+    },
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "6",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "rendered": [
+            "state lyra.water-status = tidebound during first-tides proposed session-fx01"
+          ],
+          "workspace_digest": "jcs:sha256:751e4316419e900910230afd9fe0e4579f34efa97117c6b3e1515adfecaa9e6c"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "6",
+        "op": "author.add_state",
+        "params": {
+          "id": "lyra.water-status",
+          "provenance": {
+            "kind": "proposed",
+            "origin": "session-fx01"
+          },
+          "time": {
+            "kind": "during",
+            "point": "first-tides"
+          },
+          "value": "tidebound",
+          "workspace": "ws-1"
+        }
+      }
+    },
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "7",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "rendered": [
+            "attest who-holds-the-ford proposed session-fx01"
+          ],
+          "workspace_digest": "jcs:sha256:04a71816bdfc994ab6bb79eebad6219129e6b3d94b9b9d56b610c8ecd8222227"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "7",
+        "op": "author.add_attest",
+        "params": {
+          "provenance": {
+            "kind": "proposed",
+            "origin": "session-fx01"
+          },
+          "question": "who-holds-the-ford",
+          "workspace": "ws-1"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

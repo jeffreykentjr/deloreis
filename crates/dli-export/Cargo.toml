@@ -1,0 +1,28 @@
+[package]
+name = "dli-export"
+description = "De Lore Is one-way export profiles for context, games, JSON, CSV, and static wikis."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = ["crates-io"]
+
+[dependencies]
+dli-ast.workspace = true
+dli-core.workspace = true
+dli-eval.workspace = true
+dli-time.workspace = true
+dli-world.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

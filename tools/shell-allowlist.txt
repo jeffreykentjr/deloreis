@@ -1,0 +1,1 @@
+# Tracked shell scripts allowed to remain, each with its reason. This list only shrinks.

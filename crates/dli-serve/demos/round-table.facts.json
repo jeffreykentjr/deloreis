@@ -1,0 +1,2959 @@
+{
+  "commit": {
+    "schema_version": 5,
+    "authority": null,
+    "parent": "sha256:d2e7f131e4e44e732ba57ef950a741dad7a3003fce35418da35790152773e8d7",
+    "facts": [
+      "sha256:cbf35c569c41ef24adf8dd5242da1153662c3c86b18b3f336a828a32c74fe867",
+      "sha256:cc7340baead883ebcbd51aa5783546b84bc4ffe7c764a5821ff14175455f1637",
+      "sha256:4e88457535a1a9ec8c17e23ddfe43be262d7fed378df942333cfdfdd22f4fb97",
+      "sha256:7ae3cc43f0d3bd74da6daf694f4adb1421a859a8f27dd46459a8c3c60158a344",
+      "sha256:1e1474cf4654dcebc31498a2b369897808a75f29a0fb496019be55fb99ab09cd",
+      "sha256:705d79542c658efef8077242fe249e64bc7a52da88d31064018fc1a563e3e6b8",
+      "sha256:dc5f568c7a9694f7ed1258b959d140e1297be93643d80c29c2658fea781b2f60",
+      "sha256:29c20ebba6a3749a701f585d808c57f284f7f45d4bb884fb46cf0de0998b3a45",
+      "sha256:8cf3df8b640616144016d11efb7d3f7481b1eb329960521b6830b54442c03bd5",
+      "sha256:d5cdb6d1d6548497b849a6b8e9baffe442e7f08e5e9c45d5829ebde312c09313",
+      "sha256:83c7c1eb1083f41b9057c8710032f53a164bd36147c3566469e38bf52452aa41",
+      "sha256:9a6a59201ccd1d3bfba47b6cd78444599183bae8b8ae66f64983a1c60559e997",
+      "sha256:032f90b93fe787984a5d92b1caadf67aa3144607de2a5c165ee405ddb8914059",
+      "sha256:48a39badf6939c58cf98fffda5545373dbefcf5561f32a16352706eb9df4e757",
+      "sha256:fd5dde7bb20a56bb0fb4207d906230b53db40e938ce5dd48d2c0347c3618cc2a",
+      "sha256:96a8eb0782d751345513fbea47ed9e852a8c904d5030ff0e9277523125b6d619",
+      "sha256:a5c4a3f94649d702dfed0449b509c5618da08d36657392f50f0dc9974a17685a",
+      "sha256:a9509d168a8e9832c39e29c421de39ad2af5139902f89c9eebdda045fbf21813",
+      "sha256:39a41a5e2215b623b137bbc6ff757a1dce790e40be9c07f9133b2fc8717988ad",
+      "sha256:dcfe27490306091b2763c42a8b45893f06352700f3ec86713a7ca5357a009316",
+      "sha256:98785b0af246820f1380969bc64423a395148aeeee338bb00e9865239e96bbe3",
+      "sha256:d88fc838b185b0687d2619856def3cdcb9b44a6a97ae90256cd93887c22d860c",
+      "sha256:5b78f605765a7ba9f1049fbe67d5774e2d00de4815aea3dcff64691b1434e125",
+      "sha256:c9466c2c730aaeb26ece267ae7cc155f0931c18afa1bb0174f9eef3736fbed36",
+      "sha256:42d3bc9363e5f791a7d500142045906b2cba24b387488b85fda6404ec7e14a6a",
+      "sha256:1933d5e5780a1640cfb9ea6004f71c27de449d83ad963f5ec4c1c0dd40f83567",
+      "sha256:a6065b11866b7484036cc7e75c4935df20ff421be696054efec7c614534e11ab",
+      "sha256:d0347881d709a93f828eee4d7bfc70a00c71a22fbceba8ccbbeae5ed924db296",
+      "sha256:bb6e11b8516e430efd1f90e5997873c87c999d4a58d90fc02b2fdebc7ff00763",
+      "sha256:ccad0b9d25653b7a3d61094401834907ffc6fe56ebe4b040e87c8c3196e3de81",
+      "sha256:946fa93f8389b93bad31b264c60063d2aa36924f430a648ed8096c1220353e2f",
+      "sha256:55303e06835b1e86239b653dcbd2b0fca1720a23d2a8dfc0c9c696607113a234",
+      "sha256:c2e742a287d1638d5feafc3313df880adcbb4a6c6d30f6deecdc892b812886b1",
+      "sha256:db8b383e912e721a631a2ad277668a67e84dc7a374f9467e3bcc3cd78045595a",
+      "sha256:bb0ee3b45e4dd83752d7500e03412325137de90cbe4907971b72ddc347d00916",
+      "sha256:b4c31a7cf9db00fd63a0e6c9eec24fefaad69a8f72b21cd71e6de42f8c1c0e9d",
+      "sha256:4e10451447836c5caf3bc33ad72d4560c0f2ad3e0e01c5d6229cc040c2904a8d",
+      "sha256:d6313fccae2abea694e2e0e19fb5b61b25455300945a05b2a9db2373848bdd86",
+      "sha256:f693971c8068a30b392636a6f2bfd4a0a58968a2cbe2f8c92d7e31d006dadad1",
+      "sha256:0eadafd08775108d2c675699d34ec53e2279461deac313e72edccac24e1f3d9b",
+      "sha256:c1397edbd18d39b5132d7bb5cd88b381d4ec7048a45c7a95683aeb7f5a7c6ada",
+      "sha256:0047abfcef53f693eafeeda67a288ffda30b575f4c0f10511a6af8e41b93034e",
+      "sha256:3d534d66fabeb696c562eba4d4e5e842046e687063866e0f2378256cb14994b9",
+      "sha256:b2a201b2afa2a385a78478a43f5a96c879342b4be424f7f039fcff28f83c41db",
+      "sha256:7a15819dff119c9a6619ba5e388ffab34a8ae696f8e3b9e4d50064ec5494425a",
+      "sha256:58041dac58b7cc30049db37348ac25ffd5d1421347fa5832cc1337215c7c020b",
+      "sha256:48e03d21f8bd5d0790e7469b9f1132bb48c62aa2833e0aeaf40c8bc21a52c7d6",
+      "sha256:0cb894c2c96d23b4daebe10e0589d8ad7317bad8034a0b182bf492bf01485757",
+      "sha256:33782f0e7b7000a44dd36a2ff4d397f65f21e669673f6e0fa17f991965227618",
+      "sha256:911f99d83b625aac2db8fd703a73ae0e643d50d854cdf8105e1fffa28917f180",
+      "sha256:0ed429b659edfb6f7b108b4f50af7d653c5529adbca134cc502842037c2154fe",
+      "sha256:5f61ec0a6def74dd4ca31f0af922dc32c499455b7ddaaa25df736bd1f6278150",
+      "sha256:ae073a9bc774829bb7c263748f70d88db07b78a87cb5ef1df2edbc0442298798",
+      "sha256:c37828807bd3ef259a9f4ffe355aa5df9438c4e5085352f7be0abcab5f20c84d",
+      "sha256:c24319e66dce18721347fb9fa6993134b1a5a39475fe63454425c682ddfcb1b4",
+      "sha256:2647ca03548e9914b7295676c06fa8c2adb9eb0d98fb86846f1b77290e30fde4",
+      "sha256:9e8365a471d1f403afb9e08118542df3893247c0d57b320f77e90a59a4b4194d",
+      "sha256:eead6a2587e514f0bfae215c2414900f7214d800fefbefa12e4dcf6f94f1661a",
+      "sha256:ec3339498dc1b9d214a3d0832539f3ac748ce29f7c9eb827a6960c17b4bb991c",
+      "sha256:e25e21feed994e1efd25908b6f9aa3a2f45630f18d59524f7de8886c37b23b3b",
+      "sha256:116f2a7951f434da86a085054f89b1114c5cd790edc84dffed787728b5ba2e36",
+      "sha256:02b132e1ef7c271659b0d8e09ed5e27b16d61e75a069e7df2623f6fb3842edd5",
+      "sha256:c178cf18eecd5fd1431e63aec3db8f9991d0753b6996ac4ace41b5f12988b6ee",
+      "sha256:499abbdbb1c72c3b472be0d4b2bab11963966139da37b3e6fbc110fb3a1a2d47",
+      "sha256:4ec0f813120287e6703ddc238d5b9323f159cf05ab607e14d3d1baecd46e91a9",
+      "sha256:abf587dd7b176320d097fe571667d31281e1b7c99d1d1dba4077661365ad4489",
+      "sha256:b350119e6738ab4f63437ac7667b162f9f4967fe8f9ad96008839dbd9f66f5c0",
+      "sha256:dbedc1c5b2a16eff0b4148691594af39102c35e4b7c2d314eb182ec55ac12308",
+      "sha256:3d5b21cc3ab3d24a39874805824768f58024de78c651b5d5c2c40e0629efed89",
+      "sha256:fe8b2e595e0e81f1cac9482ef0e8ed45ea4cd763882411631588468a1baf79b1",
+      "sha256:54d7e47235d2b2d560f79eebf362c5eb928c82ed86391afdeafbe1d6cc98c57b",
+      "sha256:e3299d7a4e8e858aef4a52a932e91aff3ddcc6d07258957d7e72656cd4646dc3",
+      "sha256:fedcfdab62b5e24b50f0da0f7eaa49714e7d021345cfcf2acbe7d7ad4a8fee78",
+      "sha256:85d296e22b260460eba9c2e6bc9410ec6a14e3303e4b1fff80db81a57406a4c5",
+      "sha256:7aabb0717aa8c71cf2b2e9566a18d86a00c8b8ba3697e36b5b137ae6a681727d",
+      "sha256:bebd2a699bbc600164112d3d244f9b014faec1929f04e0273b4bebde7bdd94a7",
+      "sha256:c6f40715264da9592524035442907c86bc096b98fe7256d8455f9ffa445e1807",
+      "sha256:67d3cd88ebfec6e8971fd1a1733fa0f4ae6378c02d96df1a29eb621ca4d98d62",
+      "sha256:7c4f82f07a078e13dd41abdcb5b91aab1b479b64ba9b31fb49f2c60a2995d947",
+      "sha256:1ce735c11265864f39ba3892242fb53e81755127de52008a84a4b2c32e18fe87",
+      "sha256:5cfa1e84ba30d4e54f9dc30de8c1af46e3da4a5f7e201827595d80ac8ce2b2e0",
+      "sha256:90d6450e78d45a8f3cdaae631f41337aebf750171e4aa90d4e73e3e76d632fa3",
+      "sha256:7ae509111b0f89c3cd2922df5918e70e51442a0ad9c9178b4b25bb7bf819790e",
+      "sha256:bcd4c0117088419180983e08f85978cc36bb6eda8bb9efdc74aaae0190b63f77",
+      "sha256:00581d51742e77203de3a3065fc6b861089af845338c2c35c751f58f2dba9be5",
+      "sha256:0f0834bc3356f1c5c92d6b715f7d9fcb9678e9f0b6021689e670d798d955ca85",
+      "sha256:857bb30e905e0b753f9ea698f482088f38ff1b14b8a609efb5a4299c5ebc8995",
+      "sha256:da294649cea86872c3cad3cad31b73a5dce38093e51e1da82d4ebea3c35f3dda",
+      "sha256:2bd765e4045ccaa5e07896497ac46cab0b804779f74f3c28fb625b6e4067dbd5",
+      "sha256:5470cc27898a9d1fcf023babe78e8b526293d72f90a8a563a11a7cb922467a2e",
+      "sha256:0509f33c405017b67a65ec72af1a040d02633457f8518f2183234647a61f4f1c",
+      "sha256:819445cbc35231e69784d032b95b129a5a371813de028b52ed40ec2c33919ce4",
+      "sha256:7804baffec8f89ca25e8fdebd598e528cd634dca4dccbc729084981893999d22",
+      "sha256:e6c4e6bab9c1086a9925a37253bf66035754a97465f24dc7aa137ec68e06f8b8",
+      "sha256:62d8f4fe90c3bae08af9c45cdb8d6ad039b68c85a59e90ae2e7cea127d672793",
+      "sha256:7100cc7a635b97d2b625199ee7359ab660ff7ec07582322dca573d6ce330c341",
+      "sha256:75bc6c8f83912b84f987e0569657542952c0297f7152b5e27c12876eeb5ea532",
+      "sha256:735c8ed9b9856313d8e8b4b42d416437fd92d6e513bd6b3a6c38d53fdc1048ec"
+    ],
+    "lineage": [],
+    "evidence": [],
+    "interner": [
+      "d-0001",
+      "d-0002",
+      "d-0003",
+      "h.camelot#0",
+      "d-0009",
+      "d-0004",
+      "d-0005",
+      "h.camelot#1",
+      "d-0006",
+      "d-0007",
+      "d-0008",
+      "d-0012",
+      "h-old-loan",
+      "h.camelot#2",
+      "h.camelot#3",
+      "h.camelot#4",
+      "a-year-of-life",
+      "a-truth-told",
+      "h-return",
+      "arthur",
+      "the-lake",
+      "h-merlin-foresaw"
+    ],
+    "decisions": [
+      "d-0001",
+      "d-0002",
+      "d-0003",
+      "d-0004",
+      "d-0005",
+      "d-0006",
+      "d-0007",
+      "d-0008",
+      "d-0009",
+      "d-0010",
+      "d-0011",
+      "d-0012"
+    ],
+    "pack_name": "camelot"
+  },
+  "facts": [
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:62a7d6dd9684a73dff498ee367cbb95a16764306b6eba34fffbf7fcb5f80b17d",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Use",
+          "language"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "use",
+        "name": "language",
+        "body": [
+          "{\"Use\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"target\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"language\"}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Use\":{\"span\":{\"end\":27,\"file\":0,\"start\":15},\"target\":{\"span\":{\"end\":27,\"file\":0,\"start\":19},\"text\":\"language\"}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:355d0d43023e38002a9dd33d0b73e1b4acc841c6705b1d63f741acf38844cf7b",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Use",
+          "chronology"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "use",
+        "name": "chronology",
+        "body": [
+          "{\"Use\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"target\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"chronology\"}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Use\":{\"span\":{\"end\":42,\"file\":0,\"start\":28},\"target\":{\"span\":{\"end\":42,\"file\":0,\"start\":32},\"text\":\"chronology\"}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:9bdf5aa05b5e706234fa0bb8aa11a4e73e33a239af6e5132b54ba96f9bf623c7",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Ratify",
+          "d-0001"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "ratify",
+        "name": "d-0001",
+        "body": [
+          "{\"Ratify\":{\"decision\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0001\"}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Ratify\":{\"decision\":{\"span\":{\"end\":56,\"file\":0,\"start\":50},\"text\":\"d-0001\"}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:2e287c8d31061d7e75e55d0753161333a900d0945bfdaa80cfcee44a61c9c401",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Ratify",
+          "d-0002"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "ratify",
+        "name": "d-0002",
+        "body": [
+          "{\"Ratify\":{\"decision\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0002\"}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Ratify\":{\"decision\":{\"span\":{\"end\":70,\"file\":0,\"start\":64},\"text\":\"d-0002\"}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:b2e5f1d91c0c341498457d47be28fb43ffe45c939be3ba043bd4e65238516929",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Ratify",
+          "d-0003"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "ratify",
+        "name": "d-0003",
+        "body": [
+          "{\"Ratify\":{\"decision\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0003\"}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Ratify\":{\"decision\":{\"span\":{\"end\":84,\"file\":0,\"start\":78},\"text\":\"d-0003\"}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:7f89546e7fa223a09c586f6ea4614dc9d5471f520ef4ca30893435db595be672",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Ratify",
+          "d-0004"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "ratify",
+        "name": "d-0004",
+        "body": [
+          "{\"Ratify\":{\"decision\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0004\"}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Ratify\":{\"decision\":{\"span\":{\"end\":98,\"file\":0,\"start\":92},\"text\":\"d-0004\"}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:0a46a01a0efc51008d31d67e1da5a9ec8b71355445d358841fc9db50747286d7",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Ratify",
+          "d-0005"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "ratify",
+        "name": "d-0005",
+        "body": [
+          "{\"Ratify\":{\"decision\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0005\"}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Ratify\":{\"decision\":{\"span\":{\"end\":112,\"file\":0,\"start\":106},\"text\":\"d-0005\"}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:7e5484623e8a3b1f42da03df4b958924907c88f1290d6d2bf5b27dfebcaa1922",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Ratify",
+          "d-0006"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "ratify",
+        "name": "d-0006",
+        "body": [
+          "{\"Ratify\":{\"decision\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0006\"}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Ratify\":{\"decision\":{\"span\":{\"end\":126,\"file\":0,\"start\":120},\"text\":\"d-0006\"}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:ad8618b562036f77a4af3f901c3ddf756f2b62559120803b5f49b35c7a1379bb",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Ratify",
+          "d-0007"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "ratify",
+        "name": "d-0007",
+        "body": [
+          "{\"Ratify\":{\"decision\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0007\"}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Ratify\":{\"decision\":{\"span\":{\"end\":140,\"file\":0,\"start\":134},\"text\":\"d-0007\"}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:4e17471cd73fdb1e758300f92b0a622f198932a680771ead5258db07f51a5cf5",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Ratify",
+          "d-0008"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "ratify",
+        "name": "d-0008",
+        "body": [
+          "{\"Ratify\":{\"decision\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0008\"}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Ratify\":{\"decision\":{\"span\":{\"end\":154,\"file\":0,\"start\":148},\"text\":\"d-0008\"}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:a131fb6293cb2e36221a136d14b0eaefc85e667c028399f1b5e51eaa509b0832",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Ratify",
+          "d-0009"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "ratify",
+        "name": "d-0009",
+        "body": [
+          "{\"Ratify\":{\"decision\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0009\"}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Ratify\":{\"decision\":{\"span\":{\"end\":168,\"file\":0,\"start\":162},\"text\":\"d-0009\"}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:b6cf89952d2f17b241c463bbd75063fec8dbfedc31f79fb1e1ea1570ed74893e",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Ratify",
+          "d-0010"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "ratify",
+        "name": "d-0010",
+        "body": [
+          "{\"Ratify\":{\"decision\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0010\"}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Ratify\":{\"decision\":{\"span\":{\"end\":182,\"file\":0,\"start\":176},\"text\":\"d-0010\"}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:8b5dbaeaf0618a570a556e60e25ae624f135ebf22e7fdcd35cefc3c8f5b97aa6",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Ratify",
+          "d-0012"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "ratify",
+        "name": "d-0012",
+        "body": [
+          "{\"Ratify\":{\"decision\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0012\"}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Ratify\":{\"decision\":{\"span\":{\"end\":196,\"file\":0,\"start\":190},\"text\":\"d-0012\"}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:5c259758700c38404406b64158cd8f2d473acec77fa19141a555b18ef7fe4634",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Entity",
+          "uthers-time"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "entity",
+        "name": "uthers-time",
+        "body": [
+          "{\"Entity\":{\"kind\":\"Era\",\"label\":null,\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"uthers-time\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0001\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]},\"slots\":[],\"time\":{\"Order\":[{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"arthurs-reign\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"after-camlann\"}]}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Entity\":{\"kind\":\"Era\",\"label\":null,\"name\":{\"span\":{\"end\":212,\"file\":0,\"start\":201},\"text\":\"uthers-time\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":259,\"file\":0,\"start\":253},\"text\":\"d-0001\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":252,\"file\":0,\"start\":245},\"tags\":[]},\"slots\":[],\"time\":{\"Order\":[{\"span\":{\"end\":228,\"file\":0,\"start\":215},\"text\":\"arthurs-reign\"},{\"span\":{\"end\":244,\"file\":0,\"start\":231},\"text\":\"after-camlann\"}]}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:4169b6b7c5e7b3fee137c5b738e4d2f85aac937126f29a920586aa518caa2552",
+      "atom": {
+        "pred": "era",
+        "args": [
+          "uthers-time"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+0"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:444ce680d83767b0dd41d3b2e30ed9b7f5c27455375aa6af1da1b90cf79c31ce",
+      "atom": {
+        "pred": "era",
+        "args": [
+          "arthurs-reign"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+0"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:fe46e40618436bf6ce45dd8f1b47ea261bd1293a43108e58fcca43af909433bd",
+      "atom": {
+        "pred": "era",
+        "args": [
+          "after-camlann"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+0"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:d278a0898c400b542139cc7bebbff450f5444d2fc883d6110e13b47fce134bd0",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Entity",
+          "the-sword-drawn"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "entity",
+        "name": "the-sword-drawn",
+        "body": [
+          "{\"Entity\":{\"kind\":\"Event\",\"label\":null,\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"the-sword-drawn\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0002\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]},\"slots\":[],\"time\":{\"During\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"uthers-time\"}}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Entity\":{\"kind\":\"Event\",\"label\":null,\"name\":{\"span\":{\"end\":281,\"file\":0,\"start\":266},\"text\":\"the-sword-drawn\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":324,\"file\":0,\"start\":318},\"text\":\"d-0002\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":317,\"file\":0,\"start\":310},\"tags\":[]},\"slots\":[],\"time\":{\"During\":{\"span\":{\"end\":309,\"file\":0,\"start\":298},\"text\":\"uthers-time\"}}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:e0dea786e8e667f64cb9da72a01c4bb40389a5de0bc14adeef2dcd14bc2096c8",
+      "atom": {
+        "pred": "event",
+        "args": [
+          "the-sword-drawn"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+1"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:b29cd2c7dc6d393b66b8096d860132b9143901bad448355dc18c5cb65cbf49be",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Entity",
+          "the-round-table-founded"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "entity",
+        "name": "the-round-table-founded",
+        "body": [
+          "{\"Entity\":{\"kind\":\"Event\",\"label\":null,\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"the-round-table-founded\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0002\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]},\"slots\":[],\"time\":{\"During\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"arthurs-reign\"}}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Entity\":{\"kind\":\"Event\",\"label\":null,\"name\":{\"span\":{\"end\":354,\"file\":0,\"start\":331},\"text\":\"the-round-table-founded\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":391,\"file\":0,\"start\":385},\"text\":\"d-0002\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":384,\"file\":0,\"start\":377},\"tags\":[]},\"slots\":[],\"time\":{\"During\":{\"span\":{\"end\":376,\"file\":0,\"start\":363},\"text\":\"arthurs-reign\"}}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:6ade116d9c74de17752364f4ba5243ac9845d6ad79b7700f4681db298e07ea41",
+      "atom": {
+        "pred": "event",
+        "args": [
+          "the-round-table-founded"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+1"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:6031cd94c80a4d4821289f69064463b77fd1c405a490f24a43cc6d62c6784300",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Entity",
+          "the-grail-quest"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "entity",
+        "name": "the-grail-quest",
+        "body": [
+          "{\"Entity\":{\"kind\":\"Event\",\"label\":null,\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"the-grail-quest\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0003\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]},\"slots\":[],\"time\":{\"During\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"arthurs-reign\"}}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Entity\":{\"kind\":\"Event\",\"label\":null,\"name\":{\"span\":{\"end\":413,\"file\":0,\"start\":398},\"text\":\"the-grail-quest\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":458,\"file\":0,\"start\":452},\"text\":\"d-0003\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":451,\"file\":0,\"start\":444},\"tags\":[]},\"slots\":[],\"time\":{\"During\":{\"span\":{\"end\":443,\"file\":0,\"start\":430},\"text\":\"arthurs-reign\"}}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:17a2d261aba7d672a195962b8a5f9cba6fc40d90d0c9adcd3bc5902348713c4b",
+      "atom": {
+        "pred": "event",
+        "args": [
+          "the-grail-quest"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+2"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:ef5ab3892c9a539510f8efaf69aa28a0e11bdd7d37cc2b6281e9d4ce8a063fbf",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Entity",
+          "the-battle-of-camlann"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "entity",
+        "name": "the-battle-of-camlann",
+        "body": [
+          "{\"Entity\":{\"kind\":\"Event\",\"label\":null,\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"the-battle-of-camlann\"},\"provenance\":{\"bundle\":\"camelot#0\",\"citations\":[],\"condition\":null,\"marker\":\"Proposed\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]},\"slots\":[],\"time\":{\"During\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"arthurs-reign\"}}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Entity\":{\"kind\":\"Event\",\"label\":null,\"name\":{\"span\":{\"end\":486,\"file\":0,\"start\":465},\"text\":\"the-battle-of-camlann\"},\"provenance\":{\"bundle\":\"camelot#0\",\"citations\":[],\"condition\":null,\"marker\":\"Proposed\",\"span\":{\"end\":519,\"file\":0,\"start\":511},\"tags\":[]},\"slots\":[],\"time\":{\"During\":{\"span\":{\"end\":510,\"file\":0,\"start\":497},\"text\":\"arthurs-reign\"}}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:47d7dd006a74430cfcb01b430745fa5904c93a1164f3b24782d8b6886a017a37",
+      "atom": {
+        "pred": "event",
+        "args": [
+          "the-battle-of-camlann"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+3"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Proposed"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:180f1acd8d79ba1c76929c2be80633046614a1ada00a5ad95c8a8dfb8b8e2d1c",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Before",
+          "the-round-table-founded->the-battle-of-camlann"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "before",
+        "name": "the-round-table-founded->the-battle-of-camlann",
+        "body": [
+          "{\"Before\":{\"earlier\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"the-round-table-founded\"},\"later\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"the-battle-of-camlann\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0003\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Before\":{\"earlier\":{\"span\":{\"end\":550,\"file\":0,\"start\":527},\"text\":\"the-round-table-founded\"},\"later\":{\"span\":{\"end\":575,\"file\":0,\"start\":554},\"text\":\"the-battle-of-camlann\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":590,\"file\":0,\"start\":584},\"text\":\"d-0003\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":583,\"file\":0,\"start\":576},\"tags\":[]}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:ab227fad8907bcf4067029127feb86cbe8f60f9b912739b7b448c19eff0a515f",
+      "atom": {
+        "pred": "before",
+        "args": [
+          "the-round-table-founded",
+          "the-battle-of-camlann"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+2"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:c28e982c0f3c32160d9a86ab025ba86acb30f8c0f68082c973868c75900ad00c",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Narration",
+          "vantage after-camlann"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "narration",
+        "name": "vantage after-camlann",
+        "body": [
+          "{\"Narration\":{\"head\":[\"vantage\",\"after-camlann\"],\"provenance\":null}}"
+        ]
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:9adea7b9c03365dba1e97827ebab6cb47b2ab75d13787cef0a707fce0ed06333",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Cycle",
+          "moon"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "cycle",
+        "name": "moon",
+        "body": [
+          "{\"Cycle\":{\"modulus\":29,\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"moon\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0009\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]},\"spokes\":[]}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Cycle\":{\"modulus\":29,\"name\":{\"span\":{\"end\":633,\"file\":0,\"start\":629},\"text\":\"moon\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":652,\"file\":0,\"start\":646},\"text\":\"d-0009\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":645,\"file\":0,\"start\":638},\"tags\":[]},\"spokes\":[]}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:ae1573f7002d3d6a2f8df98d9aa465441c01c8804efaf6e6accfdbd1d851cb2d",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Cycle",
+          "season"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "cycle",
+        "name": "season",
+        "body": [
+          "{\"Cycle\":{\"modulus\":4,\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"season\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0009\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]},\"spokes\":[{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"spring\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"summer\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"autumn\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"winter\"}]}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Cycle\":{\"modulus\":4,\"name\":{\"span\":{\"end\":665,\"file\":0,\"start\":659},\"text\":\"season\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":719,\"file\":0,\"start\":713},\"text\":\"d-0009\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":712,\"file\":0,\"start\":705},\"tags\":[]},\"spokes\":[{\"span\":{\"end\":677,\"file\":0,\"start\":671},\"text\":\"spring\"},{\"span\":{\"end\":686,\"file\":0,\"start\":680},\"text\":\"summer\"},{\"span\":{\"end\":695,\"file\":0,\"start\":689},\"text\":\"autumn\"},{\"span\":{\"end\":704,\"file\":0,\"start\":698},\"text\":\"winter\"}]}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:3870d45bc0e164241b1f672afe1ab92d282c08ece263a60d96a96b57ff732a96",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Rule",
+          "uthers-time-held-back"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "rule",
+        "name": "uthers-time-held-back",
+        "body": [
+          "{\"Rule\":{\"body\":{\"clauses\":[{\"clause\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\": listener-learns(during uthers-time _) requires act > 1\"}}]},\"domain\":\"order\",\"head\":[],\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"uthers-time-held-back\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0009\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Rule\":{\"body\":{\"clauses\":[{\"clause\":{\"span\":{\"end\":831,\"file\":0,\"start\":775},\"text\":\": listener-learns(during uthers-time _) requires act > 1\"}}]},\"domain\":\"order\",\"head\":[],\"name\":{\"span\":{\"end\":746,\"file\":0,\"start\":725},\"text\":\"uthers-time-held-back\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":772,\"file\":0,\"start\":766},\"text\":\"d-0009\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":765,\"file\":0,\"start\":758},\"tags\":[]}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:f67ef72d4d59bb4aaa34d4d39b7cc6a2795896b0620c03f0c73e669c17e43d59",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Entity",
+          "camelot"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "entity",
+        "name": "camelot",
+        "body": [
+          "{\"Entity\":{\"kind\":\"Place\",\"label\":\"Camelot\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"camelot\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0004\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]},\"slots\":[],\"time\":null}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Entity\":{\"kind\":\"Place\",\"label\":\"Camelot\",\"name\":{\"span\":{\"end\":845,\"file\":0,\"start\":838},\"text\":\"camelot\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":884,\"file\":0,\"start\":878},\"text\":\"d-0004\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":877,\"file\":0,\"start\":870},\"tags\":[]},\"slots\":[],\"time\":null}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:13f94a335246f46cd5748628f95aa1c85d8aae7f9fb70281a5e877caad064202",
+      "atom": {
+        "pred": "place",
+        "args": [
+          "camelot"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+5"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:f24c7bf09572522bd60a48bf82df7c25923fcda79e833d6403ef5f0a3f9346e8",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Entity",
+          "the-lake"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "entity",
+        "name": "the-lake",
+        "body": [
+          "{\"Entity\":{\"kind\":\"Place\",\"label\":\"The Lake\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"the-lake\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0004\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]},\"slots\":[],\"time\":null}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Entity\":{\"kind\":\"Place\",\"label\":\"The Lake\",\"name\":{\"span\":{\"end\":899,\"file\":0,\"start\":891},\"text\":\"the-lake\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":937,\"file\":0,\"start\":931},\"text\":\"d-0004\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":930,\"file\":0,\"start\":923},\"tags\":[]},\"slots\":[],\"time\":null}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:f53fd8bc1b2e5bdecaf0b007fb633931bf65e89d82fb15c6dc6fa52caede71f4",
+      "atom": {
+        "pred": "place",
+        "args": [
+          "the-lake"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+5"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:30a98b248aeb7a42bb55fdb1d24fa6972849ce461339bfdbecbb01f74283fed8",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Entity",
+          "avalon"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "entity",
+        "name": "avalon",
+        "body": [
+          "{\"Entity\":{\"kind\":\"Place\",\"label\":\"Avalon\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"avalon\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0004\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]},\"slots\":[],\"time\":null}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Entity\":{\"kind\":\"Place\",\"label\":\"Avalon\",\"name\":{\"span\":{\"end\":950,\"file\":0,\"start\":944},\"text\":\"avalon\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":990,\"file\":0,\"start\":984},\"text\":\"d-0004\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":983,\"file\":0,\"start\":976},\"tags\":[]},\"slots\":[],\"time\":null}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:73f9a3f8ee30453962a315b2d3975f805c18b7bfec1ebe3ffdb73f574d23463d",
+      "atom": {
+        "pred": "place",
+        "args": [
+          "avalon"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+5"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:5863011d5047fd685e66094d05b2dc96a5f8f996cd39fb34fd9b98e17c8de4d8",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Entity",
+          "camlann"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "entity",
+        "name": "camlann",
+        "body": [
+          "{\"Entity\":{\"kind\":\"Place\",\"label\":\"Camlann\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"camlann\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0005\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]},\"slots\":[],\"time\":null}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Entity\":{\"kind\":\"Place\",\"label\":\"Camlann\",\"name\":{\"span\":{\"end\":1004,\"file\":0,\"start\":997},\"text\":\"camlann\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":1043,\"file\":0,\"start\":1037},\"text\":\"d-0005\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":1036,\"file\":0,\"start\":1029},\"tags\":[]},\"slots\":[],\"time\":null}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:8f022adb885d55cf56db1e548a5043c5d83a80370e147cd53d9d0142a65e1d74",
+      "atom": {
+        "pred": "place",
+        "args": [
+          "camlann"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+6"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:1d75783f82544996e54a429c5d5fb28fad10fc21b6cc937021127417e095353a",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Entity",
+          "tintagel"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "entity",
+        "name": "tintagel",
+        "body": [
+          "{\"Entity\":{\"kind\":\"Place\",\"label\":\"Tintagel\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"tintagel\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0005\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]},\"slots\":[],\"time\":null}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Entity\":{\"kind\":\"Place\",\"label\":\"Tintagel\",\"name\":{\"span\":{\"end\":1058,\"file\":0,\"start\":1050},\"text\":\"tintagel\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":1096,\"file\":0,\"start\":1090},\"text\":\"d-0005\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":1089,\"file\":0,\"start\":1082},\"tags\":[]},\"slots\":[],\"time\":null}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:419cdc09470c3f4243ffa52ec73e0ce059f5ef8d6dcb9da2d14d694c43f8ec34",
+      "atom": {
+        "pred": "place",
+        "args": [
+          "tintagel"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+6"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:8036b857549f307962ad1b84397f77150d70d643dab7be07ee935ce4232738da",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Entity",
+          "the-waste-land"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "entity",
+        "name": "the-waste-land",
+        "body": [
+          "{\"Entity\":{\"kind\":\"Place\",\"label\":\"The Waste Land\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"the-waste-land\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0005\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]},\"slots\":[],\"time\":null}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Entity\":{\"kind\":\"Place\",\"label\":\"The Waste Land\",\"name\":{\"span\":{\"end\":1117,\"file\":0,\"start\":1103},\"text\":\"the-waste-land\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":1149,\"file\":0,\"start\":1143},\"text\":\"d-0005\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":1142,\"file\":0,\"start\":1135},\"tags\":[]},\"slots\":[],\"time\":null}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:5109f9f4bf1ac1c8cb0505e5df1be0d8664b12f40936f44f6e962c44d5d68301",
+      "atom": {
+        "pred": "place",
+        "args": [
+          "the-waste-land"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+6"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:9d9e29f77df8844ee871ec4f5fd9e81f0646419e4a0ca9d81ffbf66b3703e9b8",
+      "atom": {
+        "pred": "adjacent",
+        "args": [
+          "camelot",
+          "the-lake"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+5"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:d973e8e87fcdf889740c0cc9e782cd636f77da546d2a3679ed3acd6204598389",
+      "atom": {
+        "pred": "adjacent",
+        "args": [
+          "camelot",
+          "camlann"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+5"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:b1375065b90e4e5e8a0395353cf7588101bc003823d9e2e6756a8e3944b01059",
+      "atom": {
+        "pred": "adjacent",
+        "args": [
+          "camelot",
+          "tintagel"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+6"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:e7d26fe7d1a76ee20ee8ce52851118185008e49214605d4bfd9d6d76cf277dfc",
+      "atom": {
+        "pred": "adjacent",
+        "args": [
+          "the-lake",
+          "avalon"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+6"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:1fd40658a2476d8194ce6aceea421fe4bc6ed91cfee5ef4a5d2fc6f2008f6a03",
+      "atom": {
+        "pred": "adjacent",
+        "args": [
+          "camlann",
+          "the-waste-land"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+6"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:1a20a0ec0a1f4d7a39d549bad77f70f5a66583e953d6d97b9135148b97ba6adf",
+      "atom": {
+        "pred": "adjacent",
+        "args": [
+          "the-waste-land",
+          "avalon"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+6"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:498106bdd4357bdad15a84e95c9a17dd82b66b775c4a09291a0ba9ff275f0069",
+      "atom": {
+        "pred": "adjacent",
+        "args": [
+          "tintagel",
+          "the-lake"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+7"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Proposed"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:fef37b2863584a49e9576588d937466b800bdf2ae0d2d8b6d5be9a4560ef2a7d",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Entity",
+          "arthur"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "entity",
+        "name": "arthur",
+        "body": [
+          "{\"Entity\":{\"kind\":\"Person\",\"label\":\"Arthur, the King\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"arthur\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0006\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]},\"slots\":[],\"time\":null}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Entity\":{\"kind\":\"Person\",\"label\":\"Arthur, the King\",\"name\":{\"span\":{\"end\":1500,\"file\":0,\"start\":1494},\"text\":\"arthur\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":1537,\"file\":0,\"start\":1531},\"text\":\"d-0006\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":1530,\"file\":0,\"start\":1523},\"tags\":[]},\"slots\":[],\"time\":null}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:2c4876b769d739a8c9f0a6a61ad0b9108916c98c3d7eed6223ffb0ef00c08ff5",
+      "atom": {
+        "pred": "person",
+        "args": [
+          "arthur"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+8"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:1cda78f7875fc8a4116531114476c0716d24241fb57909f464542be288a95db4",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Entity",
+          "merlin"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "entity",
+        "name": "merlin",
+        "body": [
+          "{\"Entity\":{\"kind\":\"Person\",\"label\":\"Merlin\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"merlin\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0006\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]},\"slots\":[],\"time\":null}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Entity\":{\"kind\":\"Person\",\"label\":\"Merlin\",\"name\":{\"span\":{\"end\":1551,\"file\":0,\"start\":1545},\"text\":\"merlin\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":1588,\"file\":0,\"start\":1582},\"text\":\"d-0006\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":1581,\"file\":0,\"start\":1574},\"tags\":[]},\"slots\":[],\"time\":null}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:c6873f7eb5dfb0f4b1a648cddd67972797e053dc78db5bef82b4a988ddd51bdb",
+      "atom": {
+        "pred": "person",
+        "args": [
+          "merlin"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+8"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:0ad71d9084f6a2cf467c850ddd442350e17c4a4bcef20ce9d2ed35a7377cff31",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Entity",
+          "guinevere"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "entity",
+        "name": "guinevere",
+        "body": [
+          "{\"Entity\":{\"kind\":\"Person\",\"label\":\"Guinevere\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"guinevere\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0006\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]},\"slots\":[],\"time\":null}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Entity\":{\"kind\":\"Person\",\"label\":\"Guinevere\",\"name\":{\"span\":{\"end\":1605,\"file\":0,\"start\":1596},\"text\":\"guinevere\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":1639,\"file\":0,\"start\":1633},\"text\":\"d-0006\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":1632,\"file\":0,\"start\":1625},\"tags\":[]},\"slots\":[],\"time\":null}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:a46134778262db8bd315b3694b1d771bee5ecd26af921b6b66c7a10083f43691",
+      "atom": {
+        "pred": "person",
+        "args": [
+          "guinevere"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+8"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:bc63bbc29f0b45488c79ce4a37897aa7f1010be1e8b87183ab9cdccefe0f21b8",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Entity",
+          "lancelot"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "entity",
+        "name": "lancelot",
+        "body": [
+          "{\"Entity\":{\"kind\":\"Person\",\"label\":\"Lancelot\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"lancelot\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0007\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]},\"slots\":[],\"time\":null}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Entity\":{\"kind\":\"Person\",\"label\":\"Lancelot\",\"name\":{\"span\":{\"end\":1655,\"file\":0,\"start\":1647},\"text\":\"lancelot\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":1690,\"file\":0,\"start\":1684},\"text\":\"d-0007\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":1683,\"file\":0,\"start\":1676},\"tags\":[]},\"slots\":[],\"time\":null}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:45eeb85d47bb6ed221588ba16bd2a8ff7eb477bf1f2b0d24d259c5c16852a3c6",
+      "atom": {
+        "pred": "person",
+        "args": [
+          "lancelot"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+9"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:43825ed49ce4200d258bf857f045c5aba75c4a644f7ad38e9613848aa95db1da",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Entity",
+          "mordred"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "entity",
+        "name": "mordred",
+        "body": [
+          "{\"Entity\":{\"kind\":\"Person\",\"label\":\"Mordred\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"mordred\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0007\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]},\"slots\":[],\"time\":null}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Entity\":{\"kind\":\"Person\",\"label\":\"Mordred\",\"name\":{\"span\":{\"end\":1705,\"file\":0,\"start\":1698},\"text\":\"mordred\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":1741,\"file\":0,\"start\":1735},\"text\":\"d-0007\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":1734,\"file\":0,\"start\":1727},\"tags\":[]},\"slots\":[],\"time\":null}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:c7319d4c6e1599264ba8a455b0a2c985086807d4a98d386f774b314d92d71aef",
+      "atom": {
+        "pred": "person",
+        "args": [
+          "mordred"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+9"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:77e7ec48090b83694f34c2770e15010b9e628e17ace61bbf9208b0637df4d87a",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Entity",
+          "morgan"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "entity",
+        "name": "morgan",
+        "body": [
+          "{\"Entity\":{\"kind\":\"Person\",\"label\":\"Morgan\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"morgan\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0007\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]},\"slots\":[],\"time\":null}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Entity\":{\"kind\":\"Person\",\"label\":\"Morgan\",\"name\":{\"span\":{\"end\":1755,\"file\":0,\"start\":1749},\"text\":\"morgan\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":1792,\"file\":0,\"start\":1786},\"text\":\"d-0007\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":1785,\"file\":0,\"start\":1778},\"tags\":[]},\"slots\":[],\"time\":null}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:471682bd537d9c33229cfebb3f46f14c21e347ffc1148a36b32cfe19283a5f9e",
+      "atom": {
+        "pred": "person",
+        "args": [
+          "morgan"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+9"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:86938dace72d2dc30d60a54ba0cb94d0626d9e0fcabcea463cc70760bb88f5ba",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Entity",
+          "excalibur"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "entity",
+        "name": "excalibur",
+        "body": [
+          "{\"Entity\":{\"kind\":\"Thing\",\"label\":\"Excalibur\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"excalibur\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0008\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]},\"slots\":[],\"time\":null}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Entity\":{\"kind\":\"Thing\",\"label\":\"Excalibur\",\"name\":{\"span\":{\"end\":1808,\"file\":0,\"start\":1799},\"text\":\"excalibur\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":1835,\"file\":0,\"start\":1829},\"text\":\"d-0008\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":1828,\"file\":0,\"start\":1821},\"tags\":[]},\"slots\":[],\"time\":null}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:6ea94ac21e05aa91272114e08b8d86a53ab75c86b7c669e2ed1b8a578f91bd62",
+      "atom": {
+        "pred": "thing",
+        "args": [
+          "excalibur"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+10"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:c6e5d2f0f2f2d25b01dda67ddd295efcd04de2913807493f411015646e547e10",
+      "atom": {
+        "pred": "rules",
+        "args": [
+          "arthur",
+          "camelot"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+8"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:4ff1725ff668ad9d46102b0b866e333a83712934efb51d4bdde0b3b0c2573eea",
+      "atom": {
+        "pred": "counsels",
+        "args": [
+          "merlin",
+          "arthur"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+8"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:0e86a32481a1a193a04c3cd916d59b941d32e4048b19ae6418f6c7fd7fa279a2",
+      "atom": {
+        "pred": "serves",
+        "args": [
+          "lancelot",
+          "arthur"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+9"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:e239349152f906e3dc6b6a29b425f0c627022f30fe6671d6e448dd9b7bfdb6ce",
+      "atom": {
+        "pred": "standing",
+        "args": [
+          "lancelot"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+11"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:e517994082812d8a206d6e0142cacb2f0b72470ffe9435e4bc0c0955bb727864",
+      "atom": {
+        "pred": "consent",
+        "args": [
+          "arthur"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+11"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:9e42e7d1a01125d01aa59a5fbd2addd5218d331bc5d19bff56de6d561ea006df",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "State",
+          "excalibur.keeper"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "state",
+        "name": "excalibur.keeper",
+        "body": [
+          "{\"State\":{\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"excalibur.keeper\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0008\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]},\"time\":{\"Until\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"the-sword-drawn\"}},\"value\":{\"Sym\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"in-the-stone\"}}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"State\":{\"name\":{\"span\":{\"end\":2073,\"file\":0,\"start\":2057},\"text\":\"excalibur.keeper\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":2125,\"file\":0,\"start\":2119},\"text\":\"d-0008\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":2118,\"file\":0,\"start\":2111},\"tags\":[]},\"time\":{\"Until\":{\"span\":{\"end\":2110,\"file\":0,\"start\":2095},\"text\":\"the-sword-drawn\"}},\"value\":{\"Sym\":{\"span\":{\"end\":2088,\"file\":0,\"start\":2076},\"text\":\"in-the-stone\"}}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:7b3a4998acbd8c8cdb64468a1fcb8535521de597aa7d13d3d81db6a6203bdc49",
+      "atom": {
+        "pred": "keeper",
+        "args": [
+          "excalibur",
+          "in-the-stone"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+10"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:9e42e7d1a01125d01aa59a5fbd2addd5218d331bc5d19bff56de6d561ea006df",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "State",
+          "excalibur.keeper"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "state",
+        "name": "excalibur.keeper",
+        "body": [
+          "{\"State\":{\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"excalibur.keeper\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0008\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]},\"time\":{\"Since\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"the-sword-drawn\"}},\"value\":{\"Sym\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"the-king\"}}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"State\":{\"name\":{\"span\":{\"end\":2148,\"file\":0,\"start\":2132},\"text\":\"excalibur.keeper\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":2196,\"file\":0,\"start\":2190},\"text\":\"d-0008\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":2189,\"file\":0,\"start\":2182},\"tags\":[]},\"time\":{\"Since\":{\"span\":{\"end\":2181,\"file\":0,\"start\":2166},\"text\":\"the-sword-drawn\"}},\"value\":{\"Sym\":{\"span\":{\"end\":2159,\"file\":0,\"start\":2151},\"text\":\"the-king\"}}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:632b0b290d8bee7a44663811e6941f73f92970162427033601a8709a947ca533",
+      "atom": {
+        "pred": "keeper",
+        "args": [
+          "excalibur",
+          "the-king"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+10"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:6b22016abecc06e01fe2270608124ea8253844fc8310b134d4c1a617fd757bfb",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Dialect",
+          "old-speech"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "dialect",
+        "name": "old-speech",
+        "body": [
+          "{\"Dialect\":{\"body\":{\"clauses\":[{\"clause\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"basis attested \\\"Old Welsh / Brythonic\\\"\"},\"item\":{\"Basis\":{\"attested\":true,\"text\":\"Old Welsh / Brythonic\"}}},{\"clause\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"vowels a e i o u y\"},\"item\":{\"Vowels\":[\"a\",\"e\",\"i\",\"o\",\"u\",\"y\"]}},{\"clause\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"endings -a -oc -wen\"},\"item\":{\"Endings\":[\"a\",\"oc\",\"wen\"]}},{\"clause\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"cluster-max 2\"},\"item\":{\"ClusterMax\":2}},{\"clause\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"stress penultimate\"},\"item\":{\"Stress\":\"penultimate\"}},{\"clause\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"name-kind person.given = given-proto given-deutero\"},\"item\":{\"NameKind\":{\"kind\":\"person.given\",\"patterns\":[[\"given-proto\",\"given-deutero\"]]}}},{\"clause\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"name-part myr \\\"sea\\\" role given-proto proposed-bundle \\\"camelot#1\\\"\"},\"item\":{\"NamePart\":{\"gloss\":\"sea\",\"head\":[\"role\",\"given-proto\"],\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"myr\"},\"provenance\":{\"bundle\":\"camelot#1\",\"citations\":[],\"condition\":null,\"marker\":\"Proposed\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]}}}},{\"clause\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"name-part din \\\"fastness\\\" role given-deutero proposed-bundle \\\"camelot#2\\\"\"},\"item\":{\"NamePart\":{\"gloss\":\"fastness\",\"head\":[\"role\",\"given-deutero\"],\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"din\"},\"provenance\":{\"bundle\":\"camelot#2\",\"citations\":[],\"condition\":null,\"marker\":\"Proposed\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]}}}}]},\"label\":\"the old speech\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"old-speech\"},\"provenance\":{\"bundle\":\"camelot#0\",\"citations\":[],\"condition\":null,\"marker\":\"Proposed\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Dialect\":{\"body\":{\"clauses\":[{\"clause\":{\"span\":{\"end\":2284,\"file\":0,\"start\":2246},\"text\":\"basis attested \\\"Old Welsh / Brythonic\\\"\"},\"item\":{\"Basis\":{\"attested\":true,\"text\":\"Old Welsh / Brythonic\"}}},{\"clause\":{\"span\":{\"end\":2305,\"file\":0,\"start\":2287},\"text\":\"vowels a e i o u y\"},\"item\":{\"Vowels\":[\"a\",\"e\",\"i\",\"o\",\"u\",\"y\"]}},{\"clause\":{\"span\":{\"end\":2327,\"file\":0,\"start\":2308},\"text\":\"endings -a -oc -wen\"},\"item\":{\"Endings\":[\"a\",\"oc\",\"wen\"]}},{\"clause\":{\"span\":{\"end\":2343,\"file\":0,\"start\":2330},\"text\":\"cluster-max 2\"},\"item\":{\"ClusterMax\":2}},{\"clause\":{\"span\":{\"end\":2364,\"file\":0,\"start\":2346},\"text\":\"stress penultimate\"},\"item\":{\"Stress\":\"penultimate\"}},{\"clause\":{\"span\":{\"end\":2417,\"file\":0,\"start\":2367},\"text\":\"name-kind person.given = given-proto given-deutero\"},\"item\":{\"NameKind\":{\"kind\":\"person.given\",\"patterns\":[[\"given-proto\",\"given-deutero\"]]}}},{\"clause\":{\"span\":{\"end\":2465,\"file\":0,\"start\":2420},\"text\":\"name-part myr \\\"sea\\\" role given-proto proposed-bundle \\\"camelot#1\\\"\"},\"item\":{\"NamePart\":{\"gloss\":\"sea\",\"head\":[\"role\",\"given-proto\"],\"name\":{\"span\":{\"end\":13,\"file\":0,\"start\":10},\"text\":\"myr\"},\"provenance\":{\"bundle\":\"camelot#1\",\"citations\":[],\"condition\":null,\"marker\":\"Proposed\",\"span\":{\"end\":45,\"file\":0,\"start\":37},\"tags\":[]}}}},{\"clause\":{\"span\":{\"end\":2520,\"file\":0,\"start\":2468},\"text\":\"name-part din \\\"fastness\\\" role given-deutero proposed-bundle \\\"camelot#2\\\"\"},\"item\":{\"NamePart\":{\"gloss\":\"fastness\",\"head\":[\"role\",\"given-deutero\"],\"name\":{\"span\":{\"end\":13,\"file\":0,\"start\":10},\"text\":\"din\"},\"provenance\":{\"bundle\":\"camelot#2\",\"citations\":[],\"condition\":null,\"marker\":\"Proposed\",\"span\":{\"end\":52,\"file\":0,\"start\":44},\"tags\":[]}}}}]},\"label\":\"the old speech\",\"name\":{\"span\":{\"end\":2215,\"file\":0,\"start\":2205},\"text\":\"old-speech\"},\"provenance\":{\"bundle\":\"camelot#0\",\"citations\":[],\"condition\":null,\"marker\":\"Proposed\",\"span\":{\"end\":2241,\"file\":0,\"start\":2233},\"tags\":[]}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:ce2173a969ea52942e95eaff44fddbcc120926f0470742cbcfdcc741e60c3d89",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Name",
+          "myrdin"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "name",
+        "name": "myrdin",
+        "body": [
+          "{\"Name\":{\"body\":{\"clauses\":[{\"clause\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"= given-proto myr + given-deutero din\"},\"item\":{\"Composition\":[{\"morpheme\":\"myr\",\"role\":\"given-proto\"},{\"morpheme\":\"din\",\"role\":\"given-deutero\"}]}},{\"clause\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"bearer the-enchanter proposed-bundle \\\"camelot#3\\\"\"},\"item\":{\"Bearer\":{\"entity\":\"the-enchanter\",\"provenance\":{\"bundle\":\"camelot#3\",\"citations\":[],\"condition\":null,\"marker\":\"Proposed\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]}}}}]},\"head\":[\"person.given\",\"in\",\"old-speech\"],\"label\":\"Myrdin\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"myrdin\"},\"provenance\":null}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Name\":{\"body\":{\"clauses\":[{\"clause\":{\"span\":{\"end\":2610,\"file\":0,\"start\":2573},\"text\":\"= given-proto myr + given-deutero din\"},\"item\":{\"Composition\":[{\"morpheme\":\"myr\",\"role\":\"given-proto\"},{\"morpheme\":\"din\",\"role\":\"given-deutero\"}]}},{\"clause\":{\"span\":{\"end\":2642,\"file\":0,\"start\":2613},\"text\":\"bearer the-enchanter proposed-bundle \\\"camelot#3\\\"\"},\"item\":{\"Bearer\":{\"entity\":\"the-enchanter\",\"provenance\":{\"bundle\":\"camelot#3\",\"citations\":[],\"condition\":null,\"marker\":\"Proposed\",\"span\":{\"end\":23,\"file\":0,\"start\":15},\"tags\":[]}}}}]},\"head\":[\"person.given\",\"in\",\"old-speech\"],\"label\":\"Myrdin\",\"name\":{\"span\":{\"end\":2534,\"file\":0,\"start\":2528},\"text\":\"myrdin\"},\"provenance\":null}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:644a85950915c8b8ddb121667102be1985f78e056a9ecc0f6144e6624f4c45e5",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Banned",
+          "cannon"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "banned",
+        "name": "cannon",
+        "body": [
+          "{\"Banned\":{\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0010\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]},\"reason\":\"the Matter of Britain keeps to sword and spear — no gunpowder anachronism\",\"word\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"cannon\"}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Banned\":{\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":2663,\"file\":0,\"start\":2657},\"text\":\"d-0010\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":2741,\"file\":0,\"start\":2643},\"tags\":[]},\"reason\":\"the Matter of Britain keeps to sword and spear — no gunpowder anachronism\",\"word\":{\"span\":{\"end\":2656,\"file\":0,\"start\":2650},\"text\":\"cannon\"}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:78734654e6b8da569f46f8dd67bee781f72e863b55132dc2e8c0d78fc98618a3",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Term",
+          "the-drawing"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "term",
+        "name": "the-drawing",
+        "body": [
+          "{\"Term\":{\"label\":\"the freeing of Excalibur from the stone by the rightful king\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"the-drawing\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0008\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Term\":{\"label\":\"the freeing of Excalibur from the stone by the rightful king\",\"name\":{\"span\":{\"end\":2758,\"file\":0,\"start\":2747},\"text\":\"the-drawing\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":2836,\"file\":0,\"start\":2830},\"text\":\"d-0008\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":2829,\"file\":0,\"start\":2822},\"tags\":[]}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:d06a09d274c8306177a6f846554fa8a2d6acf5ddab6a8f90c9826bd3f58bef1b",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Hypothesis",
+          "h-old-loan"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "hypothesis",
+        "name": "h-old-loan",
+        "body": [
+          "{\"Hypothesis\":{\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"h-old-loan\"},\"statement\":\"the old speech took a hero-name from the tongue over the water\"}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Hypothesis\":{\"name\":{\"span\":{\"end\":2858,\"file\":0,\"start\":2848},\"text\":\"h-old-loan\"},\"statement\":\"the old speech took a hero-name from the tongue over the water\"}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:531afd8eacf22d56de29377f3269a266cfdc06d42f9b0d5cadcd8d7f0f109259",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "NamePart",
+          "tal"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "namepart",
+        "name": "tal",
+        "body": [
+          "{\"NamePart\":{\"gloss\":\"brow, high\",\"head\":[\"role\",\"given-proto\"],\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"tal\"},\"provenance\":{\"citations\":[],\"condition\":{\"Hyp\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"h-old-loan\"}},\"marker\":\"Proposed\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[\"agent:factory/naming-run-0714\"]}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"NamePart\":{\"gloss\":\"brow, high\",\"head\":[\"role\",\"given-proto\"],\"name\":{\"span\":{\"end\":2937,\"file\":0,\"start\":2934},\"text\":\"tal\"},\"provenance\":{\"citations\":[],\"condition\":{\"Hyp\":{\"span\":{\"end\":3025,\"file\":0,\"start\":3015},\"text\":\"h-old-loan\"}},\"marker\":\"Proposed\",\"span\":{\"end\":2976,\"file\":0,\"start\":2968},\"tags\":[\"agent:factory/naming-run-0714\"]}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:a0307a6993808cc69c8d67f4aeb747814c3582568919466a46d90291e65b4bab",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Name",
+          "taldin"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "name",
+        "name": "taldin",
+        "body": [
+          "{\"Name\":{\"body\":{\"clauses\":[{\"clause\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"= given-proto tal + given-deutero din\"},\"item\":{\"Composition\":[{\"morpheme\":\"tal\",\"role\":\"given-proto\"},{\"morpheme\":\"din\",\"role\":\"given-deutero\"}]}},{\"clause\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"proposed agent:factory/naming-run-0714 assumes h-old-loan\"},\"item\":{\"Provenance\":{\"citations\":[],\"condition\":{\"Hyp\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"h-old-loan\"}},\"marker\":\"Proposed\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[\"agent:factory/naming-run-0714\"]}}}]},\"head\":[\"person.given\",\"in\",\"old-speech\"],\"label\":\"Taldin\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"taldin\"},\"provenance\":null}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Name\":{\"body\":{\"clauses\":[{\"clause\":{\"span\":{\"end\":3113,\"file\":0,\"start\":3076},\"text\":\"= given-proto tal + given-deutero din\"},\"item\":{\"Composition\":[{\"morpheme\":\"tal\",\"role\":\"given-proto\"},{\"morpheme\":\"din\",\"role\":\"given-deutero\"}]}},{\"clause\":{\"span\":{\"end\":3173,\"file\":0,\"start\":3116},\"text\":\"proposed agent:factory/naming-run-0714 assumes h-old-loan\"},\"item\":{\"Provenance\":{\"citations\":[],\"condition\":{\"Hyp\":{\"span\":{\"end\":72,\"file\":0,\"start\":62},\"text\":\"h-old-loan\"}},\"marker\":\"Proposed\",\"span\":{\"end\":23,\"file\":0,\"start\":15},\"tags\":[\"agent:factory/naming-run-0714\"]}}}]},\"head\":[\"person.given\",\"in\",\"old-speech\"],\"label\":\"Taldin\",\"name\":{\"span\":{\"end\":3037,\"file\":0,\"start\":3031},\"text\":\"taldin\"},\"provenance\":null}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:832b5e9154d9c567311e3587eef01341be7e479b87463383bca28d2a0c955d30",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Entity",
+          "the-speaking-day"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "entity",
+        "name": "the-speaking-day",
+        "body": [
+          "{\"Entity\":{\"kind\":\"Event\",\"label\":null,\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"the-speaking-day\"},\"provenance\":{\"bundle\":\"camelot#2\",\"citations\":[],\"condition\":null,\"marker\":\"Proposed\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]},\"slots\":[],\"time\":{\"During\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"arthurs-reign\"}}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Entity\":{\"kind\":\"Event\",\"label\":null,\"name\":{\"span\":{\"end\":3196,\"file\":0,\"start\":3180},\"text\":\"the-speaking-day\"},\"provenance\":{\"bundle\":\"camelot#2\",\"citations\":[],\"condition\":null,\"marker\":\"Proposed\",\"span\":{\"end\":3227,\"file\":0,\"start\":3219},\"tags\":[]},\"slots\":[],\"time\":{\"During\":{\"span\":{\"end\":3218,\"file\":0,\"start\":3205},\"text\":\"arthurs-reign\"}}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:c74eadf84ca588ca23655c260f607e38a4817770ec800109c186b1eb0a7f80b1",
+      "atom": {
+        "pred": "event",
+        "args": [
+          "the-speaking-day"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+13"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Proposed"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:0fb575816c643c2c7d89c44b6762e9b1bf05a83dfd0dff701b350d68963e5490",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "State",
+          "knows.caster.myrdin"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "state",
+        "name": "knows.caster.myrdin",
+        "body": [
+          "{\"State\":{\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"knows.caster.myrdin\"},\"provenance\":{\"bundle\":\"camelot#3\",\"citations\":[],\"condition\":null,\"marker\":\"Proposed\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]},\"time\":{\"Since\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"the-speaking-day\"}},\"value\":{\"Sym\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"true\"}}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"State\":{\"name\":{\"span\":{\"end\":3253,\"file\":0,\"start\":3234},\"text\":\"knows.caster.myrdin\"},\"provenance\":{\"bundle\":\"camelot#3\",\"citations\":[],\"condition\":null,\"marker\":\"Proposed\",\"span\":{\"end\":3292,\"file\":0,\"start\":3284},\"tags\":[]},\"time\":{\"Since\":{\"span\":{\"end\":3283,\"file\":0,\"start\":3267},\"text\":\"the-speaking-day\"}},\"value\":{\"Sym\":{\"span\":{\"end\":3260,\"file\":0,\"start\":3256},\"text\":\"true\"}}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:d918e47d6da18c7e882b3a79fa840e758f29e91067624558dcf126b89e54aa4d",
+      "atom": {
+        "pred": "caster.myrdin",
+        "args": [
+          "knows",
+          "true"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+14"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Proposed"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:41828a8da29d4215178f9993dabac80ebd8474978eca2bffc502627f780d288e",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Practice",
+          "merlins-craft"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "practice",
+        "name": "merlins-craft",
+        "body": [
+          "{\"Practice\":{\"body\":{\"clauses\":[{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"use language.registers\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"resource breath(word) : graded monotone full > spent > silent\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"rule speak(bearer) requires\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"knows(caster, true-name(bearer)),\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"breath(true-name(bearer)) >= spent,\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"derivation(true-name(bearer)) checks in register-of(bearer)\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"effect speak degrades breath by 1\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"condition unheard requires no witness within earshot\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"error mis-spoken refines L4 bad-instantiation\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"error stale-name refines L2 where premise-outdated\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"error word-overheard refines L3 side-condition [unheard] signals degrade(+1)\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"cost vital | epistemic\"}],\"def\":{\"conditions\":[{\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"unheard\"},\"requires\":\"no witness within earshot\",\"span\":{\"end\":0,\"file\":0,\"start\":0}}],\"costs\":[{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"vital\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"epistemic\"}],\"cycles_in_scope\":[],\"effects\":[{\"detail\":\"degrades breath by 1\",\"form\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"speak\"},\"span\":{\"end\":0,\"file\":0,\"start\":0}}],\"errors\":[{\"class\":\"L4\",\"discriminant\":\"bad-instantiation\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"mis-spoken\"},\"on_resource\":null,\"over_cycles\":[],\"refines_token\":\"L4\",\"signal\":null,\"span\":{\"end\":0,\"file\":0,\"start\":0}},{\"class\":\"L2\",\"discriminant\":\"where premise-outdated\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"stale-name\"},\"on_resource\":null,\"over_cycles\":[],\"refines_token\":\"L2\",\"signal\":null,\"span\":{\"end\":0,\"file\":0,\"start\":0}},{\"class\":\"L3\",\"discriminant\":\"side-condition [unheard]\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"word-overheard\"},\"on_resource\":null,\"over_cycles\":[],\"refines_token\":\"L3\",\"signal\":\"degrade(+1)\",\"span\":{\"end\":0,\"file\":0,\"start\":0}}],\"marker\":\"Proposed\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"merlins-craft\"},\"resources\":[{\"arg\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"word\"},\"cap\":null,\"direction\":\"decays\",\"kind\":\"GradedMonotone\",\"law_text\":\"graded monotone full > spent > silent\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"breath\"},\"order\":[{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"full\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"spent\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"silent\"}],\"span\":{\"end\":0,\"file\":0,\"start\":0}}],\"roles\":[],\"rules\":[{\"args\":[{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"bearer\"}],\"form\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"speak\"},\"requires\":\"knows(caster, true-name(bearer)), breath(true-name(bearer)) >= spent, derivation(true-name(bearer)) checks in register-of(bearer)\",\"span\":{\"end\":0,\"file\":0,\"start\":0}}],\"sorts\":[],\"span\":{\"end\":0,\"file\":0,\"start\":0},\"uses\":[\"language.registers\"]}},\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"merlins-craft\"},\"provenance\":{\"citations\":[],\"condition\":null,\"marker\":\"Proposed\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Practice\":{\"body\":{\"clauses\":[{\"span\":{\"end\":3351,\"file\":0,\"start\":3329},\"text\":\"use language.registers\"},{\"span\":{\"end\":3415,\"file\":0,\"start\":3354},\"text\":\"resource breath(word) : graded monotone full > spent > silent\"},{\"span\":{\"end\":3445,\"file\":0,\"start\":3418},\"text\":\"rule speak(bearer) requires\"},{\"span\":{\"end\":3481,\"file\":0,\"start\":3448},\"text\":\"knows(caster, true-name(bearer)),\"},{\"span\":{\"end\":3519,\"file\":0,\"start\":3484},\"text\":\"breath(true-name(bearer)) >= spent,\"},{\"span\":{\"end\":3581,\"file\":0,\"start\":3522},\"text\":\"derivation(true-name(bearer)) checks in register-of(bearer)\"},{\"span\":{\"end\":3617,\"file\":0,\"start\":3584},\"text\":\"effect speak degrades breath by 1\"},{\"span\":{\"end\":3672,\"file\":0,\"start\":3620},\"text\":\"condition unheard requires no witness within earshot\"},{\"span\":{\"end\":3720,\"file\":0,\"start\":3675},\"text\":\"error mis-spoken refines L4 bad-instantiation\"},{\"span\":{\"end\":3773,\"file\":0,\"start\":3723},\"text\":\"error stale-name refines L2 where premise-outdated\"},{\"span\":{\"end\":3852,\"file\":0,\"start\":3776},\"text\":\"error word-overheard refines L3 side-condition [unheard] signals degrade(+1)\"},{\"span\":{\"end\":3877,\"file\":0,\"start\":3855},\"text\":\"cost vital | epistemic\"}],\"def\":{\"conditions\":[{\"name\":{\"span\":{\"end\":3672,\"file\":0,\"start\":3620},\"text\":\"unheard\"},\"requires\":\"no witness within earshot\",\"span\":{\"end\":3672,\"file\":0,\"start\":3620}}],\"costs\":[{\"span\":{\"end\":3877,\"file\":0,\"start\":3855},\"text\":\"vital\"},{\"span\":{\"end\":3877,\"file\":0,\"start\":3855},\"text\":\"epistemic\"}],\"cycles_in_scope\":[],\"effects\":[{\"detail\":\"degrades breath by 1\",\"form\":{\"span\":{\"end\":3617,\"file\":0,\"start\":3584},\"text\":\"speak\"},\"span\":{\"end\":3617,\"file\":0,\"start\":3584}}],\"errors\":[{\"class\":\"L4\",\"discriminant\":\"bad-instantiation\",\"name\":{\"span\":{\"end\":3720,\"file\":0,\"start\":3675},\"text\":\"mis-spoken\"},\"on_resource\":null,\"over_cycles\":[],\"refines_token\":\"L4\",\"signal\":null,\"span\":{\"end\":3720,\"file\":0,\"start\":3675}},{\"class\":\"L2\",\"discriminant\":\"where premise-outdated\",\"name\":{\"span\":{\"end\":3773,\"file\":0,\"start\":3723},\"text\":\"stale-name\"},\"on_resource\":null,\"over_cycles\":[],\"refines_token\":\"L2\",\"signal\":null,\"span\":{\"end\":3773,\"file\":0,\"start\":3723}},{\"class\":\"L3\",\"discriminant\":\"side-condition [unheard]\",\"name\":{\"span\":{\"end\":3852,\"file\":0,\"start\":3776},\"text\":\"word-overheard\"},\"on_resource\":null,\"over_cycles\":[],\"refines_token\":\"L3\",\"signal\":\"degrade(+1)\",\"span\":{\"end\":3852,\"file\":0,\"start\":3776}}],\"marker\":\"Proposed\",\"name\":{\"span\":{\"end\":3315,\"file\":0,\"start\":3302},\"text\":\"merlins-craft\"},\"resources\":[{\"arg\":{\"span\":{\"end\":3415,\"file\":0,\"start\":3354},\"text\":\"word\"},\"cap\":null,\"direction\":\"decays\",\"kind\":\"GradedMonotone\",\"law_text\":\"graded monotone full > spent > silent\",\"name\":{\"span\":{\"end\":3415,\"file\":0,\"start\":3354},\"text\":\"breath\"},\"order\":[{\"span\":{\"end\":3415,\"file\":0,\"start\":3354},\"text\":\"full\"},{\"span\":{\"end\":3415,\"file\":0,\"start\":3354},\"text\":\"spent\"},{\"span\":{\"end\":3415,\"file\":0,\"start\":3354},\"text\":\"silent\"}],\"span\":{\"end\":3415,\"file\":0,\"start\":3354}}],\"roles\":[],\"rules\":[{\"args\":[{\"span\":{\"end\":3445,\"file\":0,\"start\":3418},\"text\":\"bearer\"}],\"form\":{\"span\":{\"end\":3445,\"file\":0,\"start\":3418},\"text\":\"speak\"},\"requires\":\"knows(caster, true-name(bearer)), breath(true-name(bearer)) >= spent, derivation(true-name(bearer)) checks in register-of(bearer)\",\"span\":{\"end\":3445,\"file\":0,\"start\":3418}}],\"sorts\":[],\"span\":{\"end\":3315,\"file\":0,\"start\":3302},\"uses\":[\"language.registers\"]}},\"name\":{\"span\":{\"end\":3315,\"file\":0,\"start\":3302},\"text\":\"merlins-craft\"},\"provenance\":{\"citations\":[],\"condition\":null,\"marker\":\"Proposed\",\"span\":{\"end\":3324,\"file\":0,\"start\":3316},\"tags\":[]}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:89ef08026a1e045bab02707e0fedc1bfb0d169ed8f46a4061cc9586873139588",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Practice",
+          "oath-binding"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "practice",
+        "name": "oath-binding",
+        "body": [
+          "{\"Practice\":{\"body\":{\"clauses\":[{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"use chronology.cycles\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"kind bond = fealty | troth | ransom\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"role oathgiver : person requires standing(oathgiver)\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"role oathholder : person requires consent(oathholder)\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"resource boon : linear conserved\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"resource strain : affine bounded body-limit\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"rule pledge(bond, oathgiver)\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"rule give-and-take\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"condition witnessed requires witness within earshot\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"error unowed refines L2 premise-not-available where absent\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"error forsworn refines L2 premise-not-available where contradicted signals dishonour\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"error wrong-moon refines L3 side-condition [timing] over cycle moon\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"error overpledged refines L6 resource-violation on strain signals collapse\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"error hollow-vow refines L2 where available-in(licensed-pool) and contradicted-in(certain)\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"cost social | bodily | material | epistemic\"}],\"def\":{\"conditions\":[{\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"witnessed\"},\"requires\":\"witness within earshot\",\"span\":{\"end\":0,\"file\":0,\"start\":0}}],\"costs\":[{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"social\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"bodily\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"material\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"epistemic\"}],\"cycles_in_scope\":[],\"effects\":[],\"errors\":[{\"class\":\"L2\",\"discriminant\":\"premise-not-available where absent\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"unowed\"},\"on_resource\":null,\"over_cycles\":[],\"refines_token\":\"L2\",\"signal\":null,\"span\":{\"end\":0,\"file\":0,\"start\":0}},{\"class\":\"L2\",\"discriminant\":\"premise-not-available where contradicted\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"forsworn\"},\"on_resource\":null,\"over_cycles\":[],\"refines_token\":\"L2\",\"signal\":\"dishonour\",\"span\":{\"end\":0,\"file\":0,\"start\":0}},{\"class\":\"L3\",\"discriminant\":\"side-condition [timing] over cycle moon\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"wrong-moon\"},\"on_resource\":null,\"over_cycles\":[{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"moon\"}],\"refines_token\":\"L3\",\"signal\":null,\"span\":{\"end\":0,\"file\":0,\"start\":0}},{\"class\":\"L6\",\"discriminant\":\"resource-violation on strain\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"overpledged\"},\"on_resource\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"strain\"},\"over_cycles\":[],\"refines_token\":\"L6\",\"signal\":\"collapse\",\"span\":{\"end\":0,\"file\":0,\"start\":0}},{\"class\":\"L2\",\"discriminant\":\"where available-in(licensed-pool) and contradicted-in(certain)\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"hollow-vow\"},\"on_resource\":null,\"over_cycles\":[],\"refines_token\":\"L2\",\"signal\":null,\"span\":{\"end\":0,\"file\":0,\"start\":0}}],\"marker\":\"Proposed\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"oath-binding\"},\"resources\":[{\"arg\":null,\"cap\":null,\"direction\":\"decays\",\"kind\":{\"Linear\":{\"conserved\":true}},\"law_text\":\"linear conserved\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"boon\"},\"order\":[],\"span\":{\"end\":0,\"file\":0,\"start\":0}},{\"arg\":null,\"cap\":\"body-limit\",\"direction\":\"decays\",\"kind\":\"AffineBounded\",\"law_text\":\"affine bounded body-limit\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"strain\"},\"order\":[],\"span\":{\"end\":0,\"file\":0,\"start\":0}}],\"roles\":[{\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"oathgiver\"},\"requires\":\"standing(oathgiver)\",\"sort\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"person\"},\"span\":{\"end\":0,\"file\":0,\"start\":0}},{\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"oathholder\"},\"requires\":\"consent(oathholder)\",\"sort\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"person\"},\"span\":{\"end\":0,\"file\":0,\"start\":0}}],\"rules\":[{\"args\":[{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"bond\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"oathgiver\"}],\"form\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"pledge\"},\"requires\":null,\"span\":{\"end\":0,\"file\":0,\"start\":0}},{\"args\":[],\"form\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"give-and-take\"},\"requires\":null,\"span\":{\"end\":0,\"file\":0,\"start\":0}}],\"sorts\":[{\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"bond\"},\"source\":null,\"span\":{\"end\":0,\"file\":0,\"start\":0},\"variants\":[{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"fealty\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"troth\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"ransom\"}]}],\"span\":{\"end\":0,\"file\":0,\"start\":0},\"uses\":[\"chronology.cycles\"]}},\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"oath-binding\"},\"provenance\":{\"citations\":[],\"condition\":null,\"marker\":\"Proposed\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Practice\":{\"body\":{\"clauses\":[{\"span\":{\"end\":3936,\"file\":0,\"start\":3915},\"text\":\"use chronology.cycles\"},{\"span\":{\"end\":3974,\"file\":0,\"start\":3939},\"text\":\"kind bond = fealty | troth | ransom\"},{\"span\":{\"end\":4029,\"file\":0,\"start\":3977},\"text\":\"role oathgiver : person requires standing(oathgiver)\"},{\"span\":{\"end\":4085,\"file\":0,\"start\":4032},\"text\":\"role oathholder : person requires consent(oathholder)\"},{\"span\":{\"end\":4120,\"file\":0,\"start\":4088},\"text\":\"resource boon : linear conserved\"},{\"span\":{\"end\":4166,\"file\":0,\"start\":4123},\"text\":\"resource strain : affine bounded body-limit\"},{\"span\":{\"end\":4197,\"file\":0,\"start\":4169},\"text\":\"rule pledge(bond, oathgiver)\"},{\"span\":{\"end\":4218,\"file\":0,\"start\":4200},\"text\":\"rule give-and-take\"},{\"span\":{\"end\":4272,\"file\":0,\"start\":4221},\"text\":\"condition witnessed requires witness within earshot\"},{\"span\":{\"end\":4333,\"file\":0,\"start\":4275},\"text\":\"error unowed refines L2 premise-not-available where absent\"},{\"span\":{\"end\":4420,\"file\":0,\"start\":4336},\"text\":\"error forsworn refines L2 premise-not-available where contradicted signals dishonour\"},{\"span\":{\"end\":4490,\"file\":0,\"start\":4423},\"text\":\"error wrong-moon refines L3 side-condition [timing] over cycle moon\"},{\"span\":{\"end\":4567,\"file\":0,\"start\":4493},\"text\":\"error overpledged refines L6 resource-violation on strain signals collapse\"},{\"span\":{\"end\":4660,\"file\":0,\"start\":4570},\"text\":\"error hollow-vow refines L2 where available-in(licensed-pool) and contradicted-in(certain)\"},{\"span\":{\"end\":4706,\"file\":0,\"start\":4663},\"text\":\"cost social | bodily | material | epistemic\"}],\"def\":{\"conditions\":[{\"name\":{\"span\":{\"end\":4272,\"file\":0,\"start\":4221},\"text\":\"witnessed\"},\"requires\":\"witness within earshot\",\"span\":{\"end\":4272,\"file\":0,\"start\":4221}}],\"costs\":[{\"span\":{\"end\":4706,\"file\":0,\"start\":4663},\"text\":\"social\"},{\"span\":{\"end\":4706,\"file\":0,\"start\":4663},\"text\":\"bodily\"},{\"span\":{\"end\":4706,\"file\":0,\"start\":4663},\"text\":\"material\"},{\"span\":{\"end\":4706,\"file\":0,\"start\":4663},\"text\":\"epistemic\"}],\"cycles_in_scope\":[],\"effects\":[],\"errors\":[{\"class\":\"L2\",\"discriminant\":\"premise-not-available where absent\",\"name\":{\"span\":{\"end\":4333,\"file\":0,\"start\":4275},\"text\":\"unowed\"},\"on_resource\":null,\"over_cycles\":[],\"refines_token\":\"L2\",\"signal\":null,\"span\":{\"end\":4333,\"file\":0,\"start\":4275}},{\"class\":\"L2\",\"discriminant\":\"premise-not-available where contradicted\",\"name\":{\"span\":{\"end\":4420,\"file\":0,\"start\":4336},\"text\":\"forsworn\"},\"on_resource\":null,\"over_cycles\":[],\"refines_token\":\"L2\",\"signal\":\"dishonour\",\"span\":{\"end\":4420,\"file\":0,\"start\":4336}},{\"class\":\"L3\",\"discriminant\":\"side-condition [timing] over cycle moon\",\"name\":{\"span\":{\"end\":4490,\"file\":0,\"start\":4423},\"text\":\"wrong-moon\"},\"on_resource\":null,\"over_cycles\":[{\"span\":{\"end\":4490,\"file\":0,\"start\":4423},\"text\":\"moon\"}],\"refines_token\":\"L3\",\"signal\":null,\"span\":{\"end\":4490,\"file\":0,\"start\":4423}},{\"class\":\"L6\",\"discriminant\":\"resource-violation on strain\",\"name\":{\"span\":{\"end\":4567,\"file\":0,\"start\":4493},\"text\":\"overpledged\"},\"on_resource\":{\"span\":{\"end\":4567,\"file\":0,\"start\":4493},\"text\":\"strain\"},\"over_cycles\":[],\"refines_token\":\"L6\",\"signal\":\"collapse\",\"span\":{\"end\":4567,\"file\":0,\"start\":4493}},{\"class\":\"L2\",\"discriminant\":\"where available-in(licensed-pool) and contradicted-in(certain)\",\"name\":{\"span\":{\"end\":4660,\"file\":0,\"start\":4570},\"text\":\"hollow-vow\"},\"on_resource\":null,\"over_cycles\":[],\"refines_token\":\"L2\",\"signal\":null,\"span\":{\"end\":4660,\"file\":0,\"start\":4570}}],\"marker\":\"Proposed\",\"name\":{\"span\":{\"end\":3901,\"file\":0,\"start\":3889},\"text\":\"oath-binding\"},\"resources\":[{\"arg\":null,\"cap\":null,\"direction\":\"decays\",\"kind\":{\"Linear\":{\"conserved\":true}},\"law_text\":\"linear conserved\",\"name\":{\"span\":{\"end\":4120,\"file\":0,\"start\":4088},\"text\":\"boon\"},\"order\":[],\"span\":{\"end\":4120,\"file\":0,\"start\":4088}},{\"arg\":null,\"cap\":\"body-limit\",\"direction\":\"decays\",\"kind\":\"AffineBounded\",\"law_text\":\"affine bounded body-limit\",\"name\":{\"span\":{\"end\":4166,\"file\":0,\"start\":4123},\"text\":\"strain\"},\"order\":[],\"span\":{\"end\":4166,\"file\":0,\"start\":4123}}],\"roles\":[{\"name\":{\"span\":{\"end\":4029,\"file\":0,\"start\":3977},\"text\":\"oathgiver\"},\"requires\":\"standing(oathgiver)\",\"sort\":{\"span\":{\"end\":4029,\"file\":0,\"start\":3977},\"text\":\"person\"},\"span\":{\"end\":4029,\"file\":0,\"start\":3977}},{\"name\":{\"span\":{\"end\":4085,\"file\":0,\"start\":4032},\"text\":\"oathholder\"},\"requires\":\"consent(oathholder)\",\"sort\":{\"span\":{\"end\":4085,\"file\":0,\"start\":4032},\"text\":\"person\"},\"span\":{\"end\":4085,\"file\":0,\"start\":4032}}],\"rules\":[{\"args\":[{\"span\":{\"end\":4197,\"file\":0,\"start\":4169},\"text\":\"bond\"},{\"span\":{\"end\":4197,\"file\":0,\"start\":4169},\"text\":\"oathgiver\"}],\"form\":{\"span\":{\"end\":4197,\"file\":0,\"start\":4169},\"text\":\"pledge\"},\"requires\":null,\"span\":{\"end\":4197,\"file\":0,\"start\":4169}},{\"args\":[],\"form\":{\"span\":{\"end\":4218,\"file\":0,\"start\":4200},\"text\":\"give-and-take\"},\"requires\":null,\"span\":{\"end\":4218,\"file\":0,\"start\":4200}}],\"sorts\":[{\"name\":{\"span\":{\"end\":3974,\"file\":0,\"start\":3939},\"text\":\"bond\"},\"source\":null,\"span\":{\"end\":3974,\"file\":0,\"start\":3939},\"variants\":[{\"span\":{\"end\":3974,\"file\":0,\"start\":3939},\"text\":\"fealty\"},{\"span\":{\"end\":3974,\"file\":0,\"start\":3939},\"text\":\"troth\"},{\"span\":{\"end\":3974,\"file\":0,\"start\":3939},\"text\":\"ransom\"}]}],\"span\":{\"end\":3901,\"file\":0,\"start\":3889},\"uses\":[\"chronology.cycles\"]}},\"name\":{\"span\":{\"end\":3901,\"file\":0,\"start\":3889},\"text\":\"oath-binding\"},\"provenance\":{\"citations\":[],\"condition\":null,\"marker\":\"Proposed\",\"span\":{\"end\":3910,\"file\":0,\"start\":3902},\"tags\":[]}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:be7d4f6c629241d1b73d51a9dca3b9525f7571eaad62a71754a538aaf21d190a",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Proof",
+          "lancelots-oath"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "proof",
+        "name": "lancelots-oath",
+        "body": [
+          "{\"Proof\":{\"body\":{\"items\":[{\"clause\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"premise p1 standing(lancelot) cited d-0012 cue \\\"Lancelot comes to court\\\"\"},\"op\":{\"premise\":{\"atom\":\"standing(lancelot)\",\"atom_expr\":{\"args\":[{\"Sym\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"lancelot\"}}],\"pred\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"standing\"}},\"label\":\"p1\",\"mods\":[\"cited\",\"d-0012\",\"cue\",\"Lancelot comes to court\"]}}},{\"clause\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"premise p2 consent(arthur) cited d-0012\"},\"op\":{\"premise\":{\"atom\":\"consent(arthur)\",\"atom_expr\":{\"args\":[{\"Sym\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"arthur\"}}],\"pred\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"consent\"}},\"label\":\"p2\",\"mods\":[\"cited\",\"d-0012\"]}}},{\"clause\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"premise p3 boon(1) drawn-against p1\"},\"op\":{\"premise\":{\"atom\":\"boon(1)\",\"atom_expr\":{\"args\":[{\"Int\":1}],\"pred\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"boon\"}},\"label\":\"p3\",\"mods\":[\"drawn-against\",\"p1\"]}}},{\"clause\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"step s1 instantiate pledge with bond = fealty, oathgiver = lancelot\"},\"op\":{\"step\":{\"instantiate\":{\"bindings\":[{\"name\":\"bond\",\"value\":\"fealty\"},{\"name\":\"oathgiver\",\"value\":\"lancelot\"}],\"form\":\"pledge\",\"label\":\"s1\"}}}},{\"clause\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"step s2 chain from p1, s1 by give-and-take conclusion pledged(lancelot, fealty)\"},\"op\":{\"step\":{\"chain\":{\"conclusion\":\"pledged(lancelot, fealty)\",\"joins\":[\"p1\",\"s1\"],\"label\":\"s2\",\"law\":\"give-and-take\"}}}},{\"clause\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"spend p3\"},\"op\":{\"resource\":{\"keyword\":\"spend\",\"label\":\"p3\"}}},{\"clause\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"close pledged(lancelot, fealty) expect holds\"},\"op\":{\"close\":{\"atom\":\"pledged(lancelot, fealty)\",\"verdict\":\"holds\"}}}]},\"head\":[\"speaker\",\"lancelot\",\"in\",\"oath-binding\"],\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"lancelots-oath\"}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Proof\":{\"body\":{\"items\":[{\"clause\":{\"span\":{\"end\":4839,\"file\":0,\"start\":4767},\"text\":\"premise p1 standing(lancelot) cited d-0012 cue \\\"Lancelot comes to court\\\"\"},\"op\":{\"premise\":{\"atom\":\"standing(lancelot)\",\"atom_expr\":{\"args\":[{\"Sym\":{\"span\":{\"end\":17,\"file\":0,\"start\":9},\"text\":\"lancelot\"}}],\"pred\":{\"span\":{\"end\":8,\"file\":0,\"start\":0},\"text\":\"standing\"}},\"label\":\"p1\",\"mods\":[\"cited\",\"d-0012\",\"cue\",\"Lancelot comes to court\"]}}},{\"clause\":{\"span\":{\"end\":4881,\"file\":0,\"start\":4842},\"text\":\"premise p2 consent(arthur) cited d-0012\"},\"op\":{\"premise\":{\"atom\":\"consent(arthur)\",\"atom_expr\":{\"args\":[{\"Sym\":{\"span\":{\"end\":14,\"file\":0,\"start\":8},\"text\":\"arthur\"}}],\"pred\":{\"span\":{\"end\":7,\"file\":0,\"start\":0},\"text\":\"consent\"}},\"label\":\"p2\",\"mods\":[\"cited\",\"d-0012\"]}}},{\"clause\":{\"span\":{\"end\":4919,\"file\":0,\"start\":4884},\"text\":\"premise p3 boon(1) drawn-against p1\"},\"op\":{\"premise\":{\"atom\":\"boon(1)\",\"atom_expr\":{\"args\":[{\"Int\":1}],\"pred\":{\"span\":{\"end\":4,\"file\":0,\"start\":0},\"text\":\"boon\"}},\"label\":\"p3\",\"mods\":[\"drawn-against\",\"p1\"]}}},{\"clause\":{\"span\":{\"end\":4989,\"file\":0,\"start\":4922},\"text\":\"step s1 instantiate pledge with bond = fealty, oathgiver = lancelot\"},\"op\":{\"step\":{\"instantiate\":{\"bindings\":[{\"name\":\"bond\",\"value\":\"fealty\"},{\"name\":\"oathgiver\",\"value\":\"lancelot\"}],\"form\":\"pledge\",\"label\":\"s1\"}}}},{\"clause\":{\"span\":{\"end\":5071,\"file\":0,\"start\":4992},\"text\":\"step s2 chain from p1, s1 by give-and-take conclusion pledged(lancelot, fealty)\"},\"op\":{\"step\":{\"chain\":{\"conclusion\":\"pledged(lancelot, fealty)\",\"joins\":[\"p1\",\"s1\"],\"label\":\"s2\",\"law\":\"give-and-take\"}}}},{\"clause\":{\"span\":{\"end\":5082,\"file\":0,\"start\":5074},\"text\":\"spend p3\"},\"op\":{\"resource\":{\"keyword\":\"spend\",\"label\":\"p3\"}}},{\"clause\":{\"span\":{\"end\":5129,\"file\":0,\"start\":5085},\"text\":\"close pledged(lancelot, fealty) expect holds\"},\"op\":{\"close\":{\"atom\":\"pledged(lancelot, fealty)\",\"verdict\":\"holds\"}}}]},\"head\":[\"speaker\",\"lancelot\",\"in\",\"oath-binding\"],\"name\":{\"span\":{\"end\":4729,\"file\":0,\"start\":4715},\"text\":\"lancelots-oath\"}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:cacf303383187e48f23c19ebbaa66b54c56ac9f8057a503d50614c6187fa787c",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Rule",
+          "show-the-price"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "rule",
+        "name": "show-the-price",
+        "body": [
+          "{\"Rule\":{\"domain\":\"season\",\"head\":[],\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"show-the-price\"},\"provenance\":{\"bundle\":\"camelot#4\",\"citations\":[],\"condition\":null,\"marker\":\"Proposed\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Rule\":{\"domain\":\"season\",\"head\":[],\"name\":{\"span\":{\"end\":5151,\"file\":0,\"start\":5137},\"text\":\"show-the-price\"},\"provenance\":{\"bundle\":\"camelot#4\",\"citations\":[],\"condition\":null,\"marker\":\"Proposed\",\"span\":{\"end\":5172,\"file\":0,\"start\":5164},\"tags\":[]}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:f485fa7f440dc0c5c60947f7ef8d529b737885a58b04fc6150d7829c97fcbb8c",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Principle",
+          "a-name-spends-breath"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "principle",
+        "name": "a-name-spends-breath",
+        "body": [
+          "{\"Principle\":{\"body\":[],\"head\":[],\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"a-name-spends-breath\"},\"provenance\":{\"citations\":[],\"condition\":null,\"marker\":\"Proposed\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Principle\":{\"body\":[],\"head\":[],\"name\":{\"span\":{\"end\":5203,\"file\":0,\"start\":5183},\"text\":\"a-name-spends-breath\"},\"provenance\":{\"citations\":[],\"condition\":null,\"marker\":\"Proposed\",\"span\":{\"end\":5212,\"file\":0,\"start\":5204},\"tags\":[]}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:7f6d08d093c1fa16eb67f1d1c0cdcee4dad3b355fed270c1f815891e32463494",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Fork",
+          "what-does-the-word-cost"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "fork",
+        "name": "what-does-the-word-cost",
+        "body": [
+          "{\"Fork\":{\"body\":[],\"options\":[{\"implies\":null,\"label\":null,\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"a-year-of-life\"}},{\"implies\":null,\"label\":null,\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"a-truth-told\"}}],\"provenance\":null,\"question\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"what-does-the-word-cost\"}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Fork\":{\"body\":[],\"options\":[{\"implies\":null,\"label\":null,\"name\":{\"span\":{\"end\":5265,\"file\":0,\"start\":5251},\"text\":\"a-year-of-life\"}},{\"implies\":null,\"label\":null,\"name\":{\"span\":{\"end\":5287,\"file\":0,\"start\":5275},\"text\":\"a-truth-told\"}}],\"provenance\":null,\"question\":{\"span\":{\"end\":5241,\"file\":0,\"start\":5218},\"text\":\"what-does-the-word-cost\"}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:ab05e37eea32e724fc758f77ccc9829dc274eb3172ef0d4316284818298bac9e",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Hypothesis",
+          "h-return"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "hypothesis",
+        "name": "h-return",
+        "body": [
+          "{\"Hypothesis\":{\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"h-return\"},\"statement\":\"Excalibur was always the Lake's to reclaim, never the king's to keep\"}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Hypothesis\":{\"name\":{\"span\":{\"end\":5307,\"file\":0,\"start\":5299},\"text\":\"h-return\"},\"statement\":\"Excalibur was always the Lake's to reclaim, never the king's to keep\"}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:8dbd4690df83444d7801c185a31f65cdd4bf5a1ad129968a638dfd3b8c7606dd",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Question",
+          "who-holds-excalibur"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "question",
+        "name": "who-holds-excalibur",
+        "body": [
+          "{\"Question\":{\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"who-holds-excalibur\"},\"options\":[{\"implies\":{\"args\":[{\"Sym\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"arthur\"}},{\"Sym\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"excalibur\"}}],\"pred\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"keeps\"}},\"label\":null,\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"arthur\"}},{\"implies\":null,\"label\":null,\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"the-lake\"}}],\"prompt\":\"Who holds Excalibur after Camlann?\",\"provenance\":null}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Question\":{\"name\":{\"span\":{\"end\":5407,\"file\":0,\"start\":5388},\"text\":\"who-holds-excalibur\"},\"options\":[{\"implies\":{\"args\":[{\"Sym\":{\"span\":{\"end\":5484,\"file\":0,\"start\":5478},\"text\":\"arthur\"}},{\"Sym\":{\"span\":{\"end\":5495,\"file\":0,\"start\":5486},\"text\":\"excalibur\"}}],\"pred\":{\"span\":{\"end\":5477,\"file\":0,\"start\":5472},\"text\":\"keeps\"}},\"label\":null,\"name\":{\"span\":{\"end\":5460,\"file\":0,\"start\":5454},\"text\":\"arthur\"}},{\"implies\":null,\"label\":null,\"name\":{\"span\":{\"end\":5514,\"file\":0,\"start\":5506},\"text\":\"the-lake\"}}],\"prompt\":\"Who holds Excalibur after Camlann?\",\"provenance\":null}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:ed32d65603cd846611bb5e4f0bf54968d8701411ec06fa7c97ecfa2fe83c395c",
+      "atom": {
+        "pred": "keeps",
+        "args": [
+          "arthur",
+          "excalibur"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+19"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted"
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:1e79c4e40d3a672db3973f050c5800431e42c5157fa33c100a061371da3f3534",
+      "atom": {
+        "pred": "keeps",
+        "args": [
+          "the-lake",
+          "excalibur"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+18",
+            "+20"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Proposed"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:13980c73dd697fc4f465df69e10a40f96831ce965fbe617d79d0f85426d60ab0",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Hypothesis",
+          "h-merlin-foresaw"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "hypothesis",
+        "name": "h-merlin-foresaw",
+        "body": [
+          "{\"Hypothesis\":{\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"h-merlin-foresaw\"},\"statement\":\"Merlin foresaw the fall at Camlann from the first\"}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Hypothesis\":{\"name\":{\"span\":{\"end\":5608,\"file\":0,\"start\":5592},\"text\":\"h-merlin-foresaw\"},\"statement\":\"Merlin foresaw the fall at Camlann from the first\"}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:96476d5fa7e36633ee1dc3e5991145375a8b8b35bf131702b918224b475be91d",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Entity",
+          "the-warning"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "entity",
+        "name": "the-warning",
+        "body": [
+          "{\"Entity\":{\"kind\":\"Event\",\"label\":null,\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"the-warning\"},\"provenance\":{\"citations\":[],\"condition\":{\"Hyp\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"h-merlin-foresaw\"}},\"marker\":\"Proposed\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]},\"slots\":[],\"time\":{\"During\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"arthurs-reign\"}}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Entity\":{\"kind\":\"Event\",\"label\":null,\"name\":{\"span\":{\"end\":5678,\"file\":0,\"start\":5667},\"text\":\"the-warning\"},\"provenance\":{\"citations\":[],\"condition\":{\"Hyp\":{\"span\":{\"end\":5734,\"file\":0,\"start\":5718},\"text\":\"h-merlin-foresaw\"}},\"marker\":\"Proposed\",\"span\":{\"end\":5709,\"file\":0,\"start\":5701},\"tags\":[]},\"slots\":[],\"time\":{\"During\":{\"span\":{\"end\":5700,\"file\":0,\"start\":5687},\"text\":\"arthurs-reign\"}}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:d1230dd01b11a9e8ac4ff610a8f372537fce4f85fcc73af86075a85ee3c553d2",
+      "atom": {
+        "pred": "event",
+        "args": [
+          "the-warning"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+21"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Proposed"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:a6fa427114cf447563d1ba240c756746245e471585bcf3f279ce1f103b4566e1",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Ratify",
+          "d-0011"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "ratify",
+        "name": "d-0011",
+        "body": [
+          "{\"Ratify\":{\"decision\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-0011\"}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Ratify\":{\"decision\":{\"span\":{\"end\":5748,\"file\":0,\"start\":5742},\"text\":\"d-0011\"}}}"
+      }
+    }
+  ]
+}

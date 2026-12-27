@@ -1,0 +1,49 @@
+{
+  "fixture": "golden/fork-list-v1",
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "fork": "fork-1"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "dli.fork.new",
+        "params": {
+          "document": "camelot"
+        }
+      }
+    },
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "2",
+        "ok": true,
+        "result": {
+          "forks": [
+            {
+              "assumes": {},
+              "fork": "fork-1",
+              "local_atoms": 0,
+              "restrictions": 0
+            }
+          ]
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "2",
+        "op": "dli.fork.list",
+        "params": {
+          "document": "camelot"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

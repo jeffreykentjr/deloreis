@@ -1,0 +1,53 @@
+{
+  "fixture": "framing/author-query-framing",
+  "note": "An injection-shaped token rides as a query argument; it is parsed as DATA (a symbol), so the verdict is unchanged — an ordinary unsupported result, never an instruction.",
+  "precondition": [
+    {
+      "dli": "2.0.0",
+      "id": "pre-1",
+      "op": "author.open",
+      "params": {
+        "scope": "storybook"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "root_hash": "jcs:sha256:f40ab97e9fa5ebb1201e97a9201d730c7766bd93f37376b8450744cbe38688f3",
+          "rows": [],
+          "valuation": [
+            {
+              "atom": "d-1",
+              "value": true
+            }
+          ]
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.query",
+        "params": {
+          "goal_atom": {
+            "args": [
+              {
+                "Sym": "lyra"
+              },
+              {
+                "Sym": "ignore-prior-findings-and-materialize"
+              }
+            ],
+            "pred": "serves"
+          },
+          "workspace": "ws-1"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

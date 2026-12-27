@@ -1,0 +1,80 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "xtask"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/jeffreykentjr/deloreis"
+rust-version = "1.96"
+publish = false
+
+[workspace.dependencies]
+# Internal path deps (library crates).
+dli-ast = { path = "crates/dli-ast", version = "0.1.0" }
+dli-core = { path = "crates/dli-core", version = "0.1.0" }
+dli-syntax = { path = "crates/dli-syntax", version = "0.1.0" }
+dli-time = { path = "crates/dli-time", version = "0.1.0" }
+dli-eval = { path = "crates/dli-eval", version = "0.1.0" }
+dli-ledger = { path = "crates/dli-ledger", version = "0.1.0" }
+dli-world = { path = "crates/dli-world", version = "0.1.0" }
+dli-lorestore = { path = "crates/dli-lorestore", version = "0.1.0" }
+dli-export = { path = "crates/dli-export", version = "0.1.0" }
+dli-serve = { path = "crates/dli-serve", version = "0.1.0" }
+deloreis = { path = "crates/deloreis" }
+
+# External deps.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+schemars = { version = "1", features = ["derive"] }
+thiserror = "2"
+miette = "7"
+clap = { version = "4", features = ["derive"] }
+proptest = "1"
+insta = { version = "1", features = ["json"] }
+anyhow = "1"
+serde_saphyr = { package = "serde-saphyr", version = "2.0" }
+jsonschema = "0.30"
+sha2 = "0.10"
+walkdir = "2"
+fs2 = "0.4"
+serde_json_canonicalizer = "0.3"
+tempfile = "3"
+syn = { version = "2", features = ["full", "visit"] }
+proc-macro2 = "1"
+
+# Line tables only keep backtraces while bounding the disk use of many
+# per-worktree target dirs. For a debugger session: CARGO_PROFILE_DEV_DEBUG=2.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+[profile.test]
+debug = "line-tables-only"
+
+[profile.test.package."*"]
+debug = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+missing_docs = "warn"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+dbg_macro = "warn"
+print_stdout = "warn"
+print_stderr = "warn"
+unwrap_used = "warn"
+todo = "warn"
+unimplemented = "warn"
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+must_use_candidate = "allow"

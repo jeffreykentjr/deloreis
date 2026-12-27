@@ -1,0 +1,44 @@
+{
+  "fixture": "golden/author-declare-functional-v1",
+  "note": "Contract 1.6 functional declaration: declare a predicate single-valued (a functional dependency). The op stages a carriage-only Decl::Functional and returns the mutation result with the new workspace digest.",
+  "precondition": [
+    {
+      "dli": "2.0.0",
+      "id": "pre-1",
+      "op": "author.open",
+      "params": {
+        "scope": "storybook"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "rendered": [
+            "functional rank proposed session-fd"
+          ],
+          "workspace_digest": "jcs:sha256:8052d64f202d6e4503212e6415d1ae96e5c64066576b736956527e5458582e1b"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.declare_functional",
+        "params": {
+          "pred": "rank",
+          "provenance": {
+            "kind": "proposed",
+            "origin": "session-fd"
+          },
+          "workspace": "ws-1"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

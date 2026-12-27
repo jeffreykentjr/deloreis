@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AuthorBranchParams",
+  "description": "`author.branch` params. `name`/`from` apply to `create`; `name` alone\napplies to `delete`; `list` ignores both. `expected_ref` fences `create`'s\nFROM branch or `delete`'s target branch.",
+  "type": "object",
+  "properties": {
+    "action": {
+      "description": "Create, list, or delete.",
+      "$ref": "#/$defs/BranchAction"
+    },
+    "expected_ref": {
+      "description": "Fence `create`'s FROM branch, or `delete`'s target branch, on its\ncurrent whole-ref digest. A mismatch is\n`stale-fence`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "from": {
+      "description": "The source branch to create from (default `main`).",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "name": {
+      "description": "The branch name to create or delete (required for `create`/`delete`).",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "workspace": {
+      "description": "The workspace whose lorestore the branch lives in.",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "workspace",
+    "action"
+  ],
+  "$defs": {
+    "BranchAction": {
+      "description": "The branch action: create a new branch, list the existing ones, or delete\none.",
+      "oneOf": [
+        {
+          "description": "Create a new branch at the source branch's head.",
+          "type": "string",
+          "const": "create"
+        },
+        {
+          "description": "List every branch.",
+          "type": "string",
+          "const": "list"
+        },
+        {
+          "description": "Delete a branch: pointer removal only, no\nobject GC. Refuses `main`, and refuses while any open workspace still\ntargets the branch.",
+          "type": "string",
+          "const": "delete"
+        }
+      ]
+    }
+  }
+}

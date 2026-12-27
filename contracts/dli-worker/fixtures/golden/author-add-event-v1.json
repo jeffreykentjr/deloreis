@@ -1,0 +1,45 @@
+{
+  "fixture": "golden/author-add-event-v1",
+  "precondition": [
+    {
+      "dli": "2.0.0",
+      "id": "pre-1",
+      "op": "author.open",
+      "params": {
+        "scope": "storybook"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "rendered": [
+            "event the-crossing \"The Crossing\" during first-tides proposed session-fx01"
+          ],
+          "workspace_digest": "jcs:sha256:7f4677d604bbf58d3e0771348b9c763402e2e999189e32aa30f0b6c03c797b3e"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.add_event",
+        "params": {
+          "era": "first-tides",
+          "id": "the-crossing",
+          "name": "The Crossing",
+          "provenance": {
+            "kind": "proposed",
+            "origin": "session-fx01"
+          },
+          "workspace": "ws-1"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

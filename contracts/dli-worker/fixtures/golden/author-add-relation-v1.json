@@ -1,0 +1,68 @@
+{
+  "fixture": "golden/author-add-relation-v1",
+  "precondition": [
+    {
+      "dli": "2.0.0",
+      "id": "pre-1",
+      "op": "author.open",
+      "params": {
+        "scope": "storybook"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "findings": [
+            {
+              "citations": [],
+              "code": "entity.unknown",
+              "grade": "checked",
+              "message": "No entity \"mireth\" is in scope. The claim is staged but cannot materialize until it exists.",
+              "repair": {
+                "candidates": [],
+                "kind": "resolve-entity"
+              },
+              "severity": "error"
+            },
+            {
+              "citations": [],
+              "code": "entity.unknown",
+              "grade": "checked",
+              "message": "No entity \"the-warden\" is in scope. The claim is staged but cannot materialize until it exists.",
+              "repair": {
+                "candidates": [],
+                "kind": "resolve-entity"
+              },
+              "severity": "error"
+            }
+          ],
+          "rendered": [
+            "serves(mireth, the-warden) proposed session-fx01"
+          ],
+          "workspace_digest": "jcs:sha256:1107266a06bcf4f1c871c115fb236395bb954a6efe3c7c039f75324158ab4b58"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.add_relation",
+        "params": {
+          "from": "mireth",
+          "provenance": {
+            "kind": "proposed",
+            "origin": "session-fx01"
+          },
+          "relation": "serves",
+          "to": "the-warden",
+          "workspace": "ws-1"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

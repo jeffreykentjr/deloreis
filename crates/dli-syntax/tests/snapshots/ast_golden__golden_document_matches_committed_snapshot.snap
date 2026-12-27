@@ -1,0 +1,3889 @@
+---
+source: crates/dli-syntax/tests/ast_golden.rs
+expression: document
+---
+{
+  "scope": {
+    "name": {
+      "text": "camelot",
+      "span": {
+        "file": 0,
+        "start": 6,
+        "end": 13
+      }
+    },
+    "span": {
+      "file": 0,
+      "start": 0,
+      "end": 13
+    }
+  },
+  "decls": [
+    {
+      "Use": {
+        "target": {
+          "text": "language",
+          "span": {
+            "file": 0,
+            "start": 19,
+            "end": 27
+          }
+        },
+        "span": {
+          "file": 0,
+          "start": 15,
+          "end": 27
+        }
+      }
+    },
+    {
+      "Use": {
+        "target": {
+          "text": "chronology",
+          "span": {
+            "file": 0,
+            "start": 32,
+            "end": 42
+          }
+        },
+        "span": {
+          "file": 0,
+          "start": 28,
+          "end": 42
+        }
+      }
+    },
+    {
+      "Ratify": {
+        "decision": {
+          "text": "d-0001",
+          "span": {
+            "file": 0,
+            "start": 50,
+            "end": 56
+          }
+        }
+      }
+    },
+    {
+      "Ratify": {
+        "decision": {
+          "text": "d-0002",
+          "span": {
+            "file": 0,
+            "start": 64,
+            "end": 70
+          }
+        }
+      }
+    },
+    {
+      "Ratify": {
+        "decision": {
+          "text": "d-0003",
+          "span": {
+            "file": 0,
+            "start": 78,
+            "end": 84
+          }
+        }
+      }
+    },
+    {
+      "Ratify": {
+        "decision": {
+          "text": "d-0004",
+          "span": {
+            "file": 0,
+            "start": 92,
+            "end": 98
+          }
+        }
+      }
+    },
+    {
+      "Ratify": {
+        "decision": {
+          "text": "d-0005",
+          "span": {
+            "file": 0,
+            "start": 106,
+            "end": 112
+          }
+        }
+      }
+    },
+    {
+      "Ratify": {
+        "decision": {
+          "text": "d-0006",
+          "span": {
+            "file": 0,
+            "start": 120,
+            "end": 126
+          }
+        }
+      }
+    },
+    {
+      "Ratify": {
+        "decision": {
+          "text": "d-0007",
+          "span": {
+            "file": 0,
+            "start": 134,
+            "end": 140
+          }
+        }
+      }
+    },
+    {
+      "Ratify": {
+        "decision": {
+          "text": "d-0008",
+          "span": {
+            "file": 0,
+            "start": 148,
+            "end": 154
+          }
+        }
+      }
+    },
+    {
+      "Ratify": {
+        "decision": {
+          "text": "d-0009",
+          "span": {
+            "file": 0,
+            "start": 162,
+            "end": 168
+          }
+        }
+      }
+    },
+    {
+      "Ratify": {
+        "decision": {
+          "text": "d-0010",
+          "span": {
+            "file": 0,
+            "start": 176,
+            "end": 182
+          }
+        }
+      }
+    },
+    {
+      "Ratify": {
+        "decision": {
+          "text": "d-0012",
+          "span": {
+            "file": 0,
+            "start": 190,
+            "end": 196
+          }
+        }
+      }
+    },
+    {
+      "Entity": {
+        "kind": "Era",
+        "name": {
+          "text": "uthers-time",
+          "span": {
+            "file": 0,
+            "start": 201,
+            "end": 212
+          }
+        },
+        "label": null,
+        "time": {
+          "Order": [
+            {
+              "text": "arthurs-reign",
+              "span": {
+                "file": 0,
+                "start": 215,
+                "end": 228
+              }
+            },
+            {
+              "text": "after-camlann",
+              "span": {
+                "file": 0,
+                "start": 231,
+                "end": 244
+              }
+            }
+          ]
+        },
+        "slots": [],
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0001",
+                "span": {
+                  "file": 0,
+                  "start": 253,
+                  "end": 259
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 245,
+            "end": 252
+          }
+        }
+      }
+    },
+    {
+      "Entity": {
+        "kind": "Event",
+        "name": {
+          "text": "the-sword-drawn",
+          "span": {
+            "file": 0,
+            "start": 266,
+            "end": 281
+          }
+        },
+        "label": null,
+        "time": {
+          "During": {
+            "text": "uthers-time",
+            "span": {
+              "file": 0,
+              "start": 298,
+              "end": 309
+            }
+          }
+        },
+        "slots": [],
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0002",
+                "span": {
+                  "file": 0,
+                  "start": 318,
+                  "end": 324
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 310,
+            "end": 317
+          }
+        }
+      }
+    },
+    {
+      "Entity": {
+        "kind": "Event",
+        "name": {
+          "text": "the-round-table-founded",
+          "span": {
+            "file": 0,
+            "start": 331,
+            "end": 354
+          }
+        },
+        "label": null,
+        "time": {
+          "During": {
+            "text": "arthurs-reign",
+            "span": {
+              "file": 0,
+              "start": 363,
+              "end": 376
+            }
+          }
+        },
+        "slots": [],
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0002",
+                "span": {
+                  "file": 0,
+                  "start": 385,
+                  "end": 391
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 377,
+            "end": 384
+          }
+        }
+      }
+    },
+    {
+      "Entity": {
+        "kind": "Event",
+        "name": {
+          "text": "the-grail-quest",
+          "span": {
+            "file": 0,
+            "start": 398,
+            "end": 413
+          }
+        },
+        "label": null,
+        "time": {
+          "During": {
+            "text": "arthurs-reign",
+            "span": {
+              "file": 0,
+              "start": 430,
+              "end": 443
+            }
+          }
+        },
+        "slots": [],
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0003",
+                "span": {
+                  "file": 0,
+                  "start": 452,
+                  "end": 458
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 444,
+            "end": 451
+          }
+        }
+      }
+    },
+    {
+      "Entity": {
+        "kind": "Event",
+        "name": {
+          "text": "the-battle-of-camlann",
+          "span": {
+            "file": 0,
+            "start": 465,
+            "end": 486
+          }
+        },
+        "label": null,
+        "time": {
+          "During": {
+            "text": "arthurs-reign",
+            "span": {
+              "file": 0,
+              "start": 497,
+              "end": 510
+            }
+          }
+        },
+        "slots": [],
+        "provenance": {
+          "marker": "Proposed",
+          "citations": [],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 511,
+            "end": 519
+          }
+        }
+      }
+    },
+    {
+      "Before": {
+        "earlier": {
+          "text": "the-round-table-founded",
+          "span": {
+            "file": 0,
+            "start": 527,
+            "end": 550
+          }
+        },
+        "later": {
+          "text": "the-battle-of-camlann",
+          "span": {
+            "file": 0,
+            "start": 554,
+            "end": 575
+          }
+        },
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0003",
+                "span": {
+                  "file": 0,
+                  "start": 584,
+                  "end": 590
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 576,
+            "end": 583
+          }
+        }
+      }
+    },
+    {
+      "Narration": {
+        "head": [
+          "vantage",
+          "after-camlann"
+        ],
+        "provenance": null
+      }
+    },
+    {
+      "Cycle": {
+        "name": {
+          "text": "moon",
+          "span": {
+            "file": 0,
+            "start": 629,
+            "end": 633
+          }
+        },
+        "modulus": 29,
+        "spokes": [],
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0009",
+                "span": {
+                  "file": 0,
+                  "start": 646,
+                  "end": 652
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 638,
+            "end": 645
+          }
+        }
+      }
+    },
+    {
+      "Cycle": {
+        "name": {
+          "text": "season",
+          "span": {
+            "file": 0,
+            "start": 659,
+            "end": 665
+          }
+        },
+        "modulus": 4,
+        "spokes": [
+          {
+            "text": "spring",
+            "span": {
+              "file": 0,
+              "start": 671,
+              "end": 677
+            }
+          },
+          {
+            "text": "summer",
+            "span": {
+              "file": 0,
+              "start": 680,
+              "end": 686
+            }
+          },
+          {
+            "text": "autumn",
+            "span": {
+              "file": 0,
+              "start": 689,
+              "end": 695
+            }
+          },
+          {
+            "text": "winter",
+            "span": {
+              "file": 0,
+              "start": 698,
+              "end": 704
+            }
+          }
+        ],
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0009",
+                "span": {
+                  "file": 0,
+                  "start": 713,
+                  "end": 719
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 705,
+            "end": 712
+          }
+        }
+      }
+    },
+    {
+      "Rule": {
+        "name": {
+          "text": "uthers-time-held-back",
+          "span": {
+            "file": 0,
+            "start": 725,
+            "end": 746
+          }
+        },
+        "domain": "order",
+        "head": [],
+        "body": {
+          "clauses": [
+            {
+              "clause": {
+                "text": ": listener-learns(during uthers-time _) requires act > 1",
+                "span": {
+                  "file": 0,
+                  "start": 775,
+                  "end": 831
+                }
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0009",
+                "span": {
+                  "file": 0,
+                  "start": 766,
+                  "end": 772
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 758,
+            "end": 765
+          }
+        }
+      }
+    },
+    {
+      "Entity": {
+        "kind": "Place",
+        "name": {
+          "text": "camelot",
+          "span": {
+            "file": 0,
+            "start": 838,
+            "end": 845
+          }
+        },
+        "label": "Camelot",
+        "time": null,
+        "slots": [],
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0004",
+                "span": {
+                  "file": 0,
+                  "start": 878,
+                  "end": 884
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 870,
+            "end": 877
+          }
+        }
+      }
+    },
+    {
+      "Entity": {
+        "kind": "Place",
+        "name": {
+          "text": "the-lake",
+          "span": {
+            "file": 0,
+            "start": 891,
+            "end": 899
+          }
+        },
+        "label": "The Lake",
+        "time": null,
+        "slots": [],
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0004",
+                "span": {
+                  "file": 0,
+                  "start": 931,
+                  "end": 937
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 923,
+            "end": 930
+          }
+        }
+      }
+    },
+    {
+      "Entity": {
+        "kind": "Place",
+        "name": {
+          "text": "avalon",
+          "span": {
+            "file": 0,
+            "start": 944,
+            "end": 950
+          }
+        },
+        "label": "Avalon",
+        "time": null,
+        "slots": [],
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0004",
+                "span": {
+                  "file": 0,
+                  "start": 984,
+                  "end": 990
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 976,
+            "end": 983
+          }
+        }
+      }
+    },
+    {
+      "Entity": {
+        "kind": "Place",
+        "name": {
+          "text": "camlann",
+          "span": {
+            "file": 0,
+            "start": 997,
+            "end": 1004
+          }
+        },
+        "label": "Camlann",
+        "time": null,
+        "slots": [],
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0005",
+                "span": {
+                  "file": 0,
+                  "start": 1037,
+                  "end": 1043
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 1029,
+            "end": 1036
+          }
+        }
+      }
+    },
+    {
+      "Entity": {
+        "kind": "Place",
+        "name": {
+          "text": "tintagel",
+          "span": {
+            "file": 0,
+            "start": 1050,
+            "end": 1058
+          }
+        },
+        "label": "Tintagel",
+        "time": null,
+        "slots": [],
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0005",
+                "span": {
+                  "file": 0,
+                  "start": 1090,
+                  "end": 1096
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 1082,
+            "end": 1089
+          }
+        }
+      }
+    },
+    {
+      "Entity": {
+        "kind": "Place",
+        "name": {
+          "text": "the-waste-land",
+          "span": {
+            "file": 0,
+            "start": 1103,
+            "end": 1117
+          }
+        },
+        "label": "The Waste Land",
+        "time": null,
+        "slots": [],
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0005",
+                "span": {
+                  "file": 0,
+                  "start": 1143,
+                  "end": 1149
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 1135,
+            "end": 1142
+          }
+        }
+      }
+    },
+    {
+      "Fact": {
+        "atom": {
+          "pred": {
+            "text": "adjacent",
+            "span": {
+              "file": 0,
+              "start": 1150,
+              "end": 1158
+            }
+          },
+          "args": [
+            {
+              "Sym": {
+                "text": "camelot",
+                "span": {
+                  "file": 0,
+                  "start": 1159,
+                  "end": 1166
+                }
+              }
+            },
+            {
+              "Sym": {
+                "text": "the-lake",
+                "span": {
+                  "file": 0,
+                  "start": 1168,
+                  "end": 1176
+                }
+              }
+            }
+          ]
+        },
+        "triple": false,
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0004",
+                "span": {
+                  "file": 0,
+                  "start": 1192,
+                  "end": 1198
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 1184,
+            "end": 1191
+          }
+        }
+      }
+    },
+    {
+      "Fact": {
+        "atom": {
+          "pred": {
+            "text": "adjacent",
+            "span": {
+              "file": 0,
+              "start": 1199,
+              "end": 1207
+            }
+          },
+          "args": [
+            {
+              "Sym": {
+                "text": "camelot",
+                "span": {
+                  "file": 0,
+                  "start": 1208,
+                  "end": 1215
+                }
+              }
+            },
+            {
+              "Sym": {
+                "text": "camlann",
+                "span": {
+                  "file": 0,
+                  "start": 1217,
+                  "end": 1224
+                }
+              }
+            }
+          ]
+        },
+        "triple": false,
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0004",
+                "span": {
+                  "file": 0,
+                  "start": 1241,
+                  "end": 1247
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 1233,
+            "end": 1240
+          }
+        }
+      }
+    },
+    {
+      "Fact": {
+        "atom": {
+          "pred": {
+            "text": "adjacent",
+            "span": {
+              "file": 0,
+              "start": 1248,
+              "end": 1256
+            }
+          },
+          "args": [
+            {
+              "Sym": {
+                "text": "camelot",
+                "span": {
+                  "file": 0,
+                  "start": 1257,
+                  "end": 1264
+                }
+              }
+            },
+            {
+              "Sym": {
+                "text": "tintagel",
+                "span": {
+                  "file": 0,
+                  "start": 1266,
+                  "end": 1274
+                }
+              }
+            }
+          ]
+        },
+        "triple": false,
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0005",
+                "span": {
+                  "file": 0,
+                  "start": 1290,
+                  "end": 1296
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 1282,
+            "end": 1289
+          }
+        }
+      }
+    },
+    {
+      "Fact": {
+        "atom": {
+          "pred": {
+            "text": "adjacent",
+            "span": {
+              "file": 0,
+              "start": 1297,
+              "end": 1305
+            }
+          },
+          "args": [
+            {
+              "Sym": {
+                "text": "the-lake",
+                "span": {
+                  "file": 0,
+                  "start": 1306,
+                  "end": 1314
+                }
+              }
+            },
+            {
+              "Sym": {
+                "text": "avalon",
+                "span": {
+                  "file": 0,
+                  "start": 1316,
+                  "end": 1322
+                }
+              }
+            }
+          ]
+        },
+        "triple": false,
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0005",
+                "span": {
+                  "file": 0,
+                  "start": 1339,
+                  "end": 1345
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 1331,
+            "end": 1338
+          }
+        }
+      }
+    },
+    {
+      "Fact": {
+        "atom": {
+          "pred": {
+            "text": "adjacent",
+            "span": {
+              "file": 0,
+              "start": 1346,
+              "end": 1354
+            }
+          },
+          "args": [
+            {
+              "Sym": {
+                "text": "camlann",
+                "span": {
+                  "file": 0,
+                  "start": 1355,
+                  "end": 1362
+                }
+              }
+            },
+            {
+              "Sym": {
+                "text": "the-waste-land",
+                "span": {
+                  "file": 0,
+                  "start": 1364,
+                  "end": 1378
+                }
+              }
+            }
+          ]
+        },
+        "triple": false,
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0005",
+                "span": {
+                  "file": 0,
+                  "start": 1388,
+                  "end": 1394
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 1380,
+            "end": 1387
+          }
+        }
+      }
+    },
+    {
+      "Fact": {
+        "atom": {
+          "pred": {
+            "text": "adjacent",
+            "span": {
+              "file": 0,
+              "start": 1395,
+              "end": 1403
+            }
+          },
+          "args": [
+            {
+              "Sym": {
+                "text": "the-waste-land",
+                "span": {
+                  "file": 0,
+                  "start": 1404,
+                  "end": 1418
+                }
+              }
+            },
+            {
+              "Sym": {
+                "text": "avalon",
+                "span": {
+                  "file": 0,
+                  "start": 1420,
+                  "end": 1426
+                }
+              }
+            }
+          ]
+        },
+        "triple": false,
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0005",
+                "span": {
+                  "file": 0,
+                  "start": 1437,
+                  "end": 1443
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 1429,
+            "end": 1436
+          }
+        }
+      }
+    },
+    {
+      "Fact": {
+        "atom": {
+          "pred": {
+            "text": "adjacent",
+            "span": {
+              "file": 0,
+              "start": 1444,
+              "end": 1452
+            }
+          },
+          "args": [
+            {
+              "Sym": {
+                "text": "tintagel",
+                "span": {
+                  "file": 0,
+                  "start": 1453,
+                  "end": 1461
+                }
+              }
+            },
+            {
+              "Sym": {
+                "text": "the-lake",
+                "span": {
+                  "file": 0,
+                  "start": 1463,
+                  "end": 1471
+                }
+              }
+            }
+          ]
+        },
+        "triple": false,
+        "provenance": {
+          "marker": "Proposed",
+          "citations": [],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 1478,
+            "end": 1486
+          }
+        }
+      }
+    },
+    {
+      "Entity": {
+        "kind": "Person",
+        "name": {
+          "text": "arthur",
+          "span": {
+            "file": 0,
+            "start": 1494,
+            "end": 1500
+          }
+        },
+        "label": "Arthur, the King",
+        "time": null,
+        "slots": [],
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0006",
+                "span": {
+                  "file": 0,
+                  "start": 1531,
+                  "end": 1537
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 1523,
+            "end": 1530
+          }
+        }
+      }
+    },
+    {
+      "Entity": {
+        "kind": "Person",
+        "name": {
+          "text": "merlin",
+          "span": {
+            "file": 0,
+            "start": 1545,
+            "end": 1551
+          }
+        },
+        "label": "Merlin",
+        "time": null,
+        "slots": [],
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0006",
+                "span": {
+                  "file": 0,
+                  "start": 1582,
+                  "end": 1588
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 1574,
+            "end": 1581
+          }
+        }
+      }
+    },
+    {
+      "Entity": {
+        "kind": "Person",
+        "name": {
+          "text": "guinevere",
+          "span": {
+            "file": 0,
+            "start": 1596,
+            "end": 1605
+          }
+        },
+        "label": "Guinevere",
+        "time": null,
+        "slots": [],
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0006",
+                "span": {
+                  "file": 0,
+                  "start": 1633,
+                  "end": 1639
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 1625,
+            "end": 1632
+          }
+        }
+      }
+    },
+    {
+      "Entity": {
+        "kind": "Person",
+        "name": {
+          "text": "lancelot",
+          "span": {
+            "file": 0,
+            "start": 1647,
+            "end": 1655
+          }
+        },
+        "label": "Lancelot",
+        "time": null,
+        "slots": [],
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0007",
+                "span": {
+                  "file": 0,
+                  "start": 1684,
+                  "end": 1690
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 1676,
+            "end": 1683
+          }
+        }
+      }
+    },
+    {
+      "Entity": {
+        "kind": "Person",
+        "name": {
+          "text": "mordred",
+          "span": {
+            "file": 0,
+            "start": 1698,
+            "end": 1705
+          }
+        },
+        "label": "Mordred",
+        "time": null,
+        "slots": [],
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0007",
+                "span": {
+                  "file": 0,
+                  "start": 1735,
+                  "end": 1741
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 1727,
+            "end": 1734
+          }
+        }
+      }
+    },
+    {
+      "Entity": {
+        "kind": "Person",
+        "name": {
+          "text": "morgan",
+          "span": {
+            "file": 0,
+            "start": 1749,
+            "end": 1755
+          }
+        },
+        "label": "Morgan",
+        "time": null,
+        "slots": [],
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0007",
+                "span": {
+                  "file": 0,
+                  "start": 1786,
+                  "end": 1792
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 1778,
+            "end": 1785
+          }
+        }
+      }
+    },
+    {
+      "Entity": {
+        "kind": "Thing",
+        "name": {
+          "text": "excalibur",
+          "span": {
+            "file": 0,
+            "start": 1799,
+            "end": 1808
+          }
+        },
+        "label": "Excalibur",
+        "time": null,
+        "slots": [],
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0008",
+                "span": {
+                  "file": 0,
+                  "start": 1829,
+                  "end": 1835
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 1821,
+            "end": 1828
+          }
+        }
+      }
+    },
+    {
+      "Fact": {
+        "atom": {
+          "pred": {
+            "text": "rules",
+            "span": {
+              "file": 0,
+              "start": 1848,
+              "end": 1853
+            }
+          },
+          "args": [
+            {
+              "Sym": {
+                "text": "arthur",
+                "span": {
+                  "file": 0,
+                  "start": 1841,
+                  "end": 1847
+                }
+              }
+            },
+            {
+              "Sym": {
+                "text": "camelot",
+                "span": {
+                  "file": 0,
+                  "start": 1854,
+                  "end": 1861
+                }
+              }
+            }
+          ]
+        },
+        "triple": true,
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0006",
+                "span": {
+                  "file": 0,
+                  "start": 1872,
+                  "end": 1878
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 1864,
+            "end": 1871
+          }
+        }
+      }
+    },
+    {
+      "Fact": {
+        "atom": {
+          "pred": {
+            "text": "counsels",
+            "span": {
+              "file": 0,
+              "start": 1891,
+              "end": 1899
+            }
+          },
+          "args": [
+            {
+              "Sym": {
+                "text": "merlin",
+                "span": {
+                  "file": 0,
+                  "start": 1884,
+                  "end": 1890
+                }
+              }
+            },
+            {
+              "Sym": {
+                "text": "arthur",
+                "span": {
+                  "file": 0,
+                  "start": 1900,
+                  "end": 1906
+                }
+              }
+            }
+          ]
+        },
+        "triple": true,
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0006",
+                "span": {
+                  "file": 0,
+                  "start": 1915,
+                  "end": 1921
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 1907,
+            "end": 1914
+          }
+        }
+      }
+    },
+    {
+      "Fact": {
+        "atom": {
+          "pred": {
+            "text": "serves",
+            "span": {
+              "file": 0,
+              "start": 1936,
+              "end": 1942
+            }
+          },
+          "args": [
+            {
+              "Sym": {
+                "text": "lancelot",
+                "span": {
+                  "file": 0,
+                  "start": 1927,
+                  "end": 1935
+                }
+              }
+            },
+            {
+              "Sym": {
+                "text": "arthur",
+                "span": {
+                  "file": 0,
+                  "start": 1943,
+                  "end": 1949
+                }
+              }
+            }
+          ]
+        },
+        "triple": true,
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0007",
+                "span": {
+                  "file": 0,
+                  "start": 1958,
+                  "end": 1964
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 1950,
+            "end": 1957
+          }
+        }
+      }
+    },
+    {
+      "Fact": {
+        "atom": {
+          "pred": {
+            "text": "standing",
+            "span": {
+              "file": 0,
+              "start": 1965,
+              "end": 1973
+            }
+          },
+          "args": [
+            {
+              "Sym": {
+                "text": "lancelot",
+                "span": {
+                  "file": 0,
+                  "start": 1974,
+                  "end": 1982
+                }
+              }
+            }
+          ]
+        },
+        "triple": false,
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0012",
+                "span": {
+                  "file": 0,
+                  "start": 2001,
+                  "end": 2007
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 1993,
+            "end": 2000
+          }
+        }
+      }
+    },
+    {
+      "Fact": {
+        "atom": {
+          "pred": {
+            "text": "consent",
+            "span": {
+              "file": 0,
+              "start": 2008,
+              "end": 2015
+            }
+          },
+          "args": [
+            {
+              "Sym": {
+                "text": "arthur",
+                "span": {
+                  "file": 0,
+                  "start": 2016,
+                  "end": 2022
+                }
+              }
+            }
+          ]
+        },
+        "triple": false,
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0012",
+                "span": {
+                  "file": 0,
+                  "start": 2044,
+                  "end": 2050
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 2036,
+            "end": 2043
+          }
+        }
+      }
+    },
+    {
+      "State": {
+        "name": {
+          "text": "excalibur.keeper",
+          "span": {
+            "file": 0,
+            "start": 2057,
+            "end": 2073
+          }
+        },
+        "value": {
+          "Sym": {
+            "text": "in-the-stone",
+            "span": {
+              "file": 0,
+              "start": 2076,
+              "end": 2088
+            }
+          }
+        },
+        "time": {
+          "Until": {
+            "text": "the-sword-drawn",
+            "span": {
+              "file": 0,
+              "start": 2095,
+              "end": 2110
+            }
+          }
+        },
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0008",
+                "span": {
+                  "file": 0,
+                  "start": 2119,
+                  "end": 2125
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 2111,
+            "end": 2118
+          }
+        }
+      }
+    },
+    {
+      "State": {
+        "name": {
+          "text": "excalibur.keeper",
+          "span": {
+            "file": 0,
+            "start": 2132,
+            "end": 2148
+          }
+        },
+        "value": {
+          "Sym": {
+            "text": "the-king",
+            "span": {
+              "file": 0,
+              "start": 2151,
+              "end": 2159
+            }
+          }
+        },
+        "time": {
+          "Since": {
+            "text": "the-sword-drawn",
+            "span": {
+              "file": 0,
+              "start": 2166,
+              "end": 2181
+            }
+          }
+        },
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0008",
+                "span": {
+                  "file": 0,
+                  "start": 2190,
+                  "end": 2196
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 2182,
+            "end": 2189
+          }
+        }
+      }
+    },
+    {
+      "Dialect": {
+        "name": {
+          "text": "old-speech",
+          "span": {
+            "file": 0,
+            "start": 2205,
+            "end": 2215
+          }
+        },
+        "label": "the old speech",
+        "body": {
+          "clauses": [
+            {
+              "clause": {
+                "text": "basis attested \"Old Welsh / Brythonic\"",
+                "span": {
+                  "file": 0,
+                  "start": 2246,
+                  "end": 2284
+                }
+              },
+              "item": {
+                "Basis": {
+                  "attested": true,
+                  "text": "Old Welsh / Brythonic"
+                }
+              }
+            },
+            {
+              "clause": {
+                "text": "vowels a e i o u y",
+                "span": {
+                  "file": 0,
+                  "start": 2287,
+                  "end": 2305
+                }
+              },
+              "item": {
+                "Vowels": [
+                  "a",
+                  "e",
+                  "i",
+                  "o",
+                  "u",
+                  "y"
+                ]
+              }
+            },
+            {
+              "clause": {
+                "text": "endings -a -oc -wen",
+                "span": {
+                  "file": 0,
+                  "start": 2308,
+                  "end": 2327
+                }
+              },
+              "item": {
+                "Endings": [
+                  "a",
+                  "oc",
+                  "wen"
+                ]
+              }
+            },
+            {
+              "clause": {
+                "text": "cluster-max 2",
+                "span": {
+                  "file": 0,
+                  "start": 2330,
+                  "end": 2343
+                }
+              },
+              "item": {
+                "ClusterMax": 2
+              }
+            },
+            {
+              "clause": {
+                "text": "stress penultimate",
+                "span": {
+                  "file": 0,
+                  "start": 2346,
+                  "end": 2364
+                }
+              },
+              "item": {
+                "Stress": "penultimate"
+              }
+            },
+            {
+              "clause": {
+                "text": "name-kind person.given = given-proto given-deutero",
+                "span": {
+                  "file": 0,
+                  "start": 2367,
+                  "end": 2417
+                }
+              },
+              "item": {
+                "NameKind": {
+                  "kind": "person.given",
+                  "patterns": [
+                    [
+                      "given-proto",
+                      "given-deutero"
+                    ]
+                  ]
+                }
+              }
+            },
+            {
+              "clause": {
+                "text": "name-part myr \"sea\" role given-proto proposed",
+                "span": {
+                  "file": 0,
+                  "start": 2420,
+                  "end": 2465
+                }
+              },
+              "item": {
+                "NamePart": {
+                  "name": {
+                    "text": "myr",
+                    "span": {
+                      "file": 0,
+                      "start": 10,
+                      "end": 13
+                    }
+                  },
+                  "gloss": "sea",
+                  "head": [
+                    "role",
+                    "given-proto"
+                  ],
+                  "provenance": {
+                    "marker": "Proposed",
+                    "citations": [],
+                    "condition": null,
+                    "tags": [],
+                    "span": {
+                      "file": 0,
+                      "start": 37,
+                      "end": 45
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "clause": {
+                "text": "name-part din \"fastness\" role given-deutero proposed",
+                "span": {
+                  "file": 0,
+                  "start": 2468,
+                  "end": 2520
+                }
+              },
+              "item": {
+                "NamePart": {
+                  "name": {
+                    "text": "din",
+                    "span": {
+                      "file": 0,
+                      "start": 10,
+                      "end": 13
+                    }
+                  },
+                  "gloss": "fastness",
+                  "head": [
+                    "role",
+                    "given-deutero"
+                  ],
+                  "provenance": {
+                    "marker": "Proposed",
+                    "citations": [],
+                    "condition": null,
+                    "tags": [],
+                    "span": {
+                      "file": 0,
+                      "start": 44,
+                      "end": 52
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "marker": "Proposed",
+          "citations": [],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 2233,
+            "end": 2241
+          }
+        }
+      }
+    },
+    {
+      "Name": {
+        "name": {
+          "text": "myrdin",
+          "span": {
+            "file": 0,
+            "start": 2528,
+            "end": 2534
+          }
+        },
+        "label": "Myrdin",
+        "head": [
+          "person.given",
+          "in",
+          "old-speech"
+        ],
+        "body": {
+          "clauses": [
+            {
+              "clause": {
+                "text": "= given-proto myr + given-deutero din",
+                "span": {
+                  "file": 0,
+                  "start": 2573,
+                  "end": 2610
+                }
+              },
+              "item": {
+                "Composition": [
+                  {
+                    "role": "given-proto",
+                    "morpheme": "myr"
+                  },
+                  {
+                    "role": "given-deutero",
+                    "morpheme": "din"
+                  }
+                ]
+              }
+            },
+            {
+              "clause": {
+                "text": "bearer the-enchanter proposed",
+                "span": {
+                  "file": 0,
+                  "start": 2613,
+                  "end": 2642
+                }
+              },
+              "item": {
+                "Bearer": {
+                  "entity": "the-enchanter",
+                  "provenance": {
+                    "marker": "Proposed",
+                    "citations": [],
+                    "condition": null,
+                    "tags": [],
+                    "span": {
+                      "file": 0,
+                      "start": 15,
+                      "end": 23
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "provenance": null
+      }
+    },
+    {
+      "Banned": {
+        "word": {
+          "text": "cannon",
+          "span": {
+            "file": 0,
+            "start": 2650,
+            "end": 2656
+          }
+        },
+        "reason": "the Matter of Britain keeps to sword and spear — no gunpowder anachronism",
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0010",
+                "span": {
+                  "file": 0,
+                  "start": 2657,
+                  "end": 2663
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 2643,
+            "end": 2741
+          }
+        }
+      }
+    },
+    {
+      "Term": {
+        "name": {
+          "text": "the-drawing",
+          "span": {
+            "file": 0,
+            "start": 2747,
+            "end": 2758
+          }
+        },
+        "label": "the freeing of Excalibur from the stone by the rightful king",
+        "provenance": {
+          "marker": "Decided",
+          "citations": [
+            {
+              "id": {
+                "text": "d-0008",
+                "span": {
+                  "file": 0,
+                  "start": 2830,
+                  "end": 2836
+                }
+              }
+            }
+          ],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 2822,
+            "end": 2829
+          }
+        }
+      }
+    },
+    {
+      "Hypothesis": {
+        "name": {
+          "text": "h-old-loan",
+          "span": {
+            "file": 0,
+            "start": 2848,
+            "end": 2858
+          }
+        },
+        "statement": "the old speech took a hero-name from the tongue over the water"
+      }
+    },
+    {
+      "NamePart": {
+        "name": {
+          "text": "tal",
+          "span": {
+            "file": 0,
+            "start": 2934,
+            "end": 2937
+          }
+        },
+        "gloss": "brow, high",
+        "head": [
+          "role",
+          "given-proto"
+        ],
+        "provenance": {
+          "marker": "Proposed",
+          "citations": [],
+          "condition": {
+            "Hyp": {
+              "text": "h-old-loan",
+              "span": {
+                "file": 0,
+                "start": 3015,
+                "end": 3025
+              }
+            }
+          },
+          "tags": [
+            "agent:factory/naming-run-0714"
+          ],
+          "span": {
+            "file": 0,
+            "start": 2968,
+            "end": 2976
+          }
+        }
+      }
+    },
+    {
+      "Name": {
+        "name": {
+          "text": "taldin",
+          "span": {
+            "file": 0,
+            "start": 3031,
+            "end": 3037
+          }
+        },
+        "label": "Taldin",
+        "head": [
+          "person.given",
+          "in",
+          "old-speech"
+        ],
+        "body": {
+          "clauses": [
+            {
+              "clause": {
+                "text": "= given-proto tal + given-deutero din",
+                "span": {
+                  "file": 0,
+                  "start": 3076,
+                  "end": 3113
+                }
+              },
+              "item": {
+                "Composition": [
+                  {
+                    "role": "given-proto",
+                    "morpheme": "tal"
+                  },
+                  {
+                    "role": "given-deutero",
+                    "morpheme": "din"
+                  }
+                ]
+              }
+            },
+            {
+              "clause": {
+                "text": "proposed agent:factory/naming-run-0714 assumes h-old-loan",
+                "span": {
+                  "file": 0,
+                  "start": 3116,
+                  "end": 3173
+                }
+              },
+              "item": {
+                "Provenance": {
+                  "marker": "Proposed",
+                  "citations": [],
+                  "condition": {
+                    "Hyp": {
+                      "text": "h-old-loan",
+                      "span": {
+                        "file": 0,
+                        "start": 62,
+                        "end": 72
+                      }
+                    }
+                  },
+                  "tags": [
+                    "agent:factory/naming-run-0714"
+                  ],
+                  "span": {
+                    "file": 0,
+                    "start": 15,
+                    "end": 23
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "provenance": null
+      }
+    },
+    {
+      "Entity": {
+        "kind": "Event",
+        "name": {
+          "text": "the-speaking-day",
+          "span": {
+            "file": 0,
+            "start": 3180,
+            "end": 3196
+          }
+        },
+        "label": null,
+        "time": {
+          "During": {
+            "text": "arthurs-reign",
+            "span": {
+              "file": 0,
+              "start": 3205,
+              "end": 3218
+            }
+          }
+        },
+        "slots": [],
+        "provenance": {
+          "marker": "Proposed",
+          "citations": [],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 3219,
+            "end": 3227
+          }
+        }
+      }
+    },
+    {
+      "State": {
+        "name": {
+          "text": "knows.caster.myrdin",
+          "span": {
+            "file": 0,
+            "start": 3234,
+            "end": 3253
+          }
+        },
+        "value": {
+          "Sym": {
+            "text": "true",
+            "span": {
+              "file": 0,
+              "start": 3256,
+              "end": 3260
+            }
+          }
+        },
+        "time": {
+          "Since": {
+            "text": "the-speaking-day",
+            "span": {
+              "file": 0,
+              "start": 3267,
+              "end": 3283
+            }
+          }
+        },
+        "provenance": {
+          "marker": "Proposed",
+          "citations": [],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 3284,
+            "end": 3292
+          }
+        }
+      }
+    },
+    {
+      "Practice": {
+        "name": {
+          "text": "merlins-craft",
+          "span": {
+            "file": 0,
+            "start": 3302,
+            "end": 3315
+          }
+        },
+        "body": {
+          "clauses": [
+            {
+              "text": "use language.registers",
+              "span": {
+                "file": 0,
+                "start": 3329,
+                "end": 3351
+              }
+            },
+            {
+              "text": "resource breath(word) : graded monotone full > spent > silent",
+              "span": {
+                "file": 0,
+                "start": 3354,
+                "end": 3415
+              }
+            },
+            {
+              "text": "rule speak(bearer) requires",
+              "span": {
+                "file": 0,
+                "start": 3418,
+                "end": 3445
+              }
+            },
+            {
+              "text": "knows(caster, true-name(bearer)),",
+              "span": {
+                "file": 0,
+                "start": 3448,
+                "end": 3481
+              }
+            },
+            {
+              "text": "breath(true-name(bearer)) >= spent,",
+              "span": {
+                "file": 0,
+                "start": 3484,
+                "end": 3519
+              }
+            },
+            {
+              "text": "derivation(true-name(bearer)) checks in register-of(bearer)",
+              "span": {
+                "file": 0,
+                "start": 3522,
+                "end": 3581
+              }
+            },
+            {
+              "text": "effect speak degrades breath by 1",
+              "span": {
+                "file": 0,
+                "start": 3584,
+                "end": 3617
+              }
+            },
+            {
+              "text": "condition unheard requires no witness within earshot",
+              "span": {
+                "file": 0,
+                "start": 3620,
+                "end": 3672
+              }
+            },
+            {
+              "text": "error mis-spoken refines L4 bad-instantiation",
+              "span": {
+                "file": 0,
+                "start": 3675,
+                "end": 3720
+              }
+            },
+            {
+              "text": "error stale-name refines L2 where premise-outdated",
+              "span": {
+                "file": 0,
+                "start": 3723,
+                "end": 3773
+              }
+            },
+            {
+              "text": "error word-overheard refines L3 side-condition [unheard] signals degrade(+1)",
+              "span": {
+                "file": 0,
+                "start": 3776,
+                "end": 3852
+              }
+            },
+            {
+              "text": "cost vital | epistemic",
+              "span": {
+                "file": 0,
+                "start": 3855,
+                "end": 3877
+              }
+            }
+          ],
+          "def": {
+            "name": {
+              "text": "merlins-craft",
+              "span": {
+                "file": 0,
+                "start": 3302,
+                "end": 3315
+              }
+            },
+            "marker": "Proposed",
+            "uses": [
+              "language.registers"
+            ],
+            "sorts": [],
+            "roles": [],
+            "resources": [
+              {
+                "name": {
+                  "text": "breath",
+                  "span": {
+                    "file": 0,
+                    "start": 3354,
+                    "end": 3415
+                  }
+                },
+                "arg": {
+                  "text": "word",
+                  "span": {
+                    "file": 0,
+                    "start": 3354,
+                    "end": 3415
+                  }
+                },
+                "kind": "GradedMonotone",
+                "cap": null,
+                "order": [
+                  {
+                    "text": "full",
+                    "span": {
+                      "file": 0,
+                      "start": 3354,
+                      "end": 3415
+                    }
+                  },
+                  {
+                    "text": "spent",
+                    "span": {
+                      "file": 0,
+                      "start": 3354,
+                      "end": 3415
+                    }
+                  },
+                  {
+                    "text": "silent",
+                    "span": {
+                      "file": 0,
+                      "start": 3354,
+                      "end": 3415
+                    }
+                  }
+                ],
+                "direction": "decays",
+                "law_text": "graded monotone full > spent > silent",
+                "span": {
+                  "file": 0,
+                  "start": 3354,
+                  "end": 3415
+                }
+              }
+            ],
+            "rules": [
+              {
+                "form": {
+                  "text": "speak",
+                  "span": {
+                    "file": 0,
+                    "start": 3418,
+                    "end": 3445
+                  }
+                },
+                "args": [
+                  {
+                    "text": "bearer",
+                    "span": {
+                      "file": 0,
+                      "start": 3418,
+                      "end": 3445
+                    }
+                  }
+                ],
+                "requires": "knows(caster, true-name(bearer)), breath(true-name(bearer)) >= spent, derivation(true-name(bearer)) checks in register-of(bearer)",
+                "span": {
+                  "file": 0,
+                  "start": 3418,
+                  "end": 3445
+                }
+              }
+            ],
+            "conditions": [
+              {
+                "name": {
+                  "text": "unheard",
+                  "span": {
+                    "file": 0,
+                    "start": 3620,
+                    "end": 3672
+                  }
+                },
+                "requires": "no witness within earshot",
+                "span": {
+                  "file": 0,
+                  "start": 3620,
+                  "end": 3672
+                }
+              }
+            ],
+            "errors": [
+              {
+                "name": {
+                  "text": "mis-spoken",
+                  "span": {
+                    "file": 0,
+                    "start": 3675,
+                    "end": 3720
+                  }
+                },
+                "refines_token": "L4",
+                "class": "L4",
+                "discriminant": "bad-instantiation",
+                "signal": null,
+                "on_resource": null,
+                "over_cycles": [],
+                "span": {
+                  "file": 0,
+                  "start": 3675,
+                  "end": 3720
+                }
+              },
+              {
+                "name": {
+                  "text": "stale-name",
+                  "span": {
+                    "file": 0,
+                    "start": 3723,
+                    "end": 3773
+                  }
+                },
+                "refines_token": "L2",
+                "class": "L2",
+                "discriminant": "where premise-outdated",
+                "signal": null,
+                "on_resource": null,
+                "over_cycles": [],
+                "span": {
+                  "file": 0,
+                  "start": 3723,
+                  "end": 3773
+                }
+              },
+              {
+                "name": {
+                  "text": "word-overheard",
+                  "span": {
+                    "file": 0,
+                    "start": 3776,
+                    "end": 3852
+                  }
+                },
+                "refines_token": "L3",
+                "class": "L3",
+                "discriminant": "side-condition [unheard]",
+                "signal": "degrade(+1)",
+                "on_resource": null,
+                "over_cycles": [],
+                "span": {
+                  "file": 0,
+                  "start": 3776,
+                  "end": 3852
+                }
+              }
+            ],
+            "effects": [
+              {
+                "form": {
+                  "text": "speak",
+                  "span": {
+                    "file": 0,
+                    "start": 3584,
+                    "end": 3617
+                  }
+                },
+                "detail": "degrades breath by 1",
+                "span": {
+                  "file": 0,
+                  "start": 3584,
+                  "end": 3617
+                }
+              }
+            ],
+            "costs": [
+              {
+                "text": "vital",
+                "span": {
+                  "file": 0,
+                  "start": 3855,
+                  "end": 3877
+                }
+              },
+              {
+                "text": "epistemic",
+                "span": {
+                  "file": 0,
+                  "start": 3855,
+                  "end": 3877
+                }
+              }
+            ],
+            "cycles_in_scope": [],
+            "span": {
+              "file": 0,
+              "start": 3302,
+              "end": 3315
+            }
+          }
+        },
+        "provenance": {
+          "marker": "Proposed",
+          "citations": [],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 3316,
+            "end": 3324
+          }
+        }
+      }
+    },
+    {
+      "Practice": {
+        "name": {
+          "text": "oath-binding",
+          "span": {
+            "file": 0,
+            "start": 3889,
+            "end": 3901
+          }
+        },
+        "body": {
+          "clauses": [
+            {
+              "text": "use chronology.cycles",
+              "span": {
+                "file": 0,
+                "start": 3915,
+                "end": 3936
+              }
+            },
+            {
+              "text": "kind bond = fealty | troth | ransom",
+              "span": {
+                "file": 0,
+                "start": 3939,
+                "end": 3974
+              }
+            },
+            {
+              "text": "role oathgiver : person requires standing(oathgiver)",
+              "span": {
+                "file": 0,
+                "start": 3977,
+                "end": 4029
+              }
+            },
+            {
+              "text": "role oathholder : person requires consent(oathholder)",
+              "span": {
+                "file": 0,
+                "start": 4032,
+                "end": 4085
+              }
+            },
+            {
+              "text": "resource boon : linear conserved",
+              "span": {
+                "file": 0,
+                "start": 4088,
+                "end": 4120
+              }
+            },
+            {
+              "text": "resource strain : affine bounded body-limit",
+              "span": {
+                "file": 0,
+                "start": 4123,
+                "end": 4166
+              }
+            },
+            {
+              "text": "rule pledge(bond, oathgiver)",
+              "span": {
+                "file": 0,
+                "start": 4169,
+                "end": 4197
+              }
+            },
+            {
+              "text": "rule give-and-take",
+              "span": {
+                "file": 0,
+                "start": 4200,
+                "end": 4218
+              }
+            },
+            {
+              "text": "condition witnessed requires witness within earshot",
+              "span": {
+                "file": 0,
+                "start": 4221,
+                "end": 4272
+              }
+            },
+            {
+              "text": "error unowed refines L2 premise-not-available where absent",
+              "span": {
+                "file": 0,
+                "start": 4275,
+                "end": 4333
+              }
+            },
+            {
+              "text": "error forsworn refines L2 premise-not-available where contradicted signals dishonour",
+              "span": {
+                "file": 0,
+                "start": 4336,
+                "end": 4420
+              }
+            },
+            {
+              "text": "error wrong-moon refines L3 side-condition [timing] over cycle moon",
+              "span": {
+                "file": 0,
+                "start": 4423,
+                "end": 4490
+              }
+            },
+            {
+              "text": "error overpledged refines L6 resource-violation on strain signals collapse",
+              "span": {
+                "file": 0,
+                "start": 4493,
+                "end": 4567
+              }
+            },
+            {
+              "text": "error hollow-vow refines L2 where available-in(licensed-pool) and contradicted-in(certain)",
+              "span": {
+                "file": 0,
+                "start": 4570,
+                "end": 4660
+              }
+            },
+            {
+              "text": "cost social | bodily | material | epistemic",
+              "span": {
+                "file": 0,
+                "start": 4663,
+                "end": 4706
+              }
+            }
+          ],
+          "def": {
+            "name": {
+              "text": "oath-binding",
+              "span": {
+                "file": 0,
+                "start": 3889,
+                "end": 3901
+              }
+            },
+            "marker": "Proposed",
+            "uses": [
+              "chronology.cycles"
+            ],
+            "sorts": [
+              {
+                "name": {
+                  "text": "bond",
+                  "span": {
+                    "file": 0,
+                    "start": 3939,
+                    "end": 3974
+                  }
+                },
+                "variants": [
+                  {
+                    "text": "fealty",
+                    "span": {
+                      "file": 0,
+                      "start": 3939,
+                      "end": 3974
+                    }
+                  },
+                  {
+                    "text": "troth",
+                    "span": {
+                      "file": 0,
+                      "start": 3939,
+                      "end": 3974
+                    }
+                  },
+                  {
+                    "text": "ransom",
+                    "span": {
+                      "file": 0,
+                      "start": 3939,
+                      "end": 3974
+                    }
+                  }
+                ],
+                "source": null,
+                "span": {
+                  "file": 0,
+                  "start": 3939,
+                  "end": 3974
+                }
+              }
+            ],
+            "roles": [
+              {
+                "name": {
+                  "text": "oathgiver",
+                  "span": {
+                    "file": 0,
+                    "start": 3977,
+                    "end": 4029
+                  }
+                },
+                "sort": {
+                  "text": "person",
+                  "span": {
+                    "file": 0,
+                    "start": 3977,
+                    "end": 4029
+                  }
+                },
+                "requires": "standing(oathgiver)",
+                "span": {
+                  "file": 0,
+                  "start": 3977,
+                  "end": 4029
+                }
+              },
+              {
+                "name": {
+                  "text": "oathholder",
+                  "span": {
+                    "file": 0,
+                    "start": 4032,
+                    "end": 4085
+                  }
+                },
+                "sort": {
+                  "text": "person",
+                  "span": {
+                    "file": 0,
+                    "start": 4032,
+                    "end": 4085
+                  }
+                },
+                "requires": "consent(oathholder)",
+                "span": {
+                  "file": 0,
+                  "start": 4032,
+                  "end": 4085
+                }
+              }
+            ],
+            "resources": [
+              {
+                "name": {
+                  "text": "boon",
+                  "span": {
+                    "file": 0,
+                    "start": 4088,
+                    "end": 4120
+                  }
+                },
+                "arg": null,
+                "kind": {
+                  "Linear": {
+                    "conserved": true
+                  }
+                },
+                "cap": null,
+                "order": [],
+                "direction": "decays",
+                "law_text": "linear conserved",
+                "span": {
+                  "file": 0,
+                  "start": 4088,
+                  "end": 4120
+                }
+              },
+              {
+                "name": {
+                  "text": "strain",
+                  "span": {
+                    "file": 0,
+                    "start": 4123,
+                    "end": 4166
+                  }
+                },
+                "arg": null,
+                "kind": "AffineBounded",
+                "cap": "body-limit",
+                "order": [],
+                "direction": "decays",
+                "law_text": "affine bounded body-limit",
+                "span": {
+                  "file": 0,
+                  "start": 4123,
+                  "end": 4166
+                }
+              }
+            ],
+            "rules": [
+              {
+                "form": {
+                  "text": "pledge",
+                  "span": {
+                    "file": 0,
+                    "start": 4169,
+                    "end": 4197
+                  }
+                },
+                "args": [
+                  {
+                    "text": "bond",
+                    "span": {
+                      "file": 0,
+                      "start": 4169,
+                      "end": 4197
+                    }
+                  },
+                  {
+                    "text": "oathgiver",
+                    "span": {
+                      "file": 0,
+                      "start": 4169,
+                      "end": 4197
+                    }
+                  }
+                ],
+                "requires": null,
+                "span": {
+                  "file": 0,
+                  "start": 4169,
+                  "end": 4197
+                }
+              },
+              {
+                "form": {
+                  "text": "give-and-take",
+                  "span": {
+                    "file": 0,
+                    "start": 4200,
+                    "end": 4218
+                  }
+                },
+                "args": [],
+                "requires": null,
+                "span": {
+                  "file": 0,
+                  "start": 4200,
+                  "end": 4218
+                }
+              }
+            ],
+            "conditions": [
+              {
+                "name": {
+                  "text": "witnessed",
+                  "span": {
+                    "file": 0,
+                    "start": 4221,
+                    "end": 4272
+                  }
+                },
+                "requires": "witness within earshot",
+                "span": {
+                  "file": 0,
+                  "start": 4221,
+                  "end": 4272
+                }
+              }
+            ],
+            "errors": [
+              {
+                "name": {
+                  "text": "unowed",
+                  "span": {
+                    "file": 0,
+                    "start": 4275,
+                    "end": 4333
+                  }
+                },
+                "refines_token": "L2",
+                "class": "L2",
+                "discriminant": "premise-not-available where absent",
+                "signal": null,
+                "on_resource": null,
+                "over_cycles": [],
+                "span": {
+                  "file": 0,
+                  "start": 4275,
+                  "end": 4333
+                }
+              },
+              {
+                "name": {
+                  "text": "forsworn",
+                  "span": {
+                    "file": 0,
+                    "start": 4336,
+                    "end": 4420
+                  }
+                },
+                "refines_token": "L2",
+                "class": "L2",
+                "discriminant": "premise-not-available where contradicted",
+                "signal": "dishonour",
+                "on_resource": null,
+                "over_cycles": [],
+                "span": {
+                  "file": 0,
+                  "start": 4336,
+                  "end": 4420
+                }
+              },
+              {
+                "name": {
+                  "text": "wrong-moon",
+                  "span": {
+                    "file": 0,
+                    "start": 4423,
+                    "end": 4490
+                  }
+                },
+                "refines_token": "L3",
+                "class": "L3",
+                "discriminant": "side-condition [timing] over cycle moon",
+                "signal": null,
+                "on_resource": null,
+                "over_cycles": [
+                  {
+                    "text": "moon",
+                    "span": {
+                      "file": 0,
+                      "start": 4423,
+                      "end": 4490
+                    }
+                  }
+                ],
+                "span": {
+                  "file": 0,
+                  "start": 4423,
+                  "end": 4490
+                }
+              },
+              {
+                "name": {
+                  "text": "overpledged",
+                  "span": {
+                    "file": 0,
+                    "start": 4493,
+                    "end": 4567
+                  }
+                },
+                "refines_token": "L6",
+                "class": "L6",
+                "discriminant": "resource-violation on strain",
+                "signal": "collapse",
+                "on_resource": {
+                  "text": "strain",
+                  "span": {
+                    "file": 0,
+                    "start": 4493,
+                    "end": 4567
+                  }
+                },
+                "over_cycles": [],
+                "span": {
+                  "file": 0,
+                  "start": 4493,
+                  "end": 4567
+                }
+              },
+              {
+                "name": {
+                  "text": "hollow-vow",
+                  "span": {
+                    "file": 0,
+                    "start": 4570,
+                    "end": 4660
+                  }
+                },
+                "refines_token": "L2",
+                "class": "L2",
+                "discriminant": "where available-in(licensed-pool) and contradicted-in(certain)",
+                "signal": null,
+                "on_resource": null,
+                "over_cycles": [],
+                "span": {
+                  "file": 0,
+                  "start": 4570,
+                  "end": 4660
+                }
+              }
+            ],
+            "effects": [],
+            "costs": [
+              {
+                "text": "social",
+                "span": {
+                  "file": 0,
+                  "start": 4663,
+                  "end": 4706
+                }
+              },
+              {
+                "text": "bodily",
+                "span": {
+                  "file": 0,
+                  "start": 4663,
+                  "end": 4706
+                }
+              },
+              {
+                "text": "material",
+                "span": {
+                  "file": 0,
+                  "start": 4663,
+                  "end": 4706
+                }
+              },
+              {
+                "text": "epistemic",
+                "span": {
+                  "file": 0,
+                  "start": 4663,
+                  "end": 4706
+                }
+              }
+            ],
+            "cycles_in_scope": [],
+            "span": {
+              "file": 0,
+              "start": 3889,
+              "end": 3901
+            }
+          }
+        },
+        "provenance": {
+          "marker": "Proposed",
+          "citations": [],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 3902,
+            "end": 3910
+          }
+        }
+      }
+    },
+    {
+      "Proof": {
+        "name": {
+          "text": "lancelots-oath",
+          "span": {
+            "file": 0,
+            "start": 4715,
+            "end": 4729
+          }
+        },
+        "head": [
+          "speaker",
+          "lancelot",
+          "in",
+          "oath-binding"
+        ],
+        "body": {
+          "items": [
+            {
+              "clause": {
+                "text": "premise p1 standing(lancelot) cited d-0012 cue \"Lancelot comes to court\"",
+                "span": {
+                  "file": 0,
+                  "start": 4767,
+                  "end": 4839
+                }
+              },
+              "op": {
+                "premise": {
+                  "label": "p1",
+                  "atom": "standing(lancelot)",
+                  "mods": [
+                    "cited",
+                    "d-0012",
+                    "cue",
+                    "Lancelot comes to court"
+                  ],
+                  "atom_expr": {
+                    "pred": {
+                      "text": "standing",
+                      "span": {
+                        "file": 0,
+                        "start": 0,
+                        "end": 8
+                      }
+                    },
+                    "args": [
+                      {
+                        "Sym": {
+                          "text": "lancelot",
+                          "span": {
+                            "file": 0,
+                            "start": 9,
+                            "end": 17
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "clause": {
+                "text": "premise p2 consent(arthur) cited d-0012",
+                "span": {
+                  "file": 0,
+                  "start": 4842,
+                  "end": 4881
+                }
+              },
+              "op": {
+                "premise": {
+                  "label": "p2",
+                  "atom": "consent(arthur)",
+                  "mods": [
+                    "cited",
+                    "d-0012"
+                  ],
+                  "atom_expr": {
+                    "pred": {
+                      "text": "consent",
+                      "span": {
+                        "file": 0,
+                        "start": 0,
+                        "end": 7
+                      }
+                    },
+                    "args": [
+                      {
+                        "Sym": {
+                          "text": "arthur",
+                          "span": {
+                            "file": 0,
+                            "start": 8,
+                            "end": 14
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "clause": {
+                "text": "premise p3 boon(1) drawn-against p1",
+                "span": {
+                  "file": 0,
+                  "start": 4884,
+                  "end": 4919
+                }
+              },
+              "op": {
+                "premise": {
+                  "label": "p3",
+                  "atom": "boon(1)",
+                  "mods": [
+                    "drawn-against",
+                    "p1"
+                  ],
+                  "atom_expr": {
+                    "pred": {
+                      "text": "boon",
+                      "span": {
+                        "file": 0,
+                        "start": 0,
+                        "end": 4
+                      }
+                    },
+                    "args": [
+                      {
+                        "Int": 1
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "clause": {
+                "text": "step s1 instantiate pledge with bond = fealty, oathgiver = lancelot",
+                "span": {
+                  "file": 0,
+                  "start": 4922,
+                  "end": 4989
+                }
+              },
+              "op": {
+                "step": {
+                  "instantiate": {
+                    "label": "s1",
+                    "form": "pledge",
+                    "bindings": [
+                      {
+                        "name": "bond",
+                        "value": "fealty"
+                      },
+                      {
+                        "name": "oathgiver",
+                        "value": "lancelot"
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "clause": {
+                "text": "step s2 chain from p1, s1 by give-and-take conclusion pledged(lancelot, fealty)",
+                "span": {
+                  "file": 0,
+                  "start": 4992,
+                  "end": 5071
+                }
+              },
+              "op": {
+                "step": {
+                  "chain": {
+                    "label": "s2",
+                    "joins": [
+                      "p1",
+                      "s1"
+                    ],
+                    "law": "give-and-take",
+                    "conclusion": "pledged(lancelot, fealty)"
+                  }
+                }
+              }
+            },
+            {
+              "clause": {
+                "text": "spend p3",
+                "span": {
+                  "file": 0,
+                  "start": 5074,
+                  "end": 5082
+                }
+              },
+              "op": {
+                "resource": {
+                  "keyword": "spend",
+                  "label": "p3"
+                }
+              }
+            },
+            {
+              "clause": {
+                "text": "close pledged(lancelot, fealty) expect holds",
+                "span": {
+                  "file": 0,
+                  "start": 5085,
+                  "end": 5129
+                }
+              },
+              "op": {
+                "close": {
+                  "atom": "pledged(lancelot, fealty)",
+                  "verdict": "holds"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Rule": {
+        "name": {
+          "text": "show-the-price",
+          "span": {
+            "file": 0,
+            "start": 5137,
+            "end": 5151
+          }
+        },
+        "domain": "season",
+        "head": [],
+        "provenance": {
+          "marker": "Proposed",
+          "citations": [],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 5164,
+            "end": 5172
+          }
+        }
+      }
+    },
+    {
+      "Principle": {
+        "name": {
+          "text": "a-name-spends-breath",
+          "span": {
+            "file": 0,
+            "start": 5183,
+            "end": 5203
+          }
+        },
+        "head": [],
+        "body": [],
+        "provenance": {
+          "marker": "Proposed",
+          "citations": [],
+          "condition": null,
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 5204,
+            "end": 5212
+          }
+        }
+      }
+    },
+    {
+      "Fork": {
+        "question": {
+          "text": "what-does-the-word-cost",
+          "span": {
+            "file": 0,
+            "start": 5218,
+            "end": 5241
+          }
+        },
+        "options": [
+          {
+            "name": {
+              "text": "a-year-of-life",
+              "span": {
+                "file": 0,
+                "start": 5251,
+                "end": 5265
+              }
+            },
+            "label": null,
+            "implies": null
+          },
+          {
+            "name": {
+              "text": "a-truth-told",
+              "span": {
+                "file": 0,
+                "start": 5275,
+                "end": 5287
+              }
+            },
+            "label": null,
+            "implies": null
+          }
+        ],
+        "body": [],
+        "provenance": null
+      }
+    },
+    {
+      "Hypothesis": {
+        "name": {
+          "text": "h-return",
+          "span": {
+            "file": 0,
+            "start": 5299,
+            "end": 5307
+          }
+        },
+        "statement": "Excalibur was always the Lake's to reclaim, never the king's to keep"
+      }
+    },
+    {
+      "Question": {
+        "name": {
+          "text": "who-holds-excalibur",
+          "span": {
+            "file": 0,
+            "start": 5388,
+            "end": 5407
+          }
+        },
+        "prompt": "Who holds Excalibur after Camlann?",
+        "options": [
+          {
+            "name": {
+              "text": "arthur",
+              "span": {
+                "file": 0,
+                "start": 5454,
+                "end": 5460
+              }
+            },
+            "label": null,
+            "implies": {
+              "pred": {
+                "text": "keeps",
+                "span": {
+                  "file": 0,
+                  "start": 5472,
+                  "end": 5477
+                }
+              },
+              "args": [
+                {
+                  "Sym": {
+                    "text": "arthur",
+                    "span": {
+                      "file": 0,
+                      "start": 5478,
+                      "end": 5484
+                    }
+                  }
+                },
+                {
+                  "Sym": {
+                    "text": "excalibur",
+                    "span": {
+                      "file": 0,
+                      "start": 5486,
+                      "end": 5495
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": {
+              "text": "the-lake",
+              "span": {
+                "file": 0,
+                "start": 5506,
+                "end": 5514
+              }
+            },
+            "label": null,
+            "implies": null
+          }
+        ],
+        "provenance": null
+      }
+    },
+    {
+      "Fact": {
+        "atom": {
+          "pred": {
+            "text": "keeps",
+            "span": {
+              "file": 0,
+              "start": 5515,
+              "end": 5520
+            }
+          },
+          "args": [
+            {
+              "Sym": {
+                "text": "the-lake",
+                "span": {
+                  "file": 0,
+                  "start": 5521,
+                  "end": 5529
+                }
+              }
+            },
+            {
+              "Sym": {
+                "text": "excalibur",
+                "span": {
+                  "file": 0,
+                  "start": 5531,
+                  "end": 5540
+                }
+              }
+            }
+          ]
+        },
+        "triple": false,
+        "provenance": {
+          "marker": "Proposed",
+          "citations": [],
+          "condition": {
+            "And": [
+              {
+                "Hyp": {
+                  "text": "the-lake",
+                  "span": {
+                    "file": 0,
+                    "start": 5559,
+                    "end": 5567
+                  }
+                }
+              },
+              {
+                "Hyp": {
+                  "text": "h-return",
+                  "span": {
+                    "file": 0,
+                    "start": 5572,
+                    "end": 5580
+                  }
+                }
+              }
+            ]
+          },
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 5542,
+            "end": 5550
+          }
+        }
+      }
+    },
+    {
+      "Hypothesis": {
+        "name": {
+          "text": "h-merlin-foresaw",
+          "span": {
+            "file": 0,
+            "start": 5592,
+            "end": 5608
+          }
+        },
+        "statement": "Merlin foresaw the fall at Camlann from the first"
+      }
+    },
+    {
+      "Entity": {
+        "kind": "Event",
+        "name": {
+          "text": "the-warning",
+          "span": {
+            "file": 0,
+            "start": 5667,
+            "end": 5678
+          }
+        },
+        "label": null,
+        "time": {
+          "During": {
+            "text": "arthurs-reign",
+            "span": {
+              "file": 0,
+              "start": 5687,
+              "end": 5700
+            }
+          }
+        },
+        "slots": [],
+        "provenance": {
+          "marker": "Proposed",
+          "citations": [],
+          "condition": {
+            "Hyp": {
+              "text": "h-merlin-foresaw",
+              "span": {
+                "file": 0,
+                "start": 5718,
+                "end": 5734
+              }
+            }
+          },
+          "tags": [],
+          "span": {
+            "file": 0,
+            "start": 5701,
+            "end": 5709
+          }
+        }
+      }
+    },
+    {
+      "Ratify": {
+        "decision": {
+          "text": "d-0011",
+          "span": {
+            "file": 0,
+            "start": 5742,
+            "end": 5748
+          }
+        }
+      }
+    }
+  ]
+}

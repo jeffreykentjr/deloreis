@@ -1,0 +1,35 @@
+{
+  "fixture": "golden/attest-missing-v1",
+  "project": true,
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "questions": [
+            {
+              "fingerprint": "fnv1a64:ddb605012b1359a9",
+              "question": {
+                "atom": "marker-basis(baseline)",
+                "kind": "marker-basis",
+                "subject": "baseline"
+              },
+              "reason": "missing"
+            }
+          ]
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "dli.attest.missing",
+        "params": {
+          "document": "storybook"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

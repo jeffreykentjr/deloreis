@@ -1,0 +1,62 @@
+{
+  "fixture": "golden/corpus-import-v1",
+  "note": "dli.corpus.import in append mode extends a populated store. The supplied interner extends the one the store already resolves against, so every earlier fact keeps its meaning; the reply reports the new head and the folded fact count.",
+  "project": true,
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "imported_count": 5,
+          "root_hash": "sha256:f7df3da87a6c823902c108a1d135f06c107519428114bcf9216d7a677ae6ea8d"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "dli.corpus.import",
+        "params": {
+          "decisions": [
+            "d-1"
+          ],
+          "document": "corpus",
+          "interner": [
+            "d-1"
+          ],
+          "mode": "append",
+          "objects": [
+            {
+              "atom": {
+                "args": [
+                  "rowan"
+                ],
+                "pred": "person"
+              },
+              "authority": null,
+              "claim_id": "sha256:259914e7d7b2a64f364cd0a86141f4fd19d763bb1507414ea1e01eac82e3bd14",
+              "defeaters": {
+                "monomials": []
+              },
+              "grade": "asserted",
+              "provenance": {
+                "marker": "Provisional"
+              },
+              "schema_version": 3,
+              "support": {
+                "monomials": [
+                  [
+                    "+0"
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "version": 1
+}

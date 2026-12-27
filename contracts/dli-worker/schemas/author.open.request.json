@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AuthorOpenParams",
+  "description": "`author.open` params. Exactly one of `scope` or `fork` names the mode:\nstaging over an existing scope, or fork-scoped exploration.",
+  "type": "object",
+  "properties": {
+    "branch": {
+      "description": "Open against a named branch head instead of `main`. Requires `scope`;\nbranch and fork cannot be combined.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fork": {
+      "description": "Open a fork-scoped workspace, named by its question.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "scope": {
+      "description": "Stage over an existing scope.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

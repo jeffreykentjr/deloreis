@@ -1,0 +1,40 @@
+{
+  "fixture": "golden/author-add-hypothesis-v1",
+  "precondition": [
+    {
+      "dli": "2.0.0",
+      "id": "pre-1",
+      "op": "author.open",
+      "params": {
+        "fork": "exploration"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "rendered": [
+            "hypothesis coast-runs-north \"The coast runs north.\""
+          ],
+          "workspace_digest": "jcs:sha256:9715087807ceff9fdfe7156f3a43270fe0670462a72502f99ef0be2758e4e475"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.add_hypothesis",
+        "params": {
+          "id": "coast-runs-north",
+          "statement": "The coast runs north.",
+          "workspace": "ws-1"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

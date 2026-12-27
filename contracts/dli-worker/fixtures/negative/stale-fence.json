@@ -1,0 +1,34 @@
+{
+  "fixture": "negative/stale-fence",
+  "version": 1,
+  "precondition": [
+    {
+      "dli": "2.0.0",
+      "id": "pre-1",
+      "op": "author.open",
+      "params": {
+        "scope": "storybook"
+      }
+    }
+  ],
+  "note": "A mutating call whose expected_digest no longer matches the workspace fence is refused so a stale caller never clobbers a moved fence.",
+  "send": {
+    "dli": "2.0.0",
+    "id": "1",
+    "op": "author.add_fact",
+    "params": {
+      "workspace": "ws-1",
+      "entity": "lyra",
+      "key": "home",
+      "value": "riverside",
+      "provenance": {
+        "kind": "proposed",
+        "origin": "session-fx01"
+      }
+    },
+    "expected_digest": "jcs:stale-0000"
+  },
+  "expect_error": {
+    "code": "stale-fence"
+  }
+}

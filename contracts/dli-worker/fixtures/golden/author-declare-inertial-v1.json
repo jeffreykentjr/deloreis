@@ -1,0 +1,44 @@
+{
+  "fixture": "golden/author-declare-inertial-v1",
+  "note": "Contract 1.8 inertia declaration: declare a predicate's fluent values persistent. The op stages a carriage-only Decl::Inertial and returns the mutation result with the new workspace digest. Phase 1: staging and materializing only — no behavioral assertion, since the projection change is a follow-up.",
+  "precondition": [
+    {
+      "dli": "2.0.0",
+      "id": "pre-1",
+      "op": "author.open",
+      "params": {
+        "scope": "storybook"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "rendered": [
+            "inertial water-status proposed session-inertia"
+          ],
+          "workspace_digest": "jcs:sha256:542b55a5abd7a5139219a6bc76f24c234b032ccc265c077f2788edce575a4202"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.declare_inertial",
+        "params": {
+          "pred": "water-status",
+          "provenance": {
+            "kind": "proposed",
+            "origin": "session-inertia"
+          },
+          "workspace": "ws-1"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

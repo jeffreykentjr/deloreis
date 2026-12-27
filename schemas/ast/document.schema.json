@@ -1,0 +1,3419 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Document",
+  "description": "A parsed source document: an optional scope header plus its declarations.",
+  "type": "object",
+  "properties": {
+    "decls": {
+      "description": "The declarations in source order.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Decl"
+      }
+    },
+    "scope": {
+      "description": "The scope header, if the document opens with one.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ScopeHeader"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "decls"
+  ],
+  "$defs": {
+    "Annotation": {
+      "description": "Provenance attached to a lore-bearing declaration.",
+      "type": "object",
+      "properties": {
+        "bundle": {
+          "description": "An explicit anonymous proposal bundle identity, for faithful replay of\na proposal originally authored in another scope or position.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "citations": {
+          "description": "Supporting citations.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CitationRef"
+          }
+        },
+        "condition": {
+          "description": "Optional hypothesis condition under which the claim is asserted\n(`assumes <hyp>`).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CondExpr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "marker": {
+          "description": "The leading provenance word.",
+          "$ref": "#/$defs/ProvenanceMarker"
+        },
+        "span": {
+          "description": "Where the annotation appears in source.",
+          "$ref": "#/$defs/Span"
+        },
+        "tags": {
+          "description": "Further provenance tokens carried verbatim — an agent id, a session tag,\na scene cue. Retained so nothing on the line is dropped (koan 4).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "marker",
+        "citations",
+        "tags",
+        "span"
+      ]
+    },
+    "Assignment": {
+      "description": "A `hyp := true|false` valuation: rule a bundle hypothesis true or false.",
+      "type": "object",
+      "properties": {
+        "hyp": {
+          "description": "The hypothesis name being valued (the first non-operator word).",
+          "type": "string"
+        },
+        "value": {
+          "description": "The value assigned (the last `true`/`false` word on the line).",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "hyp",
+        "value"
+      ]
+    },
+    "AtomExpr": {
+      "description": "A predicate applied to a list of argument terms, e.g. `adjacent(a, b)`.",
+      "type": "object",
+      "properties": {
+        "args": {
+          "description": "The argument terms, in order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Term"
+          }
+        },
+        "pred": {
+          "description": "The predicate name.",
+          "$ref": "#/$defs/Ident"
+        }
+      },
+      "required": [
+        "pred",
+        "args"
+      ]
+    },
+    "AttestDecl": {
+      "description": "`attest <question>`.",
+      "type": "object",
+      "properties": {
+        "provenance": {
+          "description": "Provenance annotation, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Annotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "question": {
+          "description": "The question being attested.",
+          "$ref": "#/$defs/Ident"
+        }
+      },
+      "required": [
+        "question"
+      ]
+    },
+    "AttrDecl": {
+      "description": "`<subject>.<attr> = <value>`.",
+      "type": "object",
+      "properties": {
+        "attr": {
+          "description": "The slot name.",
+          "$ref": "#/$defs/Ident"
+        },
+        "provenance": {
+          "description": "Provenance annotation, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Annotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subject": {
+          "description": "The entity the slot is about.",
+          "$ref": "#/$defs/Ident"
+        },
+        "value": {
+          "description": "The slot value.",
+          "$ref": "#/$defs/Term"
+        }
+      },
+      "required": [
+        "subject",
+        "attr",
+        "value"
+      ]
+    },
+    "BannedDecl": {
+      "description": "`banned <word> <d-id> \"<reason>\"`.",
+      "type": "object",
+      "properties": {
+        "provenance": {
+          "description": "Provenance annotation, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Annotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "description": "The reason, if written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "word": {
+          "description": "The banned word.",
+          "$ref": "#/$defs/Ident"
+        }
+      },
+      "required": [
+        "word"
+      ]
+    },
+    "BeforeDecl": {
+      "description": "`before <earlier> -> <later>`.",
+      "type": "object",
+      "properties": {
+        "earlier": {
+          "description": "The event that comes first.",
+          "$ref": "#/$defs/Ident"
+        },
+        "later": {
+          "description": "The event that comes after.",
+          "$ref": "#/$defs/Ident"
+        },
+        "provenance": {
+          "description": "Provenance annotation, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Annotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "earlier",
+        "later"
+      ]
+    },
+    "Binding": {
+      "description": "One `<name> = <value>` instantiate binding.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "The parameter name.",
+          "type": "string"
+        },
+        "value": {
+          "description": "The bound value (a proof term value).",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "value"
+      ]
+    },
+    "BodyLiteral": {
+      "description": "One literal of a rule body: an atom on a polarity rail.\n\nA positive literal ([`negated`](BodyLiteral::negated) is `false`) joins over\nthe relation and binds its variables; a negated literal filters against the\ncertain layer and binds nothing (datalog safety: every variable in a negated\nliteral must also appear in a positive body atom).",
+      "type": "object",
+      "properties": {
+        "atom": {
+          "description": "The atom pattern.",
+          "$ref": "#/$defs/AtomExpr"
+        },
+        "negated": {
+          "description": "Whether the atom is negated (`not <atom>` at the surface).",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "atom",
+        "negated"
+      ]
+    },
+    "CitationRef": {
+      "description": "A reference to a decision-ledger entry, e.g. `D-0042`.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The cited decision identifier.",
+          "$ref": "#/$defs/Ident"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "Clause": {
+      "description": "One normalized interior line of a keyword-fronted block.",
+      "type": "object",
+      "properties": {
+        "span": {
+          "description": "Where the clause appears in source.",
+          "$ref": "#/$defs/Span"
+        },
+        "text": {
+          "description": "The clause text, whitespace-normalized.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "span"
+      ]
+    },
+    "CompositionStep": {
+      "description": "One composition step: a slot role filled by a named morpheme.",
+      "type": "object",
+      "properties": {
+        "morpheme": {
+          "description": "The morpheme surface filling it (e.g. `en`).",
+          "type": "string"
+        },
+        "role": {
+          "description": "The slot role (e.g. `given-proto`).",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "morpheme"
+      ]
+    },
+    "CondExpr": {
+      "description": "A boolean condition over named hypotheses that gates a claim.",
+      "oneOf": [
+        {
+          "description": "The named hypothesis holds.",
+          "type": "object",
+          "properties": {
+            "Hyp": {
+              "$ref": "#/$defs/Ident"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Hyp"
+          ]
+        },
+        {
+          "description": "Negation.",
+          "type": "object",
+          "properties": {
+            "Not": {
+              "$ref": "#/$defs/CondExpr"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Not"
+          ]
+        },
+        {
+          "description": "Conjunction of sub-conditions.",
+          "type": "object",
+          "properties": {
+            "And": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CondExpr"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "And"
+          ]
+        },
+        {
+          "description": "Disjunction of sub-conditions.",
+          "type": "object",
+          "properties": {
+            "Or": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CondExpr"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Or"
+          ]
+        }
+      ]
+    },
+    "ConditionDef": {
+      "description": "A side condition: `condition seated-reading requires phase(moon-phase) within declared-span`.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "The condition name.",
+          "$ref": "#/$defs/Ident"
+        },
+        "requires": {
+          "description": "The predicate body after `requires`, verbatim.",
+          "type": "string"
+        },
+        "span": {
+          "description": "Source span of the declaration.",
+          "$ref": "#/$defs/Span"
+        }
+      },
+      "required": [
+        "name",
+        "requires",
+        "span"
+      ]
+    },
+    "CycleDecl": {
+      "description": "`cycle <name>(<modulus>) [= <spokes>]`.",
+      "type": "object",
+      "properties": {
+        "modulus": {
+          "description": "The cycle modulus, if written (`cycle tide(4)`).",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64"
+        },
+        "name": {
+          "description": "The cycle name.",
+          "$ref": "#/$defs/Ident"
+        },
+        "provenance": {
+          "description": "Provenance annotation, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Annotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "spokes": {
+          "description": "The ordered spoke names around the cycle.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ident"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "spokes"
+      ]
+    },
+    "Datalog": {
+      "description": "A datalog derivation rule: one head atom and its body conjunction of\nliterals. Produced by the front end from a `head :- body` clause; consumed by\nthe evaluator's typed rule intake.",
+      "type": "object",
+      "properties": {
+        "body": {
+          "description": "The body conjunction of literals (a negated literal is `not <atom>`).",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BodyLiteral"
+          }
+        },
+        "head": {
+          "description": "The head atom derived when the body holds.",
+          "$ref": "#/$defs/AtomExpr"
+        }
+      },
+      "required": [
+        "head",
+        "body"
+      ]
+    },
+    "Decl": {
+      "description": "A top-level declaration.\n\nThe gentle subset — [`Entity`](Decl::Entity), [`Attr`](Decl::Attr),\n[`Fact`](Decl::Fact), [`Question`](Decl::Question), [`Before`](Decl::Before),\n[`Hypothesis`](Decl::Hypothesis) — is fully typed. The expert tier keeps a\ntyped header and a captured [`Clause`] body.",
+      "oneOf": [
+        {
+          "description": "`era|place|person|thing|event <name> [\"label\"] …` — a world entity.",
+          "type": "object",
+          "properties": {
+            "Entity": {
+              "$ref": "#/$defs/EntityDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Entity"
+          ]
+        },
+        {
+          "description": "`<subject>.<attr> = <value>` — a slot fact about an entity.",
+          "type": "object",
+          "properties": {
+            "Attr": {
+              "$ref": "#/$defs/AttrDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Attr"
+          ]
+        },
+        {
+          "description": "`<pred>(<args>)` or `fact <subj> <pred> <obj>` — a ground relation.",
+          "type": "object",
+          "properties": {
+            "Fact": {
+              "$ref": "#/$defs/FactDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Fact"
+          ]
+        },
+        {
+          "description": "`question <name> \"<prompt>\"` with its options.",
+          "type": "object",
+          "properties": {
+            "Question": {
+              "$ref": "#/$defs/QuestionDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Question"
+          ]
+        },
+        {
+          "description": "`before <earlier> -> <later>` — a timeline ordering.",
+          "type": "object",
+          "properties": {
+            "Before": {
+              "$ref": "#/$defs/BeforeDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Before"
+          ]
+        },
+        {
+          "description": "`same-as <left> = <right>` — an identity claim: `left` and `right` name\nthe same bearer.",
+          "type": "object",
+          "properties": {
+            "SameAs": {
+              "$ref": "#/$defs/SameAsDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "SameAs"
+          ]
+        },
+        {
+          "description": "A predicate identity claim: `left` and `right` name the same property.\n\nThis is structured carriage for the semantic authoring door. It has no\nparser or formatter representation; callers construct it through the\ntyped wire surface and the evaluator records it as a defeasible claim.",
+          "type": "object",
+          "properties": {
+            "PredicateSameAs": {
+              "$ref": "#/$defs/PredicateSameAsDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "PredicateSameAs"
+          ]
+        },
+        {
+          "description": "`hypothesis <name> \"<statement>\"` — a named speculative premise.",
+          "type": "object",
+          "properties": {
+            "Hypothesis": {
+              "$ref": "#/$defs/HypothesisDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Hypothesis"
+          ]
+        },
+        {
+          "description": "`use <target>` — import another scope's surface.",
+          "type": "object",
+          "properties": {
+            "Use": {
+              "$ref": "#/$defs/UseDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Use"
+          ]
+        },
+        {
+          "description": "`kind <name>` — declare an entity kind.",
+          "type": "object",
+          "properties": {
+            "Kind": {
+              "$ref": "#/$defs/KindDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Kind"
+          ]
+        },
+        {
+          "description": "`rule <name> [over <domain>] …` — a checker rule (world, order, or season).",
+          "type": "object",
+          "properties": {
+            "Rule": {
+              "$ref": "#/$defs/RuleDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Rule"
+          ]
+        },
+        {
+          "description": "`state <name> = <value> …` — a time-varying property.",
+          "type": "object",
+          "properties": {
+            "State": {
+              "$ref": "#/$defs/StateDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "State"
+          ]
+        },
+        {
+          "description": "`functional <pred>` — declare a predicate single-valued (a functional\ndependency): each subject may carry at most one certain value for it.",
+          "type": "object",
+          "properties": {
+            "Functional": {
+              "$ref": "#/$defs/FunctionalDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Functional"
+          ]
+        },
+        {
+          "description": "`inertial <pred>` — declare a predicate's fluent values persistent: a\nvalue asserted `since t` holds forward until a later, distinct, live\nvalue defeats it.",
+          "type": "object",
+          "properties": {
+            "Inertial": {
+              "$ref": "#/$defs/InertialDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Inertial"
+          ]
+        },
+        {
+          "description": "`cycle <name>(<modulus>) = <spokes>` — a cyclic time structure.",
+          "type": "object",
+          "properties": {
+            "Cycle": {
+              "$ref": "#/$defs/CycleDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Cycle"
+          ]
+        },
+        {
+          "description": "`fork <question>` — an open creative fork.",
+          "type": "object",
+          "properties": {
+            "Fork": {
+              "$ref": "#/$defs/ForkDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Fork"
+          ]
+        },
+        {
+          "description": "`practice <name> { … }` — a resource-tracked practice.",
+          "type": "object",
+          "properties": {
+            "Practice": {
+              "$ref": "#/$defs/PracticeDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Practice"
+          ]
+        },
+        {
+          "description": "`dialect <name> { … }` — a diction dialect.",
+          "type": "object",
+          "properties": {
+            "Dialect": {
+              "$ref": "#/$defs/DialectDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Dialect"
+          ]
+        },
+        {
+          "description": "`word <name>` — a coined term.",
+          "type": "object",
+          "properties": {
+            "Word": {
+              "$ref": "#/$defs/WordDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Word"
+          ]
+        },
+        {
+          "description": "`name-part <name>` — a naming-layer name-part.",
+          "type": "object",
+          "properties": {
+            "NamePart": {
+              "$ref": "#/$defs/NamePartDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "NamePart"
+          ]
+        },
+        {
+          "description": "`draft <name>` — a draft payload binding.",
+          "type": "object",
+          "properties": {
+            "Draft": {
+              "$ref": "#/$defs/DraftDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Draft"
+          ]
+        },
+        {
+          "description": "`attest <question>` — an attestation request.",
+          "type": "object",
+          "properties": {
+            "Attest": {
+              "$ref": "#/$defs/AttestDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Attest"
+          ]
+        },
+        {
+          "description": "`export <profile>` — an export directive.",
+          "type": "object",
+          "properties": {
+            "Export": {
+              "$ref": "#/$defs/ExportDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Export"
+          ]
+        },
+        {
+          "description": "`name <name> \"<label>\" …` — a composed proper name.",
+          "type": "object",
+          "properties": {
+            "Name": {
+              "$ref": "#/$defs/NameDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Name"
+          ]
+        },
+        {
+          "description": "`term <name> \"<label>\"` — a coined lexicon term.",
+          "type": "object",
+          "properties": {
+            "Term": {
+              "$ref": "#/$defs/TermDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Term"
+          ]
+        },
+        {
+          "description": "`banned <word> <d-id> \"<reason>\"` — a banned in-world word.",
+          "type": "object",
+          "properties": {
+            "Banned": {
+              "$ref": "#/$defs/BannedDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Banned"
+          ]
+        },
+        {
+          "description": "`narration <role> <era>` — a narrative-vantage declaration.",
+          "type": "object",
+          "properties": {
+            "Narration": {
+              "$ref": "#/$defs/NarrationDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Narration"
+          ]
+        },
+        {
+          "description": "`variant <path>` — a lore variant of an artifact.",
+          "type": "object",
+          "properties": {
+            "Variant": {
+              "$ref": "#/$defs/VariantDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Variant"
+          ]
+        },
+        {
+          "description": "`ratify <d-id> { … }` — a hypothesis-bundle ratification.",
+          "type": "object",
+          "properties": {
+            "Ratify": {
+              "$ref": "#/$defs/RatifyDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Ratify"
+          ]
+        },
+        {
+          "description": "`principle <name> …` — a craft principle.",
+          "type": "object",
+          "properties": {
+            "Principle": {
+              "$ref": "#/$defs/PrincipleDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Principle"
+          ]
+        },
+        {
+          "description": "`proof <name> … { … }` — a casting proof block.",
+          "type": "object",
+          "properties": {
+            "Proof": {
+              "$ref": "#/$defs/ProofDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Proof"
+          ]
+        }
+      ]
+    },
+    "DialectBody": {
+      "description": "The structured body of a [`DialectDecl`](crate::decl::DialectDecl): its\ninterior clauses in source order, each pre-classified into a [`DialectItem`].",
+      "type": "object",
+      "properties": {
+        "clauses": {
+          "description": "The structured interior clauses, in source order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DialectClause"
+          }
+        }
+      }
+    },
+    "DialectClause": {
+      "description": "One structured clause of a dialect body: its normalized text (retained for\nexact round-trip) plus the typed payload the compiler reads.",
+      "type": "object",
+      "properties": {
+        "clause": {
+          "description": "The whitespace-normalized clause text and its span. Retained so the\nformatter round-trips exactly.",
+          "$ref": "#/$defs/Clause"
+        },
+        "item": {
+          "description": "The typed interpretation of the clause.",
+          "$ref": "#/$defs/DialectItem"
+        }
+      },
+      "required": [
+        "clause",
+        "item"
+      ]
+    },
+    "DialectDecl": {
+      "description": "`dialect <name> [\"label\"] { … }`.",
+      "type": "object",
+      "properties": {
+        "body": {
+          "description": "The typed interior: each interior clause pre-classified into a\n[`DialectItem`](crate::language::DialectItem) at parse time (LS-9), so the\nlanguage compiler reads typed AST instead of re-lexing clause text.",
+          "$ref": "#/$defs/DialectBody"
+        },
+        "label": {
+          "description": "The display label, if written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The dialect name.",
+          "$ref": "#/$defs/Ident"
+        },
+        "provenance": {
+          "description": "Provenance annotation, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Annotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "DialectItem": {
+      "description": "The recognized interior forms of a dialect body (the grammar owned by the\nlanguage compiler, `crates/dli-world/src/language/dialect.rs`).\n\nEach variant carries exactly the values the pre-LS-9 compiler derived from\nthe clause tokens, so the typed reader reproduces the old string-body result\nbyte-for-byte. A clause whose head keyword is not recognized is\n[`Other`](DialectItem::Other) — the compiler ignored it before, and ignores\nit now.",
+      "oneOf": [
+        {
+          "description": "`basis [attested] \"<real-world basis>\"` — the attestation seam.",
+          "type": "object",
+          "properties": {
+            "Basis": {
+              "type": "object",
+              "properties": {
+                "attested": {
+                  "description": "Whether the `attested` grade word led the clause tail.",
+                  "type": "boolean"
+                },
+                "text": {
+                  "description": "The quoted real-world basis, if written.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "attested"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Basis"
+          ]
+        },
+        {
+          "description": "`vowels <v> <v> …` — the vowel inventory (lowercased words).",
+          "type": "object",
+          "properties": {
+            "Vowels": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Vowels"
+          ]
+        },
+        {
+          "description": "`endings <e> <e> …` — characteristic name-endings (lowercased, a leading\n`-` stripped).",
+          "type": "object",
+          "properties": {
+            "Endings": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Endings"
+          ]
+        },
+        {
+          "description": "`foreign <c> <c> …` — clusters marking a form as not-ours (lowercased).",
+          "type": "object",
+          "properties": {
+            "Foreign": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Foreign"
+          ]
+        },
+        {
+          "description": "`cluster-max <n>` — the consonant-cluster ceiling, `None` if no token\nparsed as a count.",
+          "type": "object",
+          "properties": {
+            "ClusterMax": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "ClusterMax"
+          ]
+        },
+        {
+          "description": "`sayability-max <n>` — the per-word syllable ceiling, `None` if no token\nparsed as a count.",
+          "type": "object",
+          "properties": {
+            "SayabilityMax": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "SayabilityMax"
+          ]
+        },
+        {
+          "description": "`stress <keyword>` — the stress rule keyword (the first tail token), if\npresent.",
+          "type": "object",
+          "properties": {
+            "Stress": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Stress"
+          ]
+        },
+        {
+          "description": "`name-kind <kind> = <role>… [ | <role>… ]` — a slot grammar, `None` if\nthe clause held no well-formed pattern.",
+          "type": "object",
+          "properties": {
+            "NameKind": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/NameKindSpec"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "NameKind"
+          ]
+        },
+        {
+          "description": "`name-part <surface> …` — a morpheme declaration, typed exactly as the\ntop-level parser types a `name-part` line.",
+          "type": "object",
+          "properties": {
+            "NamePart": {
+              "$ref": "#/$defs/NamePartDecl"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "NamePart"
+          ]
+        },
+        {
+          "description": "A clause whose head keyword the dialect grammar does not recognize.",
+          "type": "string",
+          "const": "Other"
+        }
+      ]
+    },
+    "DraftDecl": {
+      "description": "`draft <name> [\"label\"]`.",
+      "type": "object",
+      "properties": {
+        "body": {
+          "description": "The captured body clauses.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Clause"
+          }
+        },
+        "label": {
+          "description": "The display label, if written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The draft name.",
+          "$ref": "#/$defs/Ident"
+        },
+        "provenance": {
+          "description": "Provenance annotation, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Annotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "body"
+      ]
+    },
+    "EffectDef": {
+      "description": "What a casting does: `effect invoke degrades acquaintance by 1`.",
+      "type": "object",
+      "properties": {
+        "detail": {
+          "description": "The effect body, verbatim.",
+          "type": "string"
+        },
+        "form": {
+          "description": "The form whose casting carries the effect.",
+          "$ref": "#/$defs/Ident"
+        },
+        "span": {
+          "description": "Source span of the declaration.",
+          "$ref": "#/$defs/Span"
+        }
+      },
+      "required": [
+        "form",
+        "detail",
+        "span"
+      ]
+    },
+    "EntityDecl": {
+      "description": "`era|place|person|thing|event <name> [\"label\"] [time] [provenance]`.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "description": "Which kind of entity this is.",
+          "$ref": "#/$defs/EntityKind"
+        },
+        "label": {
+          "description": "The display label, if written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The entity name.",
+          "$ref": "#/$defs/Ident"
+        },
+        "provenance": {
+          "description": "Provenance annotation, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Annotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "slots": {
+          "description": "Indented slot facts written beneath the entity.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AttrDecl"
+          }
+        },
+        "time": {
+          "description": "A temporal clause, if written.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeClause"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "slots"
+      ]
+    },
+    "EntityKind": {
+      "description": "The five world-entity kinds.",
+      "oneOf": [
+        {
+          "description": "`era` — a named span of time.",
+          "type": "string",
+          "const": "Era"
+        },
+        {
+          "description": "`place` — a location.",
+          "type": "string",
+          "const": "Place"
+        },
+        {
+          "description": "`person` — a person.",
+          "type": "string",
+          "const": "Person"
+        },
+        {
+          "description": "`thing` — an artifact or object.",
+          "type": "string",
+          "const": "Thing"
+        },
+        {
+          "description": "`event` — a point on the timeline.",
+          "type": "string",
+          "const": "Event"
+        }
+      ]
+    },
+    "ErrorClassDef": {
+      "description": "A declared diegetic failure, refining a structural class:\n`error wrong-phase refines L3 side-condition [timing] over cycle moon-phase`.",
+      "type": "object",
+      "properties": {
+        "class": {
+          "description": "The structural class, or [`None`] if `refines_token` names none.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StructuralClass"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "discriminant": {
+          "description": "The discriminant — the sub-case detail after the class token, verbatim.",
+          "type": "string"
+        },
+        "name": {
+          "description": "The failure name (the drama the scene voices).",
+          "$ref": "#/$defs/Ident"
+        },
+        "on_resource": {
+          "description": "The resource an `L6` failure spends against (`… on <resource>`).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ident"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "over_cycles": {
+          "description": "The cycles a timing failure is seated on (`… over cycle <w1>, <w2>`).",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ident"
+          }
+        },
+        "refines_token": {
+          "description": "The token written after `refines` (`L3`, or whatever malformed thing).",
+          "type": "string"
+        },
+        "signal": {
+          "description": "The on-mic signal a performer voices when it fires (`signals <x>`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "span": {
+          "description": "Source span of the declaration.",
+          "$ref": "#/$defs/Span"
+        }
+      },
+      "required": [
+        "name",
+        "refines_token",
+        "discriminant",
+        "over_cycles",
+        "span"
+      ]
+    },
+    "ExportDecl": {
+      "description": "`export <profile> [\"label\"]`.",
+      "type": "object",
+      "properties": {
+        "body": {
+          "description": "The captured body clauses.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Clause"
+          }
+        },
+        "label": {
+          "description": "The display label, if written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "profile": {
+          "description": "The export profile name.",
+          "$ref": "#/$defs/Ident"
+        },
+        "provenance": {
+          "description": "Provenance annotation, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Annotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "profile",
+        "body"
+      ]
+    },
+    "FactDecl": {
+      "description": "`<pred>(<args>)` or `fact <subj> <pred> <obj>`.",
+      "type": "object",
+      "properties": {
+        "atom": {
+          "description": "The asserted atom.",
+          "$ref": "#/$defs/AtomExpr"
+        },
+        "provenance": {
+          "description": "Provenance annotation, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Annotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "triple": {
+          "description": "Whether the surface used the leading `fact` keyword (triple form).",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "atom",
+        "triple"
+      ]
+    },
+    "FileId": {
+      "description": "Identifier for a source file within a compilation.",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "ForkDecl": {
+      "description": "`fork <question>` with its options and body.",
+      "type": "object",
+      "properties": {
+        "body": {
+          "description": "Any other captured body clauses (`suppose …`, `add fact …`).",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Clause"
+          }
+        },
+        "options": {
+          "description": "The candidate options.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/OptionClause"
+          }
+        },
+        "provenance": {
+          "description": "Provenance annotation, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Annotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "question": {
+          "description": "The open question.",
+          "$ref": "#/$defs/Ident"
+        }
+      },
+      "required": [
+        "question",
+        "options",
+        "body"
+      ]
+    },
+    "FunctionalDecl": {
+      "description": "`functional <pred>` — a predicate-level single-valuedness constraint.\n\nThis declares that `pred` is a functional dependency: a subject holds at most\none certain value for it, so two distinct certain values are a contradiction\n(`continuity.fd-violation`). It carries no ground atom — like a `ratify`, it is\na carriage-only declaration whose provenance rides its serialized body, never\nthe interner (so the three lowerings stay byte-identical, DL-0071). It lets an\nauthor judge a *first-seen* predicate single-valued, which canon precedent\nalone cannot (issue 49, sub-claim 4).",
+      "type": "object",
+      "properties": {
+        "pred": {
+          "description": "The predicate declared single-valued.",
+          "$ref": "#/$defs/Ident"
+        },
+        "provenance": {
+          "description": "Provenance annotation, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Annotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "pred"
+      ]
+    },
+    "GradeDirection": {
+      "description": "The single declared direction a [`ResourceKind::GradedMonotone`] grade moves.\n\nA graded order is written `whole > worn > husk`; the `>` reads as \"wears\ndown to\", so the default and the series-canonical direction is [`Decays`]\n(`docs/spec/04-practices.md` §4 — \"nothing is spent, knowing only *wears*\").\nThe opposite is admitted so the algebra is symmetric: a grade that may only\nclimb its order is [`Grows`].\n\n[`Decays`]: GradeDirection::Decays\n[`Grows`]: GradeDirection::Grows",
+      "oneOf": [
+        {
+          "description": "The grade only ever moves *down* its order (negative deltas): it wears.",
+          "type": "string",
+          "const": "decays"
+        },
+        {
+          "description": "The grade only ever moves *up* its order (positive deltas): it ripens.",
+          "type": "string",
+          "const": "grows"
+        }
+      ]
+    },
+    "HypothesisDecl": {
+      "description": "`hypothesis <name> \"<statement>\"`.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "The hypothesis name.",
+          "$ref": "#/$defs/Ident"
+        },
+        "statement": {
+          "description": "The statement text, if written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "Ident": {
+      "description": "A named identifier. Either the bare text, whose span is synthetic, or an object carrying the text and an optional span.",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "span": {
+              "description": "A half-open byte range within a single source file.",
+              "type": "object",
+              "properties": {
+                "end": {
+                  "description": "End byte offset (exclusive).",
+                  "type": "integer",
+                  "format": "uint32",
+                  "minimum": 0
+                },
+                "file": {
+                  "description": "The file this span points into.",
+                  "$ref": "#/$defs/FileId"
+                },
+                "start": {
+                  "description": "Start byte offset (inclusive).",
+                  "type": "integer",
+                  "format": "uint32",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "file",
+                "start",
+                "end"
+              ]
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "text"
+          ]
+        }
+      ]
+    },
+    "InertialDecl": {
+      "description": "`inertial <pred>` — a predicate-level fluent-persistence declaration.\n\nThis declares that `pred` is **inertial**: a fluent value asserted `since\nt` with no authored `until` persists forward until a later, distinct,\nlive value on the same slot defeats it (`docs/spec/03-time.md`, the\ninertia design note). Per-predicate, mirroring [`FunctionalDecl`]. It\ncarries no ground atom — like `functional`, it is a carriage-only\ndeclaration whose provenance rides its serialized body, never the\ninterner, so the three lowerings stay byte-identical. Declaring a\npredicate inertial is a defeasible claim: it can be cited, and it can be\ndefeated, reverting the slot to plain open-interval projection.",
+      "type": "object",
+      "properties": {
+        "pred": {
+          "description": "The predicate declared inertial (fluent-persistent).",
+          "$ref": "#/$defs/Ident"
+        },
+        "provenance": {
+          "description": "Provenance annotation, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Annotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "pred"
+      ]
+    },
+    "KindDecl": {
+      "description": "`kind <name>`.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "The kind name.",
+          "$ref": "#/$defs/Ident"
+        },
+        "provenance": {
+          "description": "Provenance annotation, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Annotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "MalformedOp": {
+      "description": "A recognized proof keyword whose arguments failed the strict per-line check.",
+      "type": "object",
+      "properties": {
+        "keyword": {
+          "description": "The proof keyword the malformed line opened with.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "keyword"
+      ]
+    },
+    "NameBody": {
+      "description": "The structured body of a [`NameDecl`](crate::decl::NameDecl): its interior\nclauses in source order, each pre-classified into a [`NameItem`].",
+      "type": "object",
+      "properties": {
+        "clauses": {
+          "description": "The structured interior clauses, in source order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NameClause"
+          }
+        }
+      }
+    },
+    "NameClause": {
+      "description": "One structured clause of a name body: its normalized text (retained for exact\nround-trip) plus the typed payload the compiler reads.",
+      "type": "object",
+      "properties": {
+        "clause": {
+          "description": "The whitespace-normalized clause text and its span. Retained so the\nformatter round-trips exactly.",
+          "$ref": "#/$defs/Clause"
+        },
+        "item": {
+          "description": "The typed interpretation of the clause.",
+          "$ref": "#/$defs/NameItem"
+        }
+      },
+      "required": [
+        "clause",
+        "item"
+      ]
+    },
+    "NameDecl": {
+      "description": "`name <name> [\"label\"] …` — a composed proper name.",
+      "type": "object",
+      "properties": {
+        "body": {
+          "description": "The typed interior: each interior clause (composition, bearer, provenance)\npre-classified into a [`NameItem`](crate::language::NameItem) at parse\ntime (LS-9), so the name compiler reads typed AST instead of re-lexing\nclause text.",
+          "$ref": "#/$defs/NameBody"
+        },
+        "head": {
+          "description": "Remaining header tokens (`person.given in elder-tongue-fringe`).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "label": {
+          "description": "The rendered label, if written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The name identifier.",
+          "$ref": "#/$defs/Ident"
+        },
+        "provenance": {
+          "description": "Provenance annotation, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Annotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "head"
+      ]
+    },
+    "NameItem": {
+      "description": "The recognized interior forms of a name body (the grammar owned by the\nlanguage compiler, `crates/dli-world/src/language/name.rs`).\n\nClassification is by the clause's first token, exactly as the pre-LS-9\ncompiler classified it; the compiler applies the same header-first precedence\n(a header composition or bearer wins; the first body provenance wins) when it\nreads these.",
+      "oneOf": [
+        {
+          "description": "`= <role> <morpheme> [ + <role> <morpheme> … ]` — the composition steps\n(empty when the clause held no well-formed `role morpheme` step).",
+          "type": "object",
+          "properties": {
+            "Composition": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CompositionStep"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Composition"
+          ]
+        },
+        {
+          "description": "`bearer <entity> [<provenance>]` — the entity that bears the name and any\nprovenance riding the same line.",
+          "type": "object",
+          "properties": {
+            "Bearer": {
+              "type": "object",
+              "properties": {
+                "entity": {
+                  "description": "The bearer entity, if a token followed `bearer`.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "provenance": {
+                  "description": "Provenance parsed from the line's tail, if any.",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Annotation"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Bearer"
+          ]
+        },
+        {
+          "description": "A standalone provenance line (`ratified D-1`, …).",
+          "type": "object",
+          "properties": {
+            "Provenance": {
+              "$ref": "#/$defs/Annotation"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Provenance"
+          ]
+        },
+        {
+          "description": "A clause the name grammar does not recognize.",
+          "type": "string",
+          "const": "Other"
+        }
+      ]
+    },
+    "NameKindSpec": {
+      "description": "A `name-kind` slot grammar: the name kind and its admissible slot-role\nsequences (alternatives split by `|`).",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "description": "The name kind this grammar governs (e.g. `person.given`, `place`).",
+          "type": "string"
+        },
+        "patterns": {
+          "description": "The admissible slot-role sequences (alternatives).",
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "patterns"
+      ]
+    },
+    "NamePartDecl": {
+      "description": "`name-part <name> [\"gloss\"] …`.",
+      "type": "object",
+      "properties": {
+        "gloss": {
+          "description": "The gloss, if written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "head": {
+          "description": "Any remaining header tokens (`role given-proto`).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "name": {
+          "description": "The name-part name.",
+          "$ref": "#/$defs/Ident"
+        },
+        "provenance": {
+          "description": "Provenance annotation, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Annotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "head"
+      ]
+    },
+    "NarrationDecl": {
+      "description": "`narration <role> <era>`.",
+      "type": "object",
+      "properties": {
+        "head": {
+          "description": "The header tokens (`vantage the-narrators-era`).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "provenance": {
+          "description": "Provenance annotation, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Annotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "head"
+      ]
+    },
+    "OptionClause": {
+      "description": "`option <name> [\"label\"] [implies <atom>]`.",
+      "type": "object",
+      "properties": {
+        "implies": {
+          "description": "The atom this option implies, if written.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AtomExpr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "label": {
+          "description": "The display label, if written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The option name.",
+          "$ref": "#/$defs/Ident"
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "PhaseEq": {
+      "description": "A `phase(<cycle>) = <spoke>` timing comparison decoded from a premise atom.",
+      "type": "object",
+      "properties": {
+        "cycle": {
+          "description": "The cycle named.",
+          "type": "string"
+        },
+        "spoke": {
+          "description": "The spoke (phase) the casting requires.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cycle",
+        "spoke"
+      ]
+    },
+    "PracticeBody": {
+      "description": "The typed interior of a [`PracticeDecl`](crate::decl::PracticeDecl) body\n(LS-9): the retained raw clauses plus the structured [`PracticeDef`].\n\nThe parser is the single producer (via\n`dli_syntax::structure_practice_body`); `dli-ledger` reads\n[`def`](PracticeBody::def) without re-entering the front end. The raw\n[`clauses`](PracticeBody::clauses) are kept so the formatter round-trips the\nsurface byte-for-byte — the typed `def` is lossy against the written text.",
+      "type": "object",
+      "properties": {
+        "clauses": {
+          "description": "The whitespace-normalized interior clauses (one per physical line), in\nsource order. Retained verbatim so the formatter reproduces the surface.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Clause"
+          }
+        },
+        "def": {
+          "description": "The structured practice, produced by the front end from `clauses`.\n\nBoxed to keep the [`Decl`](crate::decl::Decl) enum small (the many-field\n`PracticeDef` would otherwise dominate every declaration's size); the box\nis transparent to serde and the JSON Schema, so the stored carriage bytes\nare unchanged.",
+          "$ref": "#/$defs/PracticeDef"
+        }
+      },
+      "required": [
+        "clauses",
+        "def"
+      ]
+    },
+    "PracticeDecl": {
+      "description": "`practice <name> [\"label\"] { … }`.",
+      "type": "object",
+      "properties": {
+        "body": {
+          "description": "The typed body: the retained interior clauses plus the structured\n[`PracticeDef`](crate::practice::PracticeDef), pre-parsed by the front end\n(LS-9, `docs/design-notes/lorestore-roadmap.md`). `dli-ledger` reads the\ntyped structure without re-entering `dli_syntax`.",
+          "$ref": "#/$defs/PracticeBody"
+        },
+        "label": {
+          "description": "The display label, if written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The practice name.",
+          "$ref": "#/$defs/Ident"
+        },
+        "provenance": {
+          "description": "Provenance annotation, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Annotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "body"
+      ]
+    },
+    "PracticeDef": {
+      "description": "A compiled practice: the workbench's typed view of one declared law-set.\n\nEverything that distinguishes one practice from another lives here as data\n(charter koan 10); the generic checker and evaluator read this and nothing\nelse. The cycles that were in scope at compile time are recorded on\n[`cycles_in_scope`](PracticeDef::cycles_in_scope) so reference resolution\nneeds no further environment; the front end produces the structure with an\nempty `cycles_in_scope`, and `dli-ledger` overlays the document's cycles when\nit compiles the practice.",
+      "type": "object",
+      "properties": {
+        "conditions": {
+          "description": "The side conditions.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ConditionDef"
+          }
+        },
+        "costs": {
+          "description": "The currency vocabulary a casting may spend in.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ident"
+          }
+        },
+        "cycles_in_scope": {
+          "description": "The cycles in scope at compile time (those the document declares), against\nwhich cycle references are resolved. The engine seats no ambient cycles —\na world's cyclic vocabulary is declared, never baked in (DL-0017). The\nfront end leaves this empty; `dli-ledger` fills it at compile time.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "effects": {
+          "description": "The casting effects.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EffectDef"
+          }
+        },
+        "errors": {
+          "description": "The declared failures.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ErrorClassDef"
+          }
+        },
+        "marker": {
+          "description": "The provenance marker the declaration carried, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProvenanceMarker"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name": {
+          "description": "The practice name.",
+          "$ref": "#/$defs/Ident"
+        },
+        "resources": {
+          "description": "The resources and their algebra laws.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ResourceDecl"
+          }
+        },
+        "roles": {
+          "description": "The cast roles.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RoleDef"
+          }
+        },
+        "rules": {
+          "description": "The laws of the practice.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RuleDef"
+          }
+        },
+        "sorts": {
+          "description": "The declared finite sorts.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SortDef"
+          }
+        },
+        "span": {
+          "description": "Source span of the declaration.",
+          "$ref": "#/$defs/Span"
+        },
+        "uses": {
+          "description": "The layers this practice consumes (`use language.registers`).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "uses",
+        "sorts",
+        "roles",
+        "resources",
+        "rules",
+        "conditions",
+        "errors",
+        "effects",
+        "costs",
+        "cycles_in_scope",
+        "span"
+      ]
+    },
+    "PredicateSameAsDecl": {
+      "description": "A predicate identity claim carried by the typed authoring surface.\n\nThe declaration is deliberately a structural mirror of [`SameAsDecl`], but\nit lives in its own enum variant and evaluator channel. Predicate identity\nis never inferred from names, values, or data shape: this declaration is\nthe only input that can assert it.",
+      "type": "object",
+      "properties": {
+        "left": {
+          "description": "One predicate name in the identity claim.",
+          "$ref": "#/$defs/Ident"
+        },
+        "provenance": {
+          "description": "Provenance annotation, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Annotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "right": {
+          "description": "The other predicate name in the identity claim.",
+          "$ref": "#/$defs/Ident"
+        }
+      },
+      "required": [
+        "left",
+        "right"
+      ]
+    },
+    "PrincipleDecl": {
+      "description": "`principle <name> …`.",
+      "type": "object",
+      "properties": {
+        "body": {
+          "description": "The captured body clauses.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Clause"
+          }
+        },
+        "head": {
+          "description": "Remaining header tokens (`family plot mission pass`).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "name": {
+          "description": "The principle name.",
+          "$ref": "#/$defs/Ident"
+        },
+        "provenance": {
+          "description": "Provenance annotation, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Annotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "head",
+        "body"
+      ]
+    },
+    "ProofAssume": {
+      "description": "An `assume` line: a fork-local supposition. Its atom is authorial ground\n(never classified against the scene), so it carries only its label and atom.",
+      "type": "object",
+      "properties": {
+        "atom": {
+          "description": "The assumed atom, as written.",
+          "type": "string"
+        },
+        "label": {
+          "description": "The assumption label.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "atom"
+      ]
+    },
+    "ProofBody": {
+      "description": "The structured body of a [`ProofDecl`](crate::decl::ProofDecl): its interior\nlines, in source order, each pairing the retained clause text with its typed\noperation.",
+      "type": "object",
+      "properties": {
+        "items": {
+          "description": "The interior lines, in source order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ProofClause"
+          }
+        }
+      }
+    },
+    "ProofClause": {
+      "description": "One interior line of a proof body: its normalized text and, when the line\nopens with a recognized proof keyword, its typed operation.",
+      "type": "object",
+      "properties": {
+        "clause": {
+          "description": "The whitespace-normalized clause text and its span. Retained so the\nformatter round-trips exactly and text-shaped consumers read it directly.",
+          "$ref": "#/$defs/Clause"
+        },
+        "op": {
+          "description": "The typed operation, present when the line opens with a proof keyword\n(`premise`, `assume`, `step`, `spend`, `release`, `reveal`,\n`redistribute`, `close`). `None` for a line that opens with no proof\nkeyword — kept for round-trip, refused by the structural validator.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProofOp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "clause"
+      ]
+    },
+    "ProofClose": {
+      "description": "A `close <atom> [expect <verdict>]` operation.",
+      "type": "object",
+      "properties": {
+        "atom": {
+          "description": "The close claim atom, as written.",
+          "type": "string"
+        },
+        "verdict": {
+          "description": "The verdict token(s) after `expect`, if the close carried an expectation.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "atom"
+      ]
+    },
+    "ProofDecl": {
+      "description": "`proof <name> … { … }` — header plus its typed body (LS-9).",
+      "type": "object",
+      "properties": {
+        "body": {
+          "description": "The typed body: each interior line pre-parsed into a\n[`ProofOp`](crate::proof::ProofOp) by the front end, with the normalized\nclause text retained for the formatter (LS-9,\n`docs/design-notes/lorestore-roadmap.md`). `dli-ledger` and `dli-world`\nread this typed interior without re-entering the parser.",
+          "$ref": "#/$defs/ProofBody"
+        },
+        "head": {
+          "description": "Remaining header tokens (`speaker protagonist in spoken-oath`).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "name": {
+          "description": "The proof name.",
+          "$ref": "#/$defs/Ident"
+        },
+        "provenance": {
+          "description": "Provenance annotation, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Annotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "head"
+      ]
+    },
+    "ProofOp": {
+      "description": "A typed proof-block operation. Externally tagged (serde default): the\ndata-carrying variants wrap distinct structs, so external tagging keeps each\noperation a single-key object without the internal-tag merge constraints.",
+      "oneOf": [
+        {
+          "description": "`premise <label> <atom> [evidence…]` — an atom the casting rests on.",
+          "type": "object",
+          "properties": {
+            "premise": {
+              "$ref": "#/$defs/ProofPremise"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "premise"
+          ]
+        },
+        {
+          "description": "`assume <label> <atom>` — a fork-local supposition (always `asserted`).",
+          "type": "object",
+          "properties": {
+            "assume": {
+              "$ref": "#/$defs/ProofAssume"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "assume"
+          ]
+        },
+        {
+          "description": "`step <label> <operation> …` — an instantiate, chain, or custom step.",
+          "type": "object",
+          "properties": {
+            "step": {
+              "$ref": "#/$defs/ProofStep"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "step"
+          ]
+        },
+        {
+          "description": "`spend|release|reveal|redistribute <label>` — a resource-ledger operation.",
+          "type": "object",
+          "properties": {
+            "resource": {
+              "$ref": "#/$defs/ProofResource"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "resource"
+          ]
+        },
+        {
+          "description": "`close <atom> [expect <verdict>]` — the casting's conclusion.",
+          "type": "object",
+          "properties": {
+            "close": {
+              "$ref": "#/$defs/ProofClose"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "close"
+          ]
+        },
+        {
+          "description": "A recognized proof keyword whose arguments do not form a valid operation.\nThe parser's strict per-line check rejected it; it is kept so the ledger\nrun still sees the keyword and the structural validator can refuse it.",
+          "type": "object",
+          "properties": {
+            "malformed": {
+              "$ref": "#/$defs/MalformedOp"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "malformed"
+          ]
+        }
+      ]
+    },
+    "ProofPremise": {
+      "description": "A `premise` line: an atom, its provenance/grade modifiers, and the parse the\nchecker classifies it by (a resource draw, a timing claim, or a world fact).",
+      "type": "object",
+      "properties": {
+        "atom": {
+          "description": "The premise atom, as written (before any provenance modifier).",
+          "type": "string"
+        },
+        "atom_expr": {
+          "description": "The atom pre-parsed into a single [`AtomExpr`], when it is atom-shaped.\n`None` for a bare nullary claim (`a-fact`) or a phase comparison — the\nchecker classifies off this and [`Self::phase_eq`], never re-parsing.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AtomExpr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "label": {
+          "description": "The premise label (`p1`).",
+          "type": "string"
+        },
+        "mods": {
+          "description": "The provenance/grade modifier tokens after the atom, in order.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "phase_eq": {
+          "description": "The `phase(<cycle>) = <spoke>` comparison this atom decodes to, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PhaseEq"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "label",
+        "atom"
+      ]
+    },
+    "ProofResource": {
+      "description": "A resource-ledger operation naming a resource premise label.",
+      "type": "object",
+      "properties": {
+        "keyword": {
+          "description": "Which resource operation this is.",
+          "$ref": "#/$defs/ResourceKeyword"
+        },
+        "label": {
+          "description": "The resource premise label it operates on.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "keyword",
+        "label"
+      ]
+    },
+    "ProofStep": {
+      "description": "A `step` operation.",
+      "oneOf": [
+        {
+          "description": "`step <label> instantiate <form> with <name> = <value>, …`.",
+          "type": "object",
+          "properties": {
+            "instantiate": {
+              "type": "object",
+              "properties": {
+                "bindings": {
+                  "description": "The parameter bindings.",
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/Binding"
+                  }
+                },
+                "form": {
+                  "description": "The form being instantiated.",
+                  "type": "string"
+                },
+                "label": {
+                  "description": "The step label.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "form"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "instantiate"
+          ]
+        },
+        {
+          "description": "`step <label> chain from <labels> by <law> conclusion <atom>`.",
+          "type": "object",
+          "properties": {
+            "chain": {
+              "type": "object",
+              "properties": {
+                "conclusion": {
+                  "description": "The concluded atom (the text after `conclusion`).",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "joins": {
+                  "description": "The prior labels joined by the chain.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "label": {
+                  "description": "The step label.",
+                  "type": "string"
+                },
+                "law": {
+                  "description": "The law applied (the word after `by`).",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "label"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "chain"
+          ]
+        },
+        {
+          "description": "`step <label> <declared-rule> [<value>, …]` — a practice-declared custom step.",
+          "type": "object",
+          "properties": {
+            "custom": {
+              "type": "object",
+              "properties": {
+                "args": {
+                  "description": "The positional argument values.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "label": {
+                  "description": "The step label.",
+                  "type": "string"
+                },
+                "operation": {
+                  "description": "The custom operation (a practice-declared rule form).",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "operation"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "custom"
+          ]
+        }
+      ]
+    },
+    "ProvenanceMarker": {
+      "description": "The leading provenance word a claim carries.\n\nA claim's *standing* is not stored (DL-0003: there is no status slot); it is\nderived from this marker together with the citations behind it. The marker\nrecords only where the claim came from — an agent's proposal or a ledger\nruling — and which register of ruling it was.",
+      "oneOf": [
+        {
+          "description": "`proposed` — an agent's claim, awaiting a ruling. Carries no citation.",
+          "type": "string",
+          "const": "Proposed"
+        },
+        {
+          "description": "`decided <d-id>` — grounded in a recorded decision.",
+          "type": "string",
+          "const": "Decided"
+        },
+        {
+          "description": "`ratified <d-id>` — a ratified ruling.",
+          "type": "string",
+          "const": "Ratified"
+        },
+        {
+          "description": "`provisional <d-id>` — a provisional ruling, open to revision.",
+          "type": "string",
+          "const": "Provisional"
+        }
+      ]
+    },
+    "QuestionDecl": {
+      "description": "`question <name> \"<prompt>\"` with its options.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "The question name.",
+          "$ref": "#/$defs/Ident"
+        },
+        "options": {
+          "description": "The candidate options.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/OptionClause"
+          }
+        },
+        "prompt": {
+          "description": "The prompt text, if written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "provenance": {
+          "description": "Provenance annotation, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Annotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "options"
+      ]
+    },
+    "RatifyBody": {
+      "description": "The structured body of a [`RatifyDecl`](crate::decl::RatifyDecl): the\nhypothesis valuation lines it carries, plus the decision ids its lines cite.",
+      "type": "object",
+      "properties": {
+        "citations": {
+          "description": "The decision ids cited across the body lines, harvested at parse time so\nthe citation gate reads them without re-scanning clause text.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "clauses": {
+          "description": "The valuation clauses, in source order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RatifyClause"
+          }
+        }
+      }
+    },
+    "RatifyClause": {
+      "description": "One clause of a ratify body: its normalized text (retained for exact\nround-trip) plus the typed hypothesis assignment it makes, if any.",
+      "type": "object",
+      "properties": {
+        "assignment": {
+          "description": "The `hyp := true|false` assignment this clause makes, if it is one.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Assignment"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "clause": {
+          "description": "The whitespace-normalized clause text and its span. Retained so the\nformatter round-trips exactly.",
+          "$ref": "#/$defs/Clause"
+        }
+      },
+      "required": [
+        "clause"
+      ]
+    },
+    "RatifyDecl": {
+      "description": "`ratify <d-id> { … }`.",
+      "type": "object",
+      "properties": {
+        "body": {
+          "description": "The typed interior: the `h-elder-tongue := true` valuation lines and the\ndecision ids the body cites, structured at parse time (LS-9), so the\nlanguage compiler and the citation gate read typed AST instead of\nre-lexing clause text.",
+          "$ref": "#/$defs/RatifyBody"
+        },
+        "decision": {
+          "description": "The ratifying decision id.",
+          "$ref": "#/$defs/Ident"
+        }
+      },
+      "required": [
+        "decision"
+      ]
+    },
+    "ResourceDecl": {
+      "description": "A declared resource and the closed-algebra law it obeys:\n`resource acquaintance(name) : graded monotone whole > worn > husk`.\n\nThe [`kind`](ResourceDecl::kind) is the closed-algebra tag; it is [`None`]\nexactly when the declared law is not a member of the algebra, which\nwell-formedness surfaces as a compile error. The law's parameters — an affine\n[`cap`](ResourceDecl::cap), a graded [`order`](ResourceDecl::order) and\n[`direction`](ResourceDecl::direction) — ride here alongside the tag.",
+      "type": "object",
+      "properties": {
+        "arg": {
+          "description": "The parameter sort, when written `name(arg)` (e.g. `acquaintance(name)`).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ident"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cap": {
+          "description": "The affine capacity expression, verbatim, for `affine bounded <cap>`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "direction": {
+          "description": "The direction a graded resource wears (`>` reads as decay).",
+          "$ref": "#/$defs/GradeDirection"
+        },
+        "kind": {
+          "description": "The closed-algebra law, or [`None`] if the declared law is outside it.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ResourceKind"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "law_text": {
+          "description": "The law phrase as written, kept for the error message when `kind` is\n[`None`].",
+          "type": "string"
+        },
+        "name": {
+          "description": "The resource name.",
+          "$ref": "#/$defs/Ident"
+        },
+        "order": {
+          "description": "The graded order, most-whole first, for `graded monotone <order>`.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ident"
+          }
+        },
+        "span": {
+          "description": "Source span of the declaration.",
+          "$ref": "#/$defs/Span"
+        }
+      },
+      "required": [
+        "name",
+        "order",
+        "direction",
+        "law_text",
+        "span"
+      ]
+    },
+    "ResourceKeyword": {
+      "description": "The four resource-ledger operations.",
+      "oneOf": [
+        {
+          "description": "`spend <label>` — draw a resource unit against a premise.",
+          "type": "string",
+          "const": "spend"
+        },
+        {
+          "description": "`release <label>` — return a conserved unit to the multiset.",
+          "type": "string",
+          "const": "release"
+        },
+        {
+          "description": "`reveal <label>` — surface a conserved unit already implied.",
+          "type": "string",
+          "const": "reveal"
+        },
+        {
+          "description": "`redistribute <label>` — move a conserved unit between accounts.",
+          "type": "string",
+          "const": "redistribute"
+        }
+      ]
+    },
+    "ResourceKind": {
+      "description": "The conservation law a resource obeys — the closed algebra, as a tag.\n\nThis enum is closed on purpose (spec §6, second well-formedness obligation):\na resource whose kind is not one of these members is a compile error, because\nthere is no open resource vocabulary. The law's *parameters* — an affine\ncap, a graded order — are not stored here; they ride on the resource\ndeclaration and are passed to the semantics functions explicitly.",
+      "oneOf": [
+        {
+          "description": "`linear` (`conserved: false`) or `linear conserved` (`conserved: true`).",
+          "type": "object",
+          "properties": {
+            "Linear": {
+              "type": "object",
+              "properties": {
+                "conserved": {
+                  "description": "Whether the multiset must net to zero across the close (no mint, no\nburn), on top of the never-negative discipline every linear resource\nkeeps.",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "conserved"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Linear"
+          ]
+        },
+        {
+          "description": "`affine bounded <cap>` — spent at most up to a declared capacity.",
+          "type": "string",
+          "const": "AffineBounded"
+        },
+        {
+          "description": "`graded monotone <order>` — an ordered grade that only ever wears in one\ndeclared direction.",
+          "type": "string",
+          "const": "GradedMonotone"
+        }
+      ]
+    },
+    "RoleDef": {
+      "description": "A cast role: `role reader : entity requires standing(reader)`.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "The role name.",
+          "$ref": "#/$defs/Ident"
+        },
+        "requires": {
+          "description": "The standing conditions the role requires, verbatim.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sort": {
+          "description": "The sort a filler of this role must belong to.",
+          "$ref": "#/$defs/Ident"
+        },
+        "span": {
+          "description": "Source span of the declaration.",
+          "$ref": "#/$defs/Span"
+        }
+      },
+      "required": [
+        "name",
+        "sort",
+        "span"
+      ]
+    },
+    "RuleBody": {
+      "description": "The structured body of a [`RuleDecl`](crate::decl::RuleDecl).",
+      "type": "object",
+      "properties": {
+        "clauses": {
+          "description": "The structured block-body clauses (indented or braced), in source order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RuleClause"
+          }
+        },
+        "inline": {
+          "description": "The inline `head : body` clause carried on the rule line itself, present\nonly when the header holds a `:`/`:-` separator and the block body is\nempty. It is rendered from the header tokens, never as a body line, so\nthe surface round-trips; the loader reads its structure here.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RuleClause"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "RuleClause": {
+      "description": "One structured clause of a rule body.",
+      "type": "object",
+      "properties": {
+        "clause": {
+          "description": "The whitespace-normalized clause text and its span. Retained so the\nformatter round-trips exactly and the order/season domain engines read\ntheir own micro-grammar off it without re-entering the front end.",
+          "$ref": "#/$defs/Clause"
+        },
+        "datalog": {
+          "description": "The world-rule datalog structure, present when this clause is a clean\n`head :- body` (or `head : body`) derivation rule. `None` for an\norder/season domain clause or a clause that is not clean datalog — the\nworld loader turns a `None` in a world rule into a malformed-rule\nfinding, exactly as it did when it re-parsed the text itself.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Datalog"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "clause"
+      ]
+    },
+    "RuleDecl": {
+      "description": "`rule <name> [over <domain>] …` — header plus its typed body (LS-9).",
+      "type": "object",
+      "properties": {
+        "body": {
+          "description": "The typed body: world-rule datalog pre-parsed into\n[`Datalog`](crate::rule::Datalog); order/season clauses retained as text\nfor their domain engines (LS-9, `docs/design-notes/lorestore-roadmap.md`).",
+          "$ref": "#/$defs/RuleBody"
+        },
+        "domain": {
+          "description": "The domain the rule is enforced over: `None` is a world rule, `over order`\nan episode-ordering constraint, `over season` a season-ledger rule.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RuleDomain"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "head": {
+          "description": "Header tokens after the name (and any `over <domain>`), before the body\n(e.g. `severity error`, or the inline `head : body` datalog tokens).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "name": {
+          "description": "The rule name.",
+          "$ref": "#/$defs/Ident"
+        },
+        "provenance": {
+          "description": "Provenance annotation, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Annotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "head"
+      ]
+    },
+    "RuleDef": {
+      "description": "A law of the practice: `rule lay(figure, leaf) requires phase(moon-phase) = leaf`.",
+      "type": "object",
+      "properties": {
+        "args": {
+          "description": "The head argument sorts/variables, in order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ident"
+          }
+        },
+        "form": {
+          "description": "The form the rule concludes (the head predicate).",
+          "$ref": "#/$defs/Ident"
+        },
+        "requires": {
+          "description": "The premise body after `requires`, verbatim.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "span": {
+          "description": "Source span of the declaration.",
+          "$ref": "#/$defs/Span"
+        }
+      },
+      "required": [
+        "form",
+        "args",
+        "span"
+      ]
+    },
+    "RuleDomain": {
+      "description": "The domain a `rule` is enforced over, routing it to the right checker engine.\n\nA rule with no domain is a world (derivation) rule; `over order` routes to the\nepisode-ordering engine, `over season` to the season-ledger engine. The three\nforms unify the surface under one `rule` keyword (the domain is stated, not\nkeyword-encoded).",
+      "oneOf": [
+        {
+          "description": "`over order` — an episode-ordering constraint.",
+          "type": "string",
+          "const": "order"
+        },
+        {
+          "description": "`over season` — a season-ledger (craft) rule.",
+          "type": "string",
+          "const": "season"
+        }
+      ]
+    },
+    "SameAsDecl": {
+      "description": "`same-as <left> = <right>`.\n\nAn exact structural mirror of [`BeforeDecl`]: two entity names and an\noptional provenance annotation. Unlike `before`, the relation is undirected\n— `left`/`right` name the two sides of a claim, not an earlier/later pair —\nbut the shape is kept parallel because the two declarations are carried,\ngated, and lowered through the identical pipeline stages.",
+      "type": "object",
+      "properties": {
+        "left": {
+          "description": "One side of the identity claim.",
+          "$ref": "#/$defs/Ident"
+        },
+        "provenance": {
+          "description": "Provenance annotation, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Annotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "right": {
+          "description": "The other side of the identity claim.",
+          "$ref": "#/$defs/Ident"
+        }
+      },
+      "required": [
+        "left",
+        "right"
+      ]
+    },
+    "ScopeHeader": {
+      "description": "A `scope <name>` header naming what the document's claims are about.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "The scope name.",
+          "$ref": "#/$defs/Ident"
+        },
+        "span": {
+          "description": "Source span of the header.",
+          "$ref": "#/$defs/Span"
+        }
+      },
+      "required": [
+        "name",
+        "span"
+      ]
+    },
+    "SortDef": {
+      "description": "A declared finite sort: `sort figure = round-table | north-gate | …`, or a sort\ndrawn wholesale from a consumed layer: `sort binder from lexicon.field-words`.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "The sort name.",
+          "$ref": "#/$defs/Ident"
+        },
+        "source": {
+          "description": "The layer the sort is drawn from, when written with `from <source>`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "span": {
+          "description": "Source span of the declaration.",
+          "$ref": "#/$defs/Span"
+        },
+        "variants": {
+          "description": "The enumerated members, when written with `= a | b | …`.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ident"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "variants",
+        "span"
+      ]
+    },
+    "Span": {
+      "description": "A half-open byte range within a single source file.",
+      "type": "object",
+      "properties": {
+        "end": {
+          "description": "End byte offset (exclusive).",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "file": {
+          "description": "The file this span points into.",
+          "$ref": "#/$defs/FileId"
+        },
+        "start": {
+          "description": "Start byte offset (inclusive).",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "file",
+        "start",
+        "end"
+      ]
+    },
+    "StateDecl": {
+      "description": "`state <name> [= <value>] [time]`.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "The state name (may be dotted, e.g. `joren.water-status`).",
+          "$ref": "#/$defs/Ident"
+        },
+        "provenance": {
+          "description": "Provenance annotation, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Annotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "time": {
+          "description": "A temporal clause, if written.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeClause"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value": {
+          "description": "The value the state takes, if written.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Term"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "StructuralClass": {
+      "description": "The seven structural error classes the checker knows.\n\nEvery diegetic failure a practice declares is a *refinement* of one of these\n(`docs/spec/04-practices.md` §2). The classes are the closed target set that\nwell-formedness obligation 1 checks against: an `error` refining anything\nelse does not compile.",
+      "oneOf": [
+        {
+          "description": "L1 — unknown-form: the casting names a form the practice does not declare.",
+          "type": "string",
+          "const": "L1"
+        },
+        {
+          "description": "L2 — premise-not-available: a required premise is absent or contradicted.",
+          "type": "string",
+          "const": "L2"
+        },
+        {
+          "description": "L3 — side-condition: a declared condition fails (timing, consent, scope).",
+          "type": "string",
+          "const": "L3"
+        },
+        {
+          "description": "L4 — bad-instantiation: a form is instantiated against forbidden sorts.",
+          "type": "string",
+          "const": "L4"
+        },
+        {
+          "description": "L5 — invalid-chain: a step joins premises the law does not license.",
+          "type": "string",
+          "const": "L5"
+        },
+        {
+          "description": "L6 — resource-violation: a spend breaks the resource's algebra.",
+          "type": "string",
+          "const": "L6"
+        },
+        {
+          "description": "L7 — close-mismatch: the close does not follow from the accounted ledger.",
+          "type": "string",
+          "const": "L7"
+        }
+      ]
+    },
+    "Term": {
+      "description": "A term: a variable, symbol, literal, or time reference.",
+      "oneOf": [
+        {
+          "description": "A logic variable (unifies during evaluation).",
+          "type": "object",
+          "properties": {
+            "Var": {
+              "$ref": "#/$defs/Ident"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Var"
+          ]
+        },
+        {
+          "description": "A ground symbol naming an entity.",
+          "type": "object",
+          "properties": {
+            "Sym": {
+              "$ref": "#/$defs/Ident"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Sym"
+          ]
+        },
+        {
+          "description": "A string literal.",
+          "type": "object",
+          "properties": {
+            "Str": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Str"
+          ]
+        },
+        {
+          "description": "An integer literal.",
+          "type": "object",
+          "properties": {
+            "Int": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Int"
+          ]
+        },
+        {
+          "description": "A reference into the time domain.",
+          "type": "object",
+          "properties": {
+            "Time": {
+              "$ref": "#/$defs/TimeRef"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Time"
+          ]
+        }
+      ]
+    },
+    "TermDecl": {
+      "description": "`term <name> \"<label>\"`.",
+      "type": "object",
+      "properties": {
+        "label": {
+          "description": "The rendered label, if written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The term identifier.",
+          "$ref": "#/$defs/Ident"
+        },
+        "provenance": {
+          "description": "Provenance annotation, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Annotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "TimeClause": {
+      "description": "A temporal clause attached to an entity or fluent.",
+      "oneOf": [
+        {
+          "description": "`after <era>` — begins after the named era.",
+          "type": "object",
+          "properties": {
+            "After": {
+              "$ref": "#/$defs/Ident"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "After"
+          ]
+        },
+        {
+          "description": "`during <era>` — situated within the named era.",
+          "type": "object",
+          "properties": {
+            "During": {
+              "$ref": "#/$defs/Ident"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "During"
+          ]
+        },
+        {
+          "description": "`since <event>` — holds from the named event forward.",
+          "type": "object",
+          "properties": {
+            "Since": {
+              "$ref": "#/$defs/Ident"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Since"
+          ]
+        },
+        {
+          "description": "`until <event>` — holds up to the named event.",
+          "type": "object",
+          "properties": {
+            "Until": {
+              "$ref": "#/$defs/Ident"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Until"
+          ]
+        },
+        {
+          "description": "`< a < b < c` — an era precedence chain rooted at this entity.",
+          "type": "object",
+          "properties": {
+            "Order": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Ident"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Order"
+          ]
+        }
+      ]
+    },
+    "TimeRef": {
+      "description": "A reference to a named era or event on the timeline.",
+      "oneOf": [
+        {
+          "description": "A named era (a span).",
+          "type": "object",
+          "properties": {
+            "Era": {
+              "$ref": "#/$defs/Ident"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Era"
+          ]
+        },
+        {
+          "description": "A named event (a point).",
+          "type": "object",
+          "properties": {
+            "Event": {
+              "$ref": "#/$defs/Ident"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Event"
+          ]
+        }
+      ]
+    },
+    "UseDecl": {
+      "description": "`use <target>`.",
+      "type": "object",
+      "properties": {
+        "span": {
+          "description": "Source span of the declaration.",
+          "$ref": "#/$defs/Span"
+        },
+        "target": {
+          "description": "The imported scope name.",
+          "$ref": "#/$defs/Ident"
+        }
+      },
+      "required": [
+        "target",
+        "span"
+      ]
+    },
+    "VariantDecl": {
+      "description": "`variant <path>`.",
+      "type": "object",
+      "properties": {
+        "body": {
+          "description": "The captured body clauses.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Clause"
+          }
+        },
+        "path": {
+          "description": "The variant path (`moon-cycle/winter`).",
+          "$ref": "#/$defs/Ident"
+        },
+        "provenance": {
+          "description": "Provenance annotation, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Annotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "path",
+        "body"
+      ]
+    },
+    "WordDecl": {
+      "description": "`word <name> [\"label\"] [= <name-parts…>]`.",
+      "type": "object",
+      "properties": {
+        "label": {
+          "description": "The display label, if written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The word name.",
+          "$ref": "#/$defs/Ident"
+        },
+        "name_parts": {
+          "description": "The name-parts composing the word.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ident"
+          }
+        },
+        "provenance": {
+          "description": "Provenance annotation, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Annotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "name_parts"
+      ]
+    }
+  }
+}

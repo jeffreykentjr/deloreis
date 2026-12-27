@@ -1,0 +1,10 @@
+/out/
+/target/
+*.snap.new
+.poolside/
+.dli-lorestore/
+.claude/worktrees/
+
+/.cache/
+
+/.runs/

@@ -1,0 +1,408 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AuthorDiffResult",
+  "description": "`author.diff` result.\n\n`root_hash` pins the base commit this change-set is relative to; `rows`\nprovide structured per-fact diffs alongside the rendered\nlines and findings. Accept/reject semantics: `author.materialize` is the\naccept decision for the reviewed change-set; `author.discard` (with its\nper-declaration `decl` parameter) is the reject decision.",
+  "type": "object",
+  "properties": {
+    "consequences": {
+      "description": "The base-to-staged derived-consequence diff.",
+      "$ref": "#/$defs/DiffDelta"
+    },
+    "findings": {
+      "description": "Every current graded finding over the staged world.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Finding"
+      }
+    },
+    "rendered": {
+      "description": "The rendered diff lines.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "root_hash": {
+      "description": "The base commit this diff is relative to, initially pinned at\n`author.open` and advanced by this workspace's own materialize.\nAbsent without a lorestore.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rows": {
+      "description": "Structured per-fact diffs with before/after standing — the\nmachine-readable review surface.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "#/$defs/AuthorDiffRow"
+      }
+    },
+    "workspace_digest": {
+      "description": "The current workspace digest.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "rendered",
+    "findings",
+    "consequences",
+    "workspace_digest"
+  ],
+  "$defs": {
+    "AtomChange": {
+      "description": "One changed atom in a derived-consequence diff: the ground atom and its\nstanding before (base) and after (fork), with a rendered one-line summary.",
+      "type": "object",
+      "properties": {
+        "after": {
+          "description": "Its standing under the fork's candidate valuation.",
+          "$ref": "#/$defs/Standing"
+        },
+        "atom": {
+          "description": "The ground atom whose standing changed.",
+          "$ref": "#/$defs/GroundAtom"
+        },
+        "before": {
+          "description": "Its standing under the base ledger.",
+          "$ref": "#/$defs/Standing"
+        },
+        "rendered": {
+          "description": "A rendered one-line summary of the change.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "atom",
+        "before",
+        "after",
+        "rendered"
+      ]
+    },
+    "AuthorDiffRow": {
+      "description": "One structured row in the review diff: a fact-level change with\nbefore/after standing. The consumer renders this for review; accepting is\n`author.materialize`, rejecting is `author.discard` (whole workspace or\nper-declaration via `decl`).",
+      "type": "object",
+      "properties": {
+        "after": {
+          "description": "The after standing — absent for a retracted fact.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AuthorDiffStanding"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "atom": {
+          "description": "The atom this row describes, rendered `pred(a, b)`.",
+          "type": "string"
+        },
+        "before": {
+          "description": "The before standing — absent for a newly-introduced fact.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AuthorDiffStanding"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "introduced": {
+          "description": "Whether the row represents a newly-introduced fact.",
+          "type": "boolean"
+        },
+        "rendered": {
+          "description": "Deterministic rendering for the human review surface.",
+          "type": "string"
+        },
+        "retracted": {
+          "description": "Whether the row represents a retracted fact.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "atom",
+        "introduced",
+        "retracted",
+        "rendered"
+      ]
+    },
+    "AuthorDiffStanding": {
+      "description": "A fact's standing at a point in time: its provenance, grade, and status.",
+      "type": "object",
+      "properties": {
+        "grade": {
+          "description": "The procedure grade.",
+          "$ref": "#/$defs/Grade"
+        },
+        "status": {
+          "description": "The atom's standing: `certain` | `possible` | `dead`.",
+          "type": "string"
+        },
+        "support": {
+          "description": "The support antichain as resolved names: one inner list per monomial\n(an alternative derivation), each literal signed `+name`/`-name` —\ncitations, hypothesis variables, and proposal-bundle variables alike.\nNever filtered: a gated claim must never render as unconditional.",
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "required": [
+        "support",
+        "grade",
+        "status"
+      ]
+    },
+    "ConflictKind": {
+      "description": "The kind of a conflict, naming the three ways forks (and a fork against the\nledger) can disagree (spec 02 §5, the merge constraint-join):",
+      "oneOf": [
+        {
+          "description": "Two sides valuate the same event variable differently.",
+          "type": "string",
+          "const": "valuation"
+        },
+        {
+          "description": "The joined valuation violates `Θ` — two options of one exclusivity\nfamily are ruled true together.",
+          "type": "string",
+          "const": "exclusivity"
+        },
+        {
+          "description": "The joined certain layers break a functional dependency or a\n`C`-constraint; the blame pair is the two monomials that cannot co-hold.",
+          "type": "string",
+          "const": "certain"
+        }
+      ]
+    },
+    "DiffConflict": {
+      "description": "A conflict carried by either a fork diff or an authoring-seam staged-world diff.",
+      "type": "object",
+      "properties": {
+        "blame": {
+          "description": "The claims, assignments, or findings that cannot co-hold.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "code": {
+          "description": "Stable finding code for machine routing.",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Fork conflict family, when the conflict comes from the fork engine.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ConflictKind"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rendered": {
+          "description": "Deterministic domain rendering.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "blame",
+        "rendered"
+      ]
+    },
+    "DiffDelta": {
+      "description": "A derived-consequence diff delta, shared by the fork mutation ops.",
+      "type": "object",
+      "properties": {
+        "conflicts": {
+          "description": "Typed conflicts surfaced by the delta.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DiffConflict"
+          }
+        },
+        "grade_changed": {
+          "description": "Atoms whose grade changed, with before/after standing and rendering.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AtomChange"
+          }
+        },
+        "newly_certain": {
+          "description": "Atoms that became certain, with before/after standing and rendering.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AtomChange"
+          }
+        },
+        "newly_dead": {
+          "description": "Atoms that became dead, with before/after standing and rendering.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AtomChange"
+          }
+        },
+        "newly_possible": {
+          "description": "Atoms that became merely possible, with before/after standing and rendering.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AtomChange"
+          }
+        }
+      },
+      "required": [
+        "newly_certain",
+        "newly_possible",
+        "newly_dead",
+        "grade_changed",
+        "conflicts"
+      ]
+    },
+    "Finding": {
+      "description": "A single finding attached to a result: a coded, graded observation with an\noptional machine-applicable repair.",
+      "type": "object",
+      "properties": {
+        "citations": {
+          "description": "Supporting citations.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "code": {
+          "description": "A stable finding code.",
+          "type": "string"
+        },
+        "data": {
+          "description": "Structured details for finding classes that provide them. Consumers can\nuse these fields without parsing [`message`](Finding::message). Omitted\nwhen the finding has no structured payload."
+        },
+        "grade": {
+          "description": "The grade at which the finding is asserted.",
+          "$ref": "#/$defs/Grade"
+        },
+        "message": {
+          "description": "A human-readable message. Serialized with every control, bidi, and\nzero-width character escaped (DL-0061): this message is the LS-5 review\nsurface a reviewer reads, and caller-supplied text (ids, values) is\n`format!`-ed into it — the escape is what stops a newline in a caller id\nfrom forging a second line, exactly as the render channel escapes the\n`.dli` diff (DM-4). See the `serialize_message` function.",
+          "type": "string"
+        },
+        "repair": {
+          "description": "An optional structured repair suggestion."
+        },
+        "severity": {
+          "description": "The severity, which gates materialization.",
+          "$ref": "#/$defs/Severity"
+        }
+      },
+      "required": [
+        "severity",
+        "code",
+        "message",
+        "grade"
+      ]
+    },
+    "Grade": {
+      "description": "How strongly a claim is known, weakest to strongest.\n\nThe derived `Ord` is the semantics: `Asserted < Attested < Tested <\nChecked`. A claim's grade can only rise as evidence accumulates.\n\nThe grade axis measures the *recheckability of the establishing procedure*,\nnot the authority of the speaker (`docs/spec/07-verdicts-and-llm-boundary.md`\n§1). `Asserted` is the strongest word and the weakest evidence: authorial\nfiat grades below a model's opinion because there is nothing to re-run — not\nbecause the author is outranked. Authority lives in the valuation layer; the\nlattice ranks evidence, the ledger ranks authority (charter koan 6).",
+      "oneOf": [
+        {
+          "description": "Grounded in will; there is nothing to re-run — author's word.",
+          "type": "string",
+          "const": "asserted"
+        },
+        {
+          "description": "A stored model judgment: re-posable and contestable, not re-derivable.",
+          "type": "string",
+          "const": "attested"
+        },
+        {
+          "description": "Re-derives statistically — a battery over a committed spec and seed.",
+          "type": "string",
+          "const": "tested"
+        },
+        {
+          "description": "Re-derives exactly — anyone re-runs it and gets the same result.",
+          "type": "string",
+          "const": "checked"
+        }
+      ]
+    },
+    "GroundAtom": {
+      "description": "A ground atom: a predicate applied to fully-ground argument renderings. This\nis the identity of a fact or a derived tuple in the relation.",
+      "type": "object",
+      "properties": {
+        "args": {
+          "description": "The ground argument renderings, in order.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pred": {
+          "description": "The predicate name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pred",
+        "args"
+      ]
+    },
+    "Severity": {
+      "description": "A finding's severity. Orthogonal to grade (evidence strength): severity gates\n`author.materialize` — an `error` blocks it, a `warn` passes.",
+      "oneOf": [
+        {
+          "description": "Blocks `author.materialize`.",
+          "type": "string",
+          "const": "error"
+        },
+        {
+          "description": "Advisory; does not block materialization.",
+          "type": "string",
+          "const": "warn"
+        }
+      ]
+    },
+    "Standing": {
+      "description": "A claim's standing in one world under one valuation: its three-valued status\nand its grade. `before`/`after` pairs of these are the atoms of a diff.",
+      "type": "object",
+      "properties": {
+        "grade": {
+          "description": "The grade at which the claim is known.",
+          "$ref": "#/$defs/Grade"
+        },
+        "status": {
+          "description": "The claim's three-valued status (a dead or absent atom reads `dead`).",
+          "$ref": "#/$defs/Status"
+        }
+      },
+      "required": [
+        "status",
+        "grade"
+      ]
+    },
+    "Status": {
+      "description": "A claim's three-valued standing under `(ν, Θ)`, derived — never stored.",
+      "oneOf": [
+        {
+          "description": "Every monomial is `Θ`-unsatisfiable: the claim holds in no admissible\nworld. (Whether this is rejection or mere supersession is a `C`\nquestion, outside the algebra.)",
+          "type": "string",
+          "const": "dead"
+        },
+        {
+          "description": "Some monomial is `Θ`-satisfiable but none is resolved-and-undefeated: the\nshadow layer.",
+          "type": "string",
+          "const": "possible"
+        },
+        {
+          "description": "Some monomial holds on resolved events alone, with that monomial's own\ndefeater not fully ruled: assertable.",
+          "type": "string",
+          "const": "certain"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "fixture": "golden/author-query-typed-goal-v1",
+  "note": "Query a staged world using structured goal_atom inputs.",
+  "precondition": [
+    {
+      "dli": "2.0.0",
+      "id": "pre-1",
+      "op": "author.open",
+      "params": {
+        "scope": "storybook"
+      }
+    }
+  ],
+  "project": true,
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "root_hash": "jcs:sha256:856e17b42d08edacfd6db1799f5654e40e5868eed953a6b87a62787cbd4701ef",
+          "rows": [
+            {
+              "atom": "marker(witness, baseline)",
+              "bindings": {},
+              "claim_ids": [
+                "sha256:2a46e31608767fc93e2c1b31563c112ce1ff5280923d05b090ca756b64fda3e9"
+              ],
+              "status": "certain",
+              "verdict": {
+                "grade": "asserted",
+                "support": {
+                  "monomials": [
+                    [
+                      "+0"
+                    ]
+                  ]
+                }
+              }
+            }
+          ],
+          "valuation": [
+            {
+              "atom": "d-1",
+              "value": true
+            }
+          ]
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.query",
+        "params": {
+          "goal_atom": {
+            "args": [
+              {
+                "Sym": "witness"
+              },
+              {
+                "Sym": "baseline"
+              }
+            ],
+            "pred": "marker"
+          },
+          "workspace": "ws-1"
+        }
+      }
+    },
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "2",
+        "ok": true,
+        "result": {
+          "root_hash": "jcs:sha256:856e17b42d08edacfd6db1799f5654e40e5868eed953a6b87a62787cbd4701ef",
+          "rows": [
+            {
+              "atom": "marker(witness, baseline)",
+              "bindings": {},
+              "claim_ids": [
+                "sha256:2a46e31608767fc93e2c1b31563c112ce1ff5280923d05b090ca756b64fda3e9"
+              ],
+              "status": "certain",
+              "verdict": {
+                "grade": "asserted",
+                "support": {
+                  "monomials": [
+                    [
+                      "+0"
+                    ]
+                  ]
+                }
+              }
+            }
+          ],
+          "valuation": [
+            {
+              "atom": "d-1",
+              "value": true
+            }
+          ]
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "2",
+        "op": "author.query",
+        "params": {
+          "goal_atom": {
+            "args": [
+              {
+                "Sym": "witness"
+              },
+              {
+                "Sym": {
+                  "span": {
+                    "end": 0,
+                    "file": 0,
+                    "start": 0
+                  },
+                  "text": "baseline"
+                }
+              }
+            ],
+            "pred": {
+              "span": {
+                "end": 0,
+                "file": 0,
+                "start": 0
+              },
+              "text": "marker"
+            }
+          },
+          "workspace": "ws-1"
+        }
+      }
+    },
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "3",
+        "ok": true,
+        "result": {
+          "root_hash": "jcs:sha256:856e17b42d08edacfd6db1799f5654e40e5868eed953a6b87a62787cbd4701ef",
+          "rows": [
+            {
+              "atom": "marker(witness, baseline)",
+              "bindings": {},
+              "claim_ids": [
+                "sha256:2a46e31608767fc93e2c1b31563c112ce1ff5280923d05b090ca756b64fda3e9"
+              ],
+              "status": "certain",
+              "verdict": {
+                "grade": "asserted",
+                "support": {
+                  "monomials": [
+                    [
+                      "+0"
+                    ]
+                  ]
+                }
+              }
+            }
+          ],
+          "valuation": [
+            {
+              "atom": "d-1",
+              "value": true
+            }
+          ]
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "3",
+        "op": "author.query",
+        "params": {
+          "goal_atom": {
+            "args": [
+              {
+                "Sym": "witness"
+              },
+              {
+                "Sym": {
+                  "span": {
+                    "end": 0,
+                    "file": 0,
+                    "start": 0
+                  },
+                  "text": "baseline"
+                }
+              }
+            ],
+            "pred": {
+              "span": {
+                "end": 0,
+                "file": 0,
+                "start": 0
+              },
+              "text": "marker"
+            }
+          },
+          "workspace": "ws-1"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

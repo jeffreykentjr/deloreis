@@ -1,0 +1,41 @@
+{
+  "fixture": "golden/author-list-workspaces-v1",
+  "note": "author.list_workspaces returns every open authoring workspace and its digest (base, mode, staged count).",
+  "precondition": [
+    {
+      "dli": "2.0.0",
+      "id": "pre-1",
+      "op": "author.open",
+      "params": {
+        "scope": "storybook"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "workspaces": [
+            {
+              "base": "storybook",
+              "mode": "scope",
+              "staged": 0,
+              "workspace": "ws-1",
+              "workspace_digest": "jcs:sha256:f40ab97e9fa5ebb1201e97a9201d730c7766bd93f37376b8450744cbe38688f3"
+            }
+          ]
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.list_workspaces",
+        "params": {}
+      }
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,74 @@
+{
+  "fixture": "golden/author-add-before-v1",
+  "precondition": [
+    {
+      "dli": "2.0.0",
+      "id": "pre-1",
+      "op": "author.open",
+      "params": {
+        "scope": "storybook"
+      }
+    },
+    {
+      "dli": "2.0.0",
+      "id": "pre-2",
+      "op": "author.add_event",
+      "params": {
+        "era": "first-tides",
+        "id": "the-crossing",
+        "name": "The Crossing",
+        "provenance": {
+          "kind": "proposed",
+          "origin": "session-fx01"
+        },
+        "workspace": "ws-1"
+      }
+    },
+    {
+      "dli": "2.0.0",
+      "id": "pre-3",
+      "op": "author.add_event",
+      "params": {
+        "era": "first-tides",
+        "id": "the-reclaiming",
+        "name": "The Reclaiming",
+        "provenance": {
+          "kind": "proposed",
+          "origin": "session-fx01"
+        },
+        "workspace": "ws-1"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "rendered": [
+            "before the-crossing -> the-reclaiming proposed session-fx01"
+          ],
+          "workspace_digest": "jcs:sha256:fc7810586e8abf63b7f07b7e305a9067e8bbb0eecbc747d55aa4306b8fc1cc1a"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.add_before",
+        "params": {
+          "earlier": "the-crossing",
+          "later": "the-reclaiming",
+          "provenance": {
+            "kind": "proposed",
+            "origin": "session-fx01"
+          },
+          "workspace": "ws-1"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,39 @@
+scope seidr
+
+use chronology
+ratify d-0101
+ratify d-0104
+ratify d-0105
+cycle moon(29) decided d-0101
+person the-seeress  "The Seeress"  decided d-0104
+person the-wanderer "The Wanderer" decided d-0104
+standing(the-seeress) decided d-0105
+consent(the-wanderer) decided d-0105
+practice seidr proposed {
+  use chronology.cycles
+  kind working = prophecy | weather-witch | shape-sending
+  role seer : person requires standing(seer)
+  role petitioner : person requires consent(petitioner)
+  resource orlog : linear conserved
+  resource megin : affine bounded body-limit
+  rule weave(working, seer)
+  rule spend-and-settle
+  condition witnessed requires witness within earshot
+  error unowed refines L2 premise-not-available where absent
+  error fate-denied refines L2 premise-not-available where contradicted signals recoil
+  error wrong-moon refines L3 side-condition [timing] over cycle moon
+  error mislaid-working refines L4 bad-instantiation
+  error broken-thread refines L5 invalid-chain
+  error overdrawn refines L6 resource-violation on megin signals collapse
+  error hollow-seeing refines L2 where available-in(licensed-pool) and contradicted-in(certain)
+  cost fate | bodily | social | epistemic
+}
+proof the-seeress-answers speaker the-seeress in seidr {
+  premise p1 standing(the-seeress) cited d-0105 cue "the Wanderer wakes her from the mound"
+  premise p2 consent(the-wanderer) cited d-0105
+  premise p3 orlog(1) drawn-against p1
+  step s1 instantiate weave with working = prophecy, seer = the-seeress
+  step s2 chain from p1, s1 by spend-and-settle conclusion foretold(the-seeress, doom)
+  spend p3
+  close foretold(the-seeress, doom) expect holds
+}

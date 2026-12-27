@@ -1,0 +1,177 @@
+{
+  "fixture": "golden/timeline-show-v1",
+  "note": "dli.timeline.show renders the resolved world's chronology as topological layers (least-constrained first), then — when `at` names a point — the points ordered relative to that cursor. Read over the neutral round-table teaching world.",
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "cycle": [],
+          "layers": [
+            {
+              "points": [
+                "uthers-time",
+                "the-sword-drawn",
+                "the-speaking-day",
+                "the-warning"
+              ],
+              "rank": 0
+            },
+            {
+              "points": [
+                "arthurs-reign",
+                "the-round-table-founded",
+                "the-grail-quest"
+              ],
+              "rank": 1
+            },
+            {
+              "points": [
+                "after-camlann",
+                "the-battle-of-camlann"
+              ],
+              "rank": 2
+            }
+          ],
+          "placements": [
+            {
+              "anchor": {
+                "after": [],
+                "before": [],
+                "era": "uthers-time",
+                "phases": [
+                  {
+                    "cycle": "season",
+                    "index": 0
+                  }
+                ]
+              },
+              "fact": "the-sword-drawn",
+              "production_order": 1
+            },
+            {
+              "anchor": {
+                "after": [],
+                "before": [],
+                "era": "arthurs-reign",
+                "phases": [
+                  {
+                    "cycle": "season",
+                    "index": 1
+                  }
+                ]
+              },
+              "fact": "the-round-table-founded",
+              "production_order": 2
+            }
+          ]
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "dli.timeline.show",
+        "params": {
+          "document": "round-table"
+        }
+      }
+    },
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "2",
+        "ok": true,
+        "result": {
+          "cursor": {
+            "after": [
+              "after-camlann"
+            ],
+            "at": "arthurs-reign",
+            "before": [
+              "uthers-time",
+              "the-sword-drawn"
+            ],
+            "unordered": [
+              "the-round-table-founded",
+              "the-grail-quest",
+              "the-battle-of-camlann",
+              "the-speaking-day",
+              "the-warning"
+            ]
+          },
+          "cycle": [],
+          "layers": [
+            {
+              "points": [
+                "uthers-time",
+                "the-sword-drawn",
+                "the-speaking-day",
+                "the-warning"
+              ],
+              "rank": 0
+            },
+            {
+              "points": [
+                "arthurs-reign",
+                "the-round-table-founded",
+                "the-grail-quest"
+              ],
+              "rank": 1
+            },
+            {
+              "points": [
+                "after-camlann",
+                "the-battle-of-camlann"
+              ],
+              "rank": 2
+            }
+          ],
+          "placements": [
+            {
+              "anchor": {
+                "after": [],
+                "before": [],
+                "era": "uthers-time",
+                "phases": [
+                  {
+                    "cycle": "season",
+                    "index": 0
+                  }
+                ]
+              },
+              "fact": "the-sword-drawn",
+              "production_order": 1
+            },
+            {
+              "anchor": {
+                "after": [],
+                "before": [],
+                "era": "arthurs-reign",
+                "phases": [
+                  {
+                    "cycle": "season",
+                    "index": 1
+                  }
+                ]
+              },
+              "fact": "the-round-table-founded",
+              "production_order": 2
+            }
+          ]
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "2",
+        "op": "dli.timeline.show",
+        "params": {
+          "at": "arthurs-reign",
+          "document": "round-table"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

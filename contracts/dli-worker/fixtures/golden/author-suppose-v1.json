@@ -1,0 +1,47 @@
+{
+  "fixture": "golden/author-suppose-v1",
+  "precondition": [
+    {
+      "dli": "2.0.0",
+      "id": "pre-1",
+      "op": "author.open",
+      "params": {
+        "fork": "exploration"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "findings": [
+            {
+              "citations": [],
+              "code": "hypothesis.unknown",
+              "grade": "checked",
+              "message": "No hypothesis \"coast-runs-north\" is staged in this workspace to suppose.",
+              "severity": "error"
+            }
+          ],
+          "rendered": [],
+          "workspace_digest": "jcs:sha256:44dac198be0a64d00b7e357dfd8a8276938fc50c504b7a3899e7de5c4854b609"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.suppose",
+        "params": {
+          "hypotheses": [
+            "coast-runs-north"
+          ],
+          "workspace": "ws-1"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

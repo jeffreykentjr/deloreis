@@ -1,0 +1,13 @@
+version = 1
+name = "dli-worker-fixture"
+
+[paths]
+evidence = ".dli-evidence"
+cache = ".dli-cache"
+
+[documents.storybook]
+sources = ["storybook.dli"]
+attestation_questions = "attestation-questions.json"
+
+[documents.simulation]
+sources = ["simulation.dli"]

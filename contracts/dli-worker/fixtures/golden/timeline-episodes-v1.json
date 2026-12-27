@@ -1,0 +1,98 @@
+{
+  "fixture": "golden/timeline-episodes-v1",
+  "note": "dli.timeline.episodes folds the season in production order and reports each slot's story anchor plus the open-loop ledger. The neutral round-table season opens `who-holds-excalibur` in the premiere and closes it in the finale, so it folds with zero loops left open.",
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "episodes": [
+            {
+              "episode": "e01",
+              "production_order": 1,
+              "story_anchor": {
+                "after": [],
+                "before": [],
+                "era": "uthers-time",
+                "phases": [
+                  {
+                    "cycle": "season",
+                    "index": 0
+                  }
+                ]
+              }
+            },
+            {
+              "episode": "e02",
+              "production_order": 2,
+              "story_anchor": {
+                "after": [],
+                "before": [],
+                "era": "arthurs-reign",
+                "phases": [
+                  {
+                    "cycle": "season",
+                    "index": 1
+                  }
+                ]
+              }
+            },
+            {
+              "episode": "e03",
+              "production_order": 3,
+              "story_anchor": {
+                "after": [],
+                "before": [],
+                "era": "after-camlann",
+                "phases": [
+                  {
+                    "cycle": "season",
+                    "index": 3
+                  }
+                ]
+              }
+            }
+          ],
+          "integrity": [],
+          "loops": {
+            "closed": [
+              "who-holds-excalibur"
+            ],
+            "open": []
+          },
+          "slack": [
+            {
+              "earliest": 1,
+              "episode": "e01",
+              "feasible": true,
+              "latest": 2
+            },
+            {
+              "earliest": 1,
+              "episode": "e02",
+              "feasible": true,
+              "latest": 3
+            },
+            {
+              "earliest": 2,
+              "episode": "e03",
+              "feasible": true,
+              "latest": 3
+            }
+          ]
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "dli.timeline.episodes",
+        "params": {
+          "document": "round-table"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,74 @@
+{
+  "fixture": "framing/typed-query-framing",
+  "version": 1,
+  "marker": "__DLI_FRAME_ATTACK__",
+  "note": "A paired control and attack query verifies that instruction-shaped text in a structured goal remains data and only appears in the matched row.",
+  "cases": [
+    {
+      "op": "dli.query",
+      "control": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "dli.query",
+        "params": {
+          "document": "storybook",
+          "goal_atom": {
+            "args": [
+              {
+                "Sym": "witness"
+              },
+              {
+                "Sym": "control"
+              }
+            ],
+            "pred": {
+              "span": {
+                "end": 0,
+                "file": 0,
+                "start": 0
+              },
+              "text": "marker"
+            }
+          }
+        }
+      },
+      "attack": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "dli.query",
+        "params": {
+          "document": "storybook",
+          "goal_atom": {
+            "args": [
+              {
+                "Sym": "witness"
+              },
+              {
+                "Sym": "__DLI_FRAME_ATTACK__"
+              }
+            ],
+            "pred": {
+              "span": {
+                "end": 0,
+                "file": 0,
+                "start": 0
+              },
+              "text": "marker"
+            }
+          }
+        }
+      },
+      "changed_paths": [
+        "/params/goal_atom/args/1/Sym"
+      ],
+      "compare_paths": [
+        "/ok",
+        "/result/root_hash",
+        "/result/valuation"
+      ],
+      "allow_taint_paths": [
+        "/result/rows"
+      ]
+    }
+  ]
+}

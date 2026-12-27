@@ -1,0 +1,50 @@
+{
+  "fixture": "golden/author-record-decisions-v1",
+  "note": "Record multiple baseline supporting decisions atomically in request order.",
+  "precondition": [
+    {
+      "dli": "2.0.0",
+      "id": "pre-1",
+      "op": "author.open",
+      "params": {
+        "scope": "storybook"
+      }
+    }
+  ],
+  "project": true,
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "already_known": 0,
+          "findings": [],
+          "recorded": 2,
+          "rendered": [],
+          "requested": 2,
+          "root_hash": "sha256:24d11e87574d5107acf10bf9798544b6aaed1271b43fca81df3d961415213add",
+          "workspace_digest": "jcs:sha256:a37a082ad088b416c240ba0cbb2398edb488d8d72d498ce899b68d92ba1c422c"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.record_decisions",
+        "params": {
+          "records": [
+            {
+              "decision": "d-bulk-1"
+            },
+            {
+              "decision": "d-bulk-2"
+            }
+          ],
+          "workspace": "ws-1"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

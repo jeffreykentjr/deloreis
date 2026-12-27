@@ -1,0 +1,51 @@
+{
+  "fixture": "golden/author-merge-v1",
+  "precondition": [
+    {
+      "dli": "2.0.0",
+      "id": "pre-1",
+      "op": "author.open",
+      "params": {
+        "scope": "storybook"
+      }
+    },
+    {
+      "dli": "2.0.0",
+      "id": "pre-2",
+      "op": "author.branch",
+      "params": {
+        "action": "create",
+        "name": "feature",
+        "workspace": "ws-1"
+      }
+    }
+  ],
+  "project": true,
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "conflicts": [],
+          "findings": [],
+          "merge_base": "sha256:1c711270ccdb40000091b36395baee1ca02ba46a40a51106212e5ce96916299c",
+          "merge_commit": "sha256:705ee6bde76adcf0e5f496e77c1dd219ea6ac08ef25484b8383191a615003507",
+          "standing_changes": [],
+          "stratifies": true
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.merge",
+        "params": {
+          "source": "feature",
+          "workspace": "ws-1"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

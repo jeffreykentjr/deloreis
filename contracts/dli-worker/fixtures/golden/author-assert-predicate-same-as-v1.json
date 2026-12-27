@@ -1,0 +1,43 @@
+{
+  "fixture": "golden/author-assert-predicate-same-as-v1",
+  "note": "Contract 1.12.0 predicate identity is typed carriage only: the staged declaration reaches the evaluator but emits no .dli rendering line.",
+  "precondition": [
+    {
+      "dli": "2.0.0",
+      "id": "pre-1",
+      "op": "author.open",
+      "params": {
+        "scope": "storybook"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "rendered": [],
+          "workspace_digest": "jcs:sha256:27d844a04259c81aed6f1383f998624344699bab3fa1a22cd1783c4795e0636c"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.assert_predicate_same_as",
+        "params": {
+          "left": "current-work",
+          "provenance": {
+            "kind": "proposed",
+            "origin": "session-predicate-identity"
+          },
+          "right": "current-job",
+          "workspace": "ws-1"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

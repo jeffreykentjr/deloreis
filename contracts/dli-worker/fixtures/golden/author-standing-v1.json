@@ -1,0 +1,92 @@
+{
+  "fixture": "golden/author-standing-v1",
+  "note": "Contract 1.5 durable standing flow: author a cited provisional fact, promote it with its declared supporting decision, then defeat that support with a new decision while preserving the stored object.",
+  "precondition": [
+    {
+      "dli": "2.0.0",
+      "id": "pre-1",
+      "op": "author.open",
+      "params": {
+        "scope": "storybook"
+      }
+    },
+    {
+      "dli": "2.0.0",
+      "id": "pre-2",
+      "op": "author.add_entity",
+      "params": {
+        "id": "lyra",
+        "kind": "person",
+        "name": "Lyra",
+        "provenance": {
+          "decisions": [
+            "d-1"
+          ],
+          "kind": "cited",
+          "state": "provisional"
+        },
+        "workspace": "ws-1"
+      }
+    },
+    {
+      "dli": "2.0.0",
+      "id": "pre-3",
+      "op": "author.materialize",
+      "params": {
+        "rendered": false,
+        "workspace": "ws-1"
+      }
+    }
+  ],
+  "project": true,
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "rendered": [],
+          "root_hash": "sha256:a2c5c4a69818a6b0991b94619e5991fc189bdd34982953fb46d7e71c6f91535e",
+          "workspace_digest": "jcs:sha256:56af2f8803e9448801014272ce65de5227fb6a60b2ac4f22593e22c36dca6f71"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.set_standing",
+        "params": {
+          "claim_id": "sha256:cad83f2eb308ea4900f13fc26597c15d147e41f8e8dd9469e023355a898e1715",
+          "decision": "d-1",
+          "workspace": "ws-1"
+        }
+      }
+    },
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "2",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "rendered": [],
+          "root_hash": "sha256:ce4d09ff7ceaa17598d6c72d0ef6f53685bc03889e0598ef7603d34f66de790a",
+          "workspace_digest": "jcs:sha256:fe5faa0547b53d02a6f805021cfa4c6488d597e7409d1bffb0960080d6b3e587"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "2",
+        "op": "author.defeat",
+        "params": {
+          "claim_id": "sha256:cad83f2eb308ea4900f13fc26597c15d147e41f8e8dd9469e023355a898e1715",
+          "decision": "d-2",
+          "defeated_decision": "d-1",
+          "workspace": "ws-1"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,81 @@
+{
+  "fixture": "golden/author-assert-same-as-v1",
+  "note": "Contract 1.7.0 identity assertion: assert two entity ids name the same bearer. The op stages a Decl::SameAs, which the compiled world closes symmetric-transitively, and returns the mutation result with the new workspace digest.",
+  "precondition": [
+    {
+      "dli": "2.0.0",
+      "id": "pre-1",
+      "op": "author.open",
+      "params": {
+        "scope": "storybook"
+      }
+    },
+    {
+      "dli": "2.0.0",
+      "id": "pre-2",
+      "op": "author.add_entity",
+      "params": {
+        "id": "lyra",
+        "kind": "person",
+        "name": "Lyra",
+        "provenance": {
+          "decisions": [
+            "d-1"
+          ],
+          "kind": "cited",
+          "state": "ratified"
+        },
+        "workspace": "ws-1"
+      }
+    },
+    {
+      "dli": "2.0.0",
+      "id": "pre-3",
+      "op": "author.add_entity",
+      "params": {
+        "id": "moira",
+        "kind": "person",
+        "name": "Moira",
+        "provenance": {
+          "decisions": [
+            "d-1"
+          ],
+          "kind": "cited",
+          "state": "ratified"
+        },
+        "workspace": "ws-1"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "rendered": [
+            "same-as lyra = moira proposed session-identity"
+          ],
+          "workspace_digest": "jcs:sha256:c930246d2a1608ad1aec237bc384e91efba243a9df651324ea2264782b0a7e04"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.assert_same_as",
+        "params": {
+          "left": "lyra",
+          "provenance": {
+            "kind": "proposed",
+            "origin": "session-identity"
+          },
+          "right": "moira",
+          "workspace": "ws-1"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

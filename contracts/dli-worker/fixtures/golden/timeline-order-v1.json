@@ -1,0 +1,116 @@
+{
+  "fixture": "golden/timeline-order-v1",
+  "note": "dli.timeline.order is the partial-order report: it confirms the chronology is acyclic and enumerates every UNORDERED pair as a first-class verdict (`a ? b`), never a silent tie-break. Consumers correlate pairs with check findings when they need the load-bearing subset. Read over the neutral round-table teaching world.",
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "acyclic": true,
+          "cycle": [],
+          "unordered": [
+            {
+              "left": "uthers-time",
+              "right": "the-sword-drawn"
+            },
+            {
+              "left": "uthers-time",
+              "right": "the-speaking-day"
+            },
+            {
+              "left": "uthers-time",
+              "right": "the-warning"
+            },
+            {
+              "left": "arthurs-reign",
+              "right": "the-round-table-founded"
+            },
+            {
+              "left": "arthurs-reign",
+              "right": "the-grail-quest"
+            },
+            {
+              "left": "arthurs-reign",
+              "right": "the-battle-of-camlann"
+            },
+            {
+              "left": "arthurs-reign",
+              "right": "the-speaking-day"
+            },
+            {
+              "left": "arthurs-reign",
+              "right": "the-warning"
+            },
+            {
+              "left": "after-camlann",
+              "right": "the-battle-of-camlann"
+            },
+            {
+              "left": "after-camlann",
+              "right": "the-speaking-day"
+            },
+            {
+              "left": "after-camlann",
+              "right": "the-warning"
+            },
+            {
+              "left": "the-sword-drawn",
+              "right": "the-speaking-day"
+            },
+            {
+              "left": "the-sword-drawn",
+              "right": "the-warning"
+            },
+            {
+              "left": "the-round-table-founded",
+              "right": "the-grail-quest"
+            },
+            {
+              "left": "the-round-table-founded",
+              "right": "the-speaking-day"
+            },
+            {
+              "left": "the-round-table-founded",
+              "right": "the-warning"
+            },
+            {
+              "left": "the-grail-quest",
+              "right": "the-battle-of-camlann"
+            },
+            {
+              "left": "the-grail-quest",
+              "right": "the-speaking-day"
+            },
+            {
+              "left": "the-grail-quest",
+              "right": "the-warning"
+            },
+            {
+              "left": "the-battle-of-camlann",
+              "right": "the-speaking-day"
+            },
+            {
+              "left": "the-battle-of-camlann",
+              "right": "the-warning"
+            },
+            {
+              "left": "the-speaking-day",
+              "right": "the-warning"
+            }
+          ]
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "dli.timeline.order",
+        "params": {
+          "document": "round-table"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

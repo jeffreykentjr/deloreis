@@ -1,0 +1,49 @@
+{
+  "fixture": "golden/author-why-v1",
+  "note": "author.why explains a staged atom's standing — the blocking rulings/defeater (why-not) and, when derived, the support antichain.",
+  "precondition": [
+    {
+      "dli": "2.0.0",
+      "id": "pre-1",
+      "op": "author.open",
+      "params": {
+        "scope": "storybook"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "active_supporting_decision_paths": [],
+          "blocked_supports": [],
+          "blocking_defeats": [],
+          "why_not": {
+            "atom": "adjacent(storybook, riverside)",
+            "blocking": [],
+            "closest": [],
+            "defeater": null,
+            "known": false,
+            "rendered": [
+              "unknown — no derivation for this atom"
+            ],
+            "status": "dead"
+          }
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.why",
+        "params": {
+          "atom": "adjacent(storybook, riverside)",
+          "workspace": "ws-1"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

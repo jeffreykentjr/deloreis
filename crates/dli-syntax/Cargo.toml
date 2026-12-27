@@ -1,0 +1,24 @@
+[package]
+name = "dli-syntax"
+description = "Deloreis Lore Interchange concrete syntax: lexer, parser, formatter, probe."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = ["crates-io"]
+
+[dependencies]
+dli-ast.workspace = true
+miette.workspace = true
+thiserror.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+insta.workspace = true
+proptest.workspace = true
+serde_json.workspace = true
+walkdir.workspace = true
+
+[lints]
+workspace = true

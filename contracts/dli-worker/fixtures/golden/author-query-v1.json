@@ -1,0 +1,53 @@
+{
+  "fixture": "golden/author-query-v1",
+  "note": "author.query over the staged world (base + staged decls). A goal with a ground atom returns its answer rows; here an empty result over the just-opened base.",
+  "precondition": [
+    {
+      "dli": "2.0.0",
+      "id": "pre-1",
+      "op": "author.open",
+      "params": {
+        "scope": "storybook"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "root_hash": "jcs:sha256:f40ab97e9fa5ebb1201e97a9201d730c7766bd93f37376b8450744cbe38688f3",
+          "rows": [],
+          "valuation": [
+            {
+              "atom": "d-1",
+              "value": true
+            }
+          ]
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.query",
+        "params": {
+          "goal_atom": {
+            "args": [
+              {
+                "Sym": "storybook"
+              },
+              {
+                "Sym": "riverside"
+              }
+            ],
+            "pred": "adjacent"
+          },
+          "workspace": "ws-1"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

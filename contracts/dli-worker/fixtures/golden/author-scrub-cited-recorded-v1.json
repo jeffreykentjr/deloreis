@@ -1,0 +1,220 @@
+{
+  "fixture": "golden/author-scrub-cited-recorded-v1",
+  "note": "A declared decision supports a certain claim; an unknown cited decision is recorded but produces an error and remains possible.",
+  "precondition": [
+    {
+      "dli": "2.0.0",
+      "id": "pre",
+      "op": "author.open",
+      "params": {
+        "scope": "storybook"
+      }
+    }
+  ],
+  "project": true,
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "rendered": [
+            "serves(baseline, baseline) ratified d-1"
+          ],
+          "workspace_digest": "jcs:sha256:063ebd7815ec46a99e5348a1db5d21842fc0c2525f919e13212d4c0f1329e89f"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.add_relation",
+        "params": {
+          "from": "baseline",
+          "provenance": {
+            "decisions": [
+              "d-1"
+            ],
+            "kind": "cited",
+            "state": "ratified"
+          },
+          "relation": "serves",
+          "to": "baseline",
+          "workspace": "ws-1"
+        }
+      }
+    },
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "2",
+        "ok": true,
+        "result": {
+          "root_hash": "jcs:sha256:063ebd7815ec46a99e5348a1db5d21842fc0c2525f919e13212d4c0f1329e89f",
+          "rows": [
+            {
+              "atom": "serves(baseline, baseline)",
+              "bindings": {},
+              "status": "certain",
+              "verdict": {
+                "grade": "asserted",
+                "support": {
+                  "monomials": [
+                    [
+                      "+0"
+                    ]
+                  ]
+                }
+              },
+              "why": {
+                "antichain": [
+                  [
+                    0
+                  ]
+                ],
+                "rendered": [
+                  "d-1"
+                ]
+              }
+            }
+          ],
+          "valuation": [
+            {
+              "atom": "d-1",
+              "value": true
+            }
+          ]
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "2",
+        "op": "author.query",
+        "params": {
+          "goal_atom": {
+            "args": [
+              {
+                "Sym": "baseline"
+              },
+              {
+                "Sym": "baseline"
+              }
+            ],
+            "pred": "serves"
+          },
+          "why": true,
+          "workspace": "ws-1"
+        }
+      }
+    },
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "3",
+        "ok": true,
+        "result": {
+          "findings": [
+            {
+              "citations": [],
+              "code": "citation.unknown-decision",
+              "grade": "checked",
+              "message": "cited decision 'd-9999' is not a declared decision",
+              "repair": {
+                "candidates": [],
+                "kind": "resolve-citation"
+              },
+              "severity": "error"
+            }
+          ],
+          "rendered": [
+            "guards(baseline, baseline) ratified d-9999"
+          ],
+          "workspace_digest": "jcs:sha256:d007cf64107d195a6c98a80bc8de953bced4b4b0368b4220b6f493a0d08c5dff"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "3",
+        "op": "author.add_relation",
+        "params": {
+          "from": "baseline",
+          "provenance": {
+            "decisions": [
+              "d-9999"
+            ],
+            "kind": "cited",
+            "state": "ratified"
+          },
+          "relation": "guards",
+          "to": "baseline",
+          "workspace": "ws-1"
+        }
+      }
+    },
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "4",
+        "ok": true,
+        "result": {
+          "root_hash": "jcs:sha256:d007cf64107d195a6c98a80bc8de953bced4b4b0368b4220b6f493a0d08c5dff",
+          "rows": [
+            {
+              "atom": "guards(baseline, baseline)",
+              "bindings": {},
+              "status": "possible",
+              "verdict": {
+                "grade": "asserted",
+                "support": {
+                  "monomials": [
+                    [
+                      "+1"
+                    ]
+                  ]
+                }
+              },
+              "why": {
+                "antichain": [
+                  [
+                    1
+                  ]
+                ],
+                "rendered": [
+                  "d-9999"
+                ]
+              }
+            }
+          ],
+          "valuation": [
+            {
+              "atom": "d-1",
+              "value": true
+            }
+          ]
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "4",
+        "op": "author.query",
+        "params": {
+          "goal_atom": {
+            "args": [
+              {
+                "Sym": "baseline"
+              },
+              {
+                "Sym": "baseline"
+              }
+            ],
+            "pred": "guards"
+          },
+          "why": true,
+          "workspace": "ws-1"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

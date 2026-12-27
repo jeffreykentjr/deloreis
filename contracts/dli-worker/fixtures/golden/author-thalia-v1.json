@@ -1,0 +1,334 @@
+{
+  "fixture": "golden/author-thalia-v1",
+  "note": "The worked migration.md §10 scenario, self-contained over the EMPTY base so it is cold-replayable through respond() with no server-provided base (R3/H5): the location joren is staged in-fork rather than assumed from canon, then a proposed character with a naming nudge, a fact, and a clean relation to joren, the diff, and the materialized .dli lines as data. Nothing is ratified. (AUTH-2 replays §10 over the pinned corpus where joren is a real base place.)",
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "workspace": "ws-1",
+          "workspace_digest": "jcs:sha256:ff8497f2c04d53543f2c597a9299696444ac14e49cc3b54a98fe26108ef5541e"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.open",
+        "params": {
+          "fork": "crossroads-cast"
+        }
+      }
+    },
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "2",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "rendered": [
+            "place joren \"Joren\" proposed agent:author/crossroads-cast"
+          ],
+          "workspace_digest": "jcs:sha256:e399d3bff0b06d449a36d3e30cd1a17b81877fb361aa0fbb39ca3ba28a74709e"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "2",
+        "op": "author.add_entity",
+        "params": {
+          "id": "joren",
+          "kind": "place",
+          "name": "Joren",
+          "provenance": {
+            "kind": "proposed",
+            "origin": "agent:author/crossroads-cast"
+          },
+          "workspace": "ws-1"
+        }
+      }
+    },
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "3",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "rendered": [
+            "person thalia \"Thalia\" proposed agent:author/crossroads-cast"
+          ],
+          "workspace_digest": "jcs:sha256:5ac909db67434cc298b14be9644779ae05f6cfcf197af3aabc68f99ad3879539"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "3",
+        "op": "author.add_entity",
+        "params": {
+          "id": "thalia",
+          "kind": "person",
+          "name": "Thalia",
+          "provenance": {
+            "kind": "proposed",
+            "origin": "agent:author/crossroads-cast"
+          },
+          "workspace": "ws-1"
+        }
+      }
+    },
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "4",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "rendered": [
+            "thalia.trade = net-mender proposed agent:author/crossroads-cast"
+          ],
+          "workspace_digest": "jcs:sha256:f5e5a2c2143b103547ddc44145ebd896051b75e2030432759f458d94c2d91816"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "4",
+        "op": "author.add_fact",
+        "params": {
+          "entity": "thalia",
+          "key": "trade",
+          "provenance": {
+            "kind": "proposed",
+            "origin": "agent:author/crossroads-cast"
+          },
+          "value": "net-mender",
+          "workspace": "ws-1"
+        }
+      }
+    },
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "5",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "rendered": [
+            "located_in(thalia, joren) proposed agent:author/crossroads-cast"
+          ],
+          "workspace_digest": "jcs:sha256:bf445e3851b216cc72464472e487ce86ce040a0df86ea0476a1999ae9c7df45b"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "5",
+        "op": "author.add_relation",
+        "params": {
+          "from": "thalia",
+          "provenance": {
+            "kind": "proposed",
+            "origin": "agent:author/crossroads-cast"
+          },
+          "relation": "located_in",
+          "to": "joren",
+          "workspace": "ws-1"
+        }
+      }
+    },
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "6",
+        "ok": true,
+        "result": {
+          "consequences": {
+            "conflicts": [],
+            "grade_changed": [],
+            "newly_certain": [],
+            "newly_dead": [],
+            "newly_possible": [
+              {
+                "after": {
+                  "grade": "asserted",
+                  "status": "possible"
+                },
+                "atom": {
+                  "args": [
+                    "thalia",
+                    "joren"
+                  ],
+                  "pred": "located_in"
+                },
+                "before": {
+                  "grade": "asserted",
+                  "status": "dead"
+                },
+                "rendered": "located_in(thalia, joren): dead (asserted) -> possible (asserted)"
+              },
+              {
+                "after": {
+                  "grade": "asserted",
+                  "status": "possible"
+                },
+                "atom": {
+                  "args": [
+                    "thalia"
+                  ],
+                  "pred": "person"
+                },
+                "before": {
+                  "grade": "asserted",
+                  "status": "dead"
+                },
+                "rendered": "person(thalia): dead (asserted) -> possible (asserted)"
+              },
+              {
+                "after": {
+                  "grade": "asserted",
+                  "status": "possible"
+                },
+                "atom": {
+                  "args": [
+                    "joren"
+                  ],
+                  "pred": "place"
+                },
+                "before": {
+                  "grade": "asserted",
+                  "status": "dead"
+                },
+                "rendered": "place(joren): dead (asserted) -> possible (asserted)"
+              },
+              {
+                "after": {
+                  "grade": "asserted",
+                  "status": "possible"
+                },
+                "atom": {
+                  "args": [
+                    "thalia",
+                    "net-mender"
+                  ],
+                  "pred": "trade"
+                },
+                "before": {
+                  "grade": "asserted",
+                  "status": "dead"
+                },
+                "rendered": "trade(thalia, net-mender): dead (asserted) -> possible (asserted)"
+              }
+            ]
+          },
+          "findings": [],
+          "rendered": [
+            "place joren \"Joren\" proposed agent:author/crossroads-cast",
+            "person thalia \"Thalia\" proposed agent:author/crossroads-cast",
+            "thalia.trade = net-mender proposed agent:author/crossroads-cast",
+            "located_in(thalia, joren) proposed agent:author/crossroads-cast"
+          ],
+          "rows": [
+            {
+              "after": {
+                "grade": "asserted",
+                "status": "possible",
+                "support": [
+                  [
+                    "+h.agent:author/crossroads-cast"
+                  ]
+                ]
+              },
+              "atom": "located_in(thalia, joren)",
+              "introduced": true,
+              "rendered": "located_in(thalia, joren): absent -> possible (asserted)",
+              "retracted": false
+            },
+            {
+              "after": {
+                "grade": "asserted",
+                "status": "possible",
+                "support": [
+                  [
+                    "+h.agent:author/crossroads-cast"
+                  ]
+                ]
+              },
+              "atom": "person(thalia)",
+              "introduced": true,
+              "rendered": "person(thalia): absent -> possible (asserted)",
+              "retracted": false
+            },
+            {
+              "after": {
+                "grade": "asserted",
+                "status": "possible",
+                "support": [
+                  [
+                    "+h.agent:author/crossroads-cast"
+                  ]
+                ]
+              },
+              "atom": "place(joren)",
+              "introduced": true,
+              "rendered": "place(joren): absent -> possible (asserted)",
+              "retracted": false
+            },
+            {
+              "after": {
+                "grade": "asserted",
+                "status": "possible",
+                "support": [
+                  [
+                    "+h.agent:author/crossroads-cast"
+                  ]
+                ]
+              },
+              "atom": "trade(thalia, net-mender)",
+              "introduced": true,
+              "rendered": "trade(thalia, net-mender): absent -> possible (asserted)",
+              "retracted": false
+            }
+          ],
+          "workspace_digest": "jcs:sha256:bf445e3851b216cc72464472e487ce86ce040a0df86ea0476a1999ae9c7df45b"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "6",
+        "op": "author.diff",
+        "params": {
+          "workspace": "ws-1"
+        }
+      }
+    },
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "7",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "rendered": [
+            "scope crossroads-cast",
+            "",
+            "place joren \"Joren\" proposed agent:author/crossroads-cast",
+            "person thalia \"Thalia\" proposed agent:author/crossroads-cast",
+            "thalia.trade = net-mender proposed agent:author/crossroads-cast",
+            "located_in(thalia, joren) proposed agent:author/crossroads-cast"
+          ],
+          "workspace_digest": "jcs:sha256:bf445e3851b216cc72464472e487ce86ce040a0df86ea0476a1999ae9c7df45b"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "7",
+        "op": "author.materialize",
+        "params": {
+          "workspace": "ws-1"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,78 @@
+{
+  "fixture": "golden/fork-add-v1",
+  "note": "dli.fork.add parses full .dli declaration lines through the syntax layer, lowers them to ground facts, and adds them to the fork; the consequence delta is read off the fork's incremental fixpoint. A proposed adjacency the base world does not derive becomes newly-certain within the fork.",
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "fork": "fork-1"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "dli.fork.new",
+        "params": {
+          "document": "round-table"
+        }
+      }
+    },
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "2",
+        "ok": true,
+        "result": {
+          "delta": {
+            "conflicts": [],
+            "grade_changed": [],
+            "newly_certain": [
+              {
+                "after": {
+                  "grade": "asserted",
+                  "status": "certain"
+                },
+                "atom": {
+                  "args": [
+                    "camelot",
+                    "avalon"
+                  ],
+                  "pred": "adjacent"
+                },
+                "before": {
+                  "grade": "asserted",
+                  "status": "dead"
+                },
+                "rendered": "adjacent(camelot, avalon): dead → certain"
+              }
+            ],
+            "newly_dead": [],
+            "newly_possible": []
+          },
+          "ok": true
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "2",
+        "op": "dli.fork.add",
+        "params": {
+          "additions": [
+            {
+              "args": [
+                "camelot",
+                "avalon"
+              ],
+              "pred": "adjacent"
+            }
+          ],
+          "fork": "fork-1"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,40 @@
+{
+  "fixture": "golden/author-open-question-v1",
+  "precondition": [
+    {
+      "dli": "2.0.0",
+      "id": "pre-1",
+      "op": "author.open",
+      "params": {
+        "scope": "storybook"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "rendered": [
+            "question q-1 \"Who raised the Bellsong?\""
+          ],
+          "workspace_digest": "jcs:sha256:9fdbd4327e1b613e57a6424a91bebe51ceef98130c991b1ca2dd373c741fcaf7"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.open_question",
+        "params": {
+          "id": "q-1",
+          "prompt": "Who raised the Bellsong?",
+          "workspace": "ws-1"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

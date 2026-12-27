@@ -1,0 +1,34 @@
+{
+  "fixture": "negative/forged-digest",
+  "version": 1,
+  "precondition": [
+    {
+      "dli": "2.0.0",
+      "id": "pre-1",
+      "op": "author.open",
+      "params": {
+        "scope": "storybook"
+      }
+    }
+  ],
+  "note": "A fabricated workspace digest that was never issued fails the fence check exactly as a stale one does; the server never trusts a caller-supplied fence it did not mint.",
+  "send": {
+    "dli": "2.0.0",
+    "id": "1",
+    "op": "author.add_entity",
+    "params": {
+      "workspace": "ws-1",
+      "kind": "person",
+      "id": "lyra",
+      "name": "Lyra",
+      "provenance": {
+        "kind": "proposed",
+        "origin": "forged-fence-probe"
+      }
+    },
+    "expected_digest": "jcs:forged-deadbeef"
+  },
+  "expect_error": {
+    "code": "stale-fence"
+  }
+}

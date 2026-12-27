@@ -1,0 +1,47 @@
+[package]
+name = "dli-serve"
+description = "Deloreis Lore Interchange wire contract: envelope, ops, per-op schemas."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = ["crates-io"]
+
+[features]
+# Text projects and rendered authoring ship in the default build.
+default = ["syntax"]
+syntax = ["dep:dli-syntax", "dli-world/syntax", "dli-lorestore/syntax"]
+
+[dependencies]
+dli-ast.workspace = true
+dli-core.workspace = true
+dli-eval.workspace = true
+dli-ledger.workspace = true
+dli-world.workspace = true
+dli-lorestore.workspace = true
+dli-export.workspace = true
+dli-syntax = { workspace = true, optional = true }
+dli-time.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_saphyr.workspace = true
+sha2.workspace = true
+fs2.workspace = true
+serde_json_canonicalizer.workspace = true
+schemars.workspace = true
+thiserror.workspace = true
+toml.workspace = true
+
+[dev-dependencies]
+# The fixture corpora and most test worlds are still `.dli` text built through
+# the front end, so the parser is present for every test build; the tests that
+# exercise the *server's* legacy surface additionally need `--features syntax`.
+dli-syntax.workspace = true
+jsonschema.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

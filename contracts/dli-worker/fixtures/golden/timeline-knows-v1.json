@@ -1,0 +1,79 @@
+{
+  "fixture": "golden/timeline-knows-v1",
+  "note": "dli.timeline.knows is the knowledge-fluent projection: what the listener knows once production has reached a slot (knowledge is inertial). Absent `at`, the whole season has played; `at` names an earlier production slot. Read over the neutral round-table season.",
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "at": 3,
+          "knowers": [
+            {
+              "facts": [
+                "the-battle-of-camlann",
+                "the-round-table-founded",
+                "the-sword-drawn"
+              ],
+              "knower": "Listener"
+            },
+            {
+              "facts": [
+                "the-sword-drawn"
+              ],
+              "knower": {
+                "Cast": "lancelot"
+              }
+            }
+          ]
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "dli.timeline.knows",
+        "params": {
+          "document": "round-table"
+        }
+      }
+    },
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "2",
+        "ok": true,
+        "result": {
+          "at": 2,
+          "knowers": [
+            {
+              "facts": [
+                "the-round-table-founded",
+                "the-sword-drawn"
+              ],
+              "knower": "Listener"
+            },
+            {
+              "facts": [
+                "the-sword-drawn"
+              ],
+              "knower": {
+                "Cast": "lancelot"
+              }
+            }
+          ]
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "2",
+        "op": "dli.timeline.knows",
+        "params": {
+          "at": "2",
+          "document": "round-table"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

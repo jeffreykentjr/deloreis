@@ -1,0 +1,51 @@
+{
+  "fixture": "golden/author-add-option-v1",
+  "precondition": [
+    {
+      "dli": "2.0.0",
+      "id": "pre-1",
+      "op": "author.open",
+      "params": {
+        "scope": "storybook"
+      }
+    },
+    {
+      "dli": "2.0.0",
+      "id": "pre-2",
+      "op": "author.open_question",
+      "params": {
+        "id": "q-1",
+        "prompt": "Who keeps the guild ledger?",
+        "workspace": "ws-1"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "rendered": [
+            "  option opt-a \"the guild\""
+          ],
+          "workspace_digest": "jcs:sha256:d48c82d52c4d234acb8b714f60fe7de24c4d7d3f250a57a016747f34010a22e7"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.add_option",
+        "params": {
+          "id": "opt-a",
+          "label": "the guild",
+          "question": "q-1",
+          "workspace": "ws-1"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

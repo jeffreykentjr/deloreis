@@ -1,0 +1,69 @@
+{
+  "fixture": "golden/author-add-rule-v1",
+  "note": "Contract 1.7.0 rule authoring: declare one datalog derivation rule (a typed head :- body clause). The op stages a Decl::Rule, and every fact it derives carries this rule's own provenance (fire_rules multiplies rule.ann into every derivation), defeasible on the rule's own citation like any other claim. Rule shape needs no pre-existing entities — findings here are about the rule's own shape, never entity resolution.",
+  "precondition": [
+    {
+      "dli": "2.0.0",
+      "id": "pre-1",
+      "op": "author.open",
+      "params": {
+        "scope": "storybook"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "findings": [],
+          "rendered": [
+            "rule endorsement proposed session-rule",
+            "  endorsed($x) :- rank($x, gold)"
+          ],
+          "workspace_digest": "jcs:sha256:35d945863913baa0c8b021e5931190db8fc6f32ca364f07671657d2c0134d50e"
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.add_rule",
+        "params": {
+          "body": [
+            {
+              "atom": {
+                "args": [
+                  {
+                    "Var": "x"
+                  },
+                  {
+                    "Sym": "gold"
+                  }
+                ],
+                "pred": "rank"
+              },
+              "negated": false
+            }
+          ],
+          "head": {
+            "args": [
+              {
+                "Var": "x"
+              }
+            ],
+            "pred": "endorsed"
+          },
+          "name": "endorsement",
+          "provenance": {
+            "kind": "proposed",
+            "origin": "session-rule"
+          },
+          "workspace": "ws-1"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

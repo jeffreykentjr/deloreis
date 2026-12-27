@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AuthorStatusResult",
+  "description": "`author.status` result.",
+  "type": "object",
+  "properties": {
+    "diff_rows": {
+      "description": "Structured per-fact diff rows with before/after standing — the\nmachine-readable review surface.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "#/$defs/AuthorDiffRow"
+      }
+    },
+    "findings": {
+      "description": "Every current graded finding over the staged world.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Finding"
+      }
+    },
+    "rendered": {
+      "description": "The rendered workspace state.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "root_hash": {
+      "description": "The lorestore commit the workspace was opened against — pinned at\n`author.open`, advanced by this workspace's own `materialize`, never\nthe moving global head. Absent when no lorestore is attached.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "staged": {
+      "description": "The staged declarations and the structural key that names each one —\nwhat `author.discard` takes to reject a single declaration.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "#/$defs/StagedDecl"
+      }
+    },
+    "workspace_digest": {
+      "description": "The current workspace digest.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "rendered",
+    "findings",
+    "workspace_digest"
+  ],
+  "$defs": {
+    "AuthorDiffRow": {
+      "description": "One structured row in the review diff: a fact-level change with\nbefore/after standing. The consumer renders this for review; accepting is\n`author.materialize`, rejecting is `author.discard` (whole workspace or\nper-declaration via `decl`).",
+      "type": "object",
+      "properties": {
+        "after": {
+          "description": "The after standing — absent for a retracted fact.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AuthorDiffStanding"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "atom": {
+          "description": "The atom this row describes, rendered `pred(a, b)`.",
+          "type": "string"
+        },
+        "before": {
+          "description": "The before standing — absent for a newly-introduced fact.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AuthorDiffStanding"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "introduced": {
+          "description": "Whether the row represents a newly-introduced fact.",
+          "type": "boolean"
+        },
+        "rendered": {
+          "description": "Deterministic rendering for the human review surface.",
+          "type": "string"
+        },
+        "retracted": {
+          "description": "Whether the row represents a retracted fact.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "atom",
+        "introduced",
+        "retracted",
+        "rendered"
+      ]
+    },
+    "AuthorDiffStanding": {
+      "description": "A fact's standing at a point in time: its provenance, grade, and status.",
+      "type": "object",
+      "properties": {
+        "grade": {
+          "description": "The procedure grade.",
+          "$ref": "#/$defs/Grade"
+        },
+        "status": {
+          "description": "The atom's standing: `certain` | `possible` | `dead`.",
+          "type": "string"
+        },
+        "support": {
+          "description": "The support antichain as resolved names: one inner list per monomial\n(an alternative derivation), each literal signed `+name`/`-name` —\ncitations, hypothesis variables, and proposal-bundle variables alike.\nNever filtered: a gated claim must never render as unconditional.",
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "required": [
+        "support",
+        "grade",
+        "status"
+      ]
+    },
+    "Finding": {
+      "description": "A single finding attached to a result: a coded, graded observation with an\noptional machine-applicable repair.",
+      "type": "object",
+      "properties": {
+        "citations": {
+          "description": "Supporting citations.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "code": {
+          "description": "A stable finding code.",
+          "type": "string"
+        },
+        "data": {
+          "description": "Structured details for finding classes that provide them. Consumers can\nuse these fields without parsing [`message`](Finding::message). Omitted\nwhen the finding has no structured payload."
+        },
+        "grade": {
+          "description": "The grade at which the finding is asserted.",
+          "$ref": "#/$defs/Grade"
+        },
+        "message": {
+          "description": "A human-readable message. Serialized with every control, bidi, and\nzero-width character escaped (DL-0061): this message is the LS-5 review\nsurface a reviewer reads, and caller-supplied text (ids, values) is\n`format!`-ed into it — the escape is what stops a newline in a caller id\nfrom forging a second line, exactly as the render channel escapes the\n`.dli` diff (DM-4). See the `serialize_message` function.",
+          "type": "string"
+        },
+        "repair": {
+          "description": "An optional structured repair suggestion."
+        },
+        "severity": {
+          "description": "The severity, which gates materialization.",
+          "$ref": "#/$defs/Severity"
+        }
+      },
+      "required": [
+        "severity",
+        "code",
+        "message",
+        "grade"
+      ]
+    },
+    "Grade": {
+      "description": "How strongly a claim is known, weakest to strongest.\n\nThe derived `Ord` is the semantics: `Asserted < Attested < Tested <\nChecked`. A claim's grade can only rise as evidence accumulates.\n\nThe grade axis measures the *recheckability of the establishing procedure*,\nnot the authority of the speaker (`docs/spec/07-verdicts-and-llm-boundary.md`\n§1). `Asserted` is the strongest word and the weakest evidence: authorial\nfiat grades below a model's opinion because there is nothing to re-run — not\nbecause the author is outranked. Authority lives in the valuation layer; the\nlattice ranks evidence, the ledger ranks authority (charter koan 6).",
+      "oneOf": [
+        {
+          "description": "Grounded in will; there is nothing to re-run — author's word.",
+          "type": "string",
+          "const": "asserted"
+        },
+        {
+          "description": "A stored model judgment: re-posable and contestable, not re-derivable.",
+          "type": "string",
+          "const": "attested"
+        },
+        {
+          "description": "Re-derives statistically — a battery over a committed spec and seed.",
+          "type": "string",
+          "const": "tested"
+        },
+        {
+          "description": "Re-derives exactly — anyone re-runs it and gets the same result.",
+          "type": "string",
+          "const": "checked"
+        }
+      ]
+    },
+    "Severity": {
+      "description": "A finding's severity. Orthogonal to grade (evidence strength): severity gates\n`author.materialize` — an `error` blocks it, a `warn` passes.",
+      "oneOf": [
+        {
+          "description": "Blocks `author.materialize`.",
+          "type": "string",
+          "const": "error"
+        },
+        {
+          "description": "Advisory; does not block materialization.",
+          "type": "string",
+          "const": "warn"
+        }
+      ]
+    },
+    "StagedDecl": {
+      "description": "One staged declaration, named. The row an agent reads to reject a single\ndeclaration without discarding its whole workspace.",
+      "type": "object",
+      "properties": {
+        "key": {
+          "description": "The structural key: `jcs:sha256:<hex>` over the declaration's canonical\nJCS bytes. Pass this key as `decl` to discard one staged declaration.\n\nThe canonical encoding makes the key independent of serializer and\nfield order. A schema change can change the encoded content and thus\nthe key, including when a new field serializes as `null`. Fetch the\nstaged declarations again after upgrading instead of storing keys\nacross contract versions.",
+          "type": "string"
+        },
+        "kind": {
+          "description": "The declaration's kind (`entity`, `fact`, `dialect`, …) — enough to read\nthe list without a formatter.",
+          "type": "string"
+        },
+        "rendered": {
+          "description": "The canonical `.dli` line, when this build links a formatter. Absent on a\nformatter-free build, where [`Self::key`] is the only name a declaration has.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "key",
+        "kind"
+      ]
+    }
+  }
+}

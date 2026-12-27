@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AuthorDiscardParams",
+  "description": "`author.discard` params.",
+  "type": "object",
+  "properties": {
+    "decl": {
+      "description": "The single staged declaration to discard, named by its structural key\nfrom `author.status` or, when a renderer is available, by its rendered\ncanonical line. Omit to discard the whole workspace.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "workspace": {
+      "description": "The workspace id.",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "workspace"
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AuthorRecordDecisionParams",
+  "description": "`author.record_decision` records a baseline ratified (supporting) decision\non the workspace's branch.\n\nA fact citing this decision can read `certain` and participate in canon\nchecks. The caller supplies the exact decision id; recording it again is\nidempotent. A later `author.defeat` can defeat it. The engine records the\nruling but does not decide who is allowed to make one.",
+  "type": "object",
+  "properties": {
+    "decision": {
+      "description": "The decision id to record (caller-supplied, exact-equality matched).",
+      "type": "string"
+    },
+    "provenance": {
+      "description": "Optional provenance for a decision that itself rests on prior decisions:\nits cited ids are integrity-gated (an unresolved citation raises\n`citation.unknown-decision` and bars the record), exactly as a fact's\ncitation is.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Provenance"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "rationale": {
+      "description": "Optional human rationale for the ruling — recorded as review metadata,\nscanned for control characters, never interpreted.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "workspace": {
+      "description": "The authoring workspace whose branch records the decision.",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "workspace",
+    "decision"
+  ],
+  "$defs": {
+    "Provenance": {
+      "description": "Provenance supplied when adding authored material. Internally tagged on\n`kind`; origin tracking is load-bearing for the authoring seam (nothing an agent supplies\nmints authority).",
+      "oneOf": [
+        {
+          "description": "Cited to one or more decisions: `{\"kind\":\"cited\",\"decisions\":[\"D-0104\"]}`.",
+          "type": "object",
+          "properties": {
+            "decisions": {
+              "description": "The cited decision identifiers in the consuming repo's ledger.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "kind": {
+              "type": "string",
+              "const": "cited"
+            },
+            "state": {
+              "description": "The requested standing for the cited claim.",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ProvenanceState"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "decisions"
+          ]
+        },
+        {
+          "description": "Proposed (not yet ratified): `{\"kind\":\"proposed\",\"origin\":\"session-7c9\"}`.",
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "proposed"
+            },
+            "origin": {
+              "description": "The origin token of the proposal (e.g. an agent session id).",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "origin"
+          ]
+        },
+        {
+          "description": "Conditional on a hypothesis: `{\"kind\":\"hypothesis\",\"hyp\":\"coast-runs-north\"}`.",
+          "type": "object",
+          "properties": {
+            "hyp": {
+              "description": "The hypothesis the material is conditioned on.",
+              "type": "string"
+            },
+            "kind": {
+              "type": "string",
+              "const": "hypothesis"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "hyp"
+          ]
+        }
+      ]
+    },
+    "ProvenanceState": {
+      "description": "The stored standing requested for a cited authoring operation.\n\nCited provenance requires this field at the request boundary.",
+      "oneOf": [
+        {
+          "description": "Open to later revision.",
+          "type": "string",
+          "const": "provisional"
+        },
+        {
+          "description": "A settled ruling.",
+          "type": "string",
+          "const": "ratified"
+        }
+      ]
+    }
+  }
+}

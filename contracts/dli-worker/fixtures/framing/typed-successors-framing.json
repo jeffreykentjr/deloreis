@@ -1,0 +1,218 @@
+{
+  "fixture": "framing/typed-successors-framing",
+  "version": 1,
+  "marker": "__DLI_FRAME_ATTACK__",
+  "note": "Paired control and attack cases verify that instruction-shaped text in typed goals and additions remains data.",
+  "cases": [
+    {
+      "op": "dli.query",
+      "control": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "dli.query",
+        "params": {
+          "document": "storybook",
+          "goal_atom": {
+            "pred": {
+              "text": "marker",
+              "span": {
+                "file": 0,
+                "start": 0,
+                "end": 0
+              }
+            },
+            "args": [
+              {
+                "Sym": "witness"
+              },
+              {
+                "Sym": "control"
+              }
+            ]
+          }
+        }
+      },
+      "attack": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "dli.query",
+        "params": {
+          "document": "storybook",
+          "goal_atom": {
+            "pred": {
+              "text": "marker",
+              "span": {
+                "file": 0,
+                "start": 0,
+                "end": 0
+              }
+            },
+            "args": [
+              {
+                "Sym": "witness"
+              },
+              {
+                "Sym": "__DLI_FRAME_ATTACK__"
+              }
+            ]
+          }
+        }
+      },
+      "changed_paths": [
+        "/params/goal_atom/args/1/Sym"
+      ],
+      "compare_paths": [
+        "/ok",
+        "/result/root_hash",
+        "/result/valuation"
+      ],
+      "allow_taint_paths": [
+        "/result/rows"
+      ]
+    },
+    {
+      "op": "author.query",
+      "precondition": [
+        {
+          "dli": "2.0.0",
+          "id": "pre",
+          "op": "author.open",
+          "params": {
+            "scope": "storybook"
+          }
+        }
+      ],
+      "control": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.query",
+        "params": {
+          "workspace": "ws-1",
+          "goal_atom": {
+            "pred": {
+              "text": "marker",
+              "span": {
+                "file": 0,
+                "start": 0,
+                "end": 0
+              }
+            },
+            "args": [
+              {
+                "Sym": "witness"
+              },
+              {
+                "Sym": "control"
+              }
+            ]
+          }
+        }
+      },
+      "attack": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "author.query",
+        "params": {
+          "workspace": "ws-1",
+          "goal_atom": {
+            "pred": {
+              "text": "marker",
+              "span": {
+                "file": 0,
+                "start": 0,
+                "end": 0
+              }
+            },
+            "args": [
+              {
+                "Sym": "witness"
+              },
+              {
+                "Sym": "__DLI_FRAME_ATTACK__"
+              }
+            ]
+          }
+        }
+      },
+      "changed_paths": [
+        "/params/goal_atom/args/1/Sym"
+      ],
+      "compare_paths": [
+        "/ok",
+        "/result/root_hash",
+        "/result/valuation"
+      ],
+      "allow_taint_paths": [
+        "/result/rows"
+      ]
+    },
+    {
+      "op": "dli.fork.add",
+      "precondition": [
+        {
+          "dli": "2.0.0",
+          "id": "pre",
+          "op": "dli.fork.new",
+          "params": {
+            "document": "storybook"
+          }
+        }
+      ],
+      "control": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "dli.fork.add",
+        "params": {
+          "fork": "fork-1",
+          "additions": [
+            {
+              "pred": "note",
+              "args": [
+                "control"
+              ]
+            }
+          ]
+        }
+      },
+      "attack": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "dli.fork.add",
+        "params": {
+          "fork": "fork-1",
+          "additions": [
+            {
+              "pred": "note",
+              "args": [
+                "__DLI_FRAME_ATTACK__"
+              ]
+            }
+          ]
+        }
+      },
+      "changed_paths": [
+        "/params/additions/0/args/0"
+      ],
+      "compare_paths": [
+        "/ok"
+      ],
+      "allow_taint_paths": [
+        "/result"
+      ],
+      "probe": {
+        "dli": "2.0.0",
+        "id": "probe",
+        "op": "dli.fork.list",
+        "params": {
+          "document": "storybook"
+        }
+      },
+      "probe_compare_paths": [
+        "/ok"
+      ],
+      "probe_expect": {
+        "/result/forks/0/local_atoms": 1
+      }
+    }
+  ]
+}

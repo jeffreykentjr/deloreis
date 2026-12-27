@@ -1,0 +1,100 @@
+{
+  "fixture": "golden/check-proof-cycle-v1",
+  "steps": [
+    {
+      "expect": {
+        "dli": "2.0.0",
+        "id": "1",
+        "ok": true,
+        "result": {
+          "report": {
+            "checks": true,
+            "expectation_met": true,
+            "expected": "holds",
+            "findings": [],
+            "grade": "checked",
+            "practice": {
+              "span": {
+                "end": 497,
+                "file": 0,
+                "start": 490
+              },
+              "text": "warding-vows"
+            },
+            "proof": {
+              "span": {
+                "end": 497,
+                "file": 0,
+                "start": 490
+              },
+              "text": "e01-s04"
+            },
+            "speaker": "arden",
+            "steps": [
+              {
+                "form": "premise",
+                "grade": "checked",
+                "label": "p1",
+                "note": "available in the pool",
+                "ok": true
+              },
+              {
+                "form": "premise",
+                "grade": "checked",
+                "label": "p2",
+                "note": "tide is slack",
+                "ok": true
+              },
+              {
+                "form": "premise",
+                "grade": "checked",
+                "label": "p3",
+                "note": "draws 1 debt",
+                "ok": true
+              },
+              {
+                "form": "instantiate",
+                "grade": "checked",
+                "label": "s1",
+                "note": "instantiate ward-form",
+                "ok": true
+              },
+              {
+                "form": "chain",
+                "grade": "checked",
+                "label": "s2",
+                "note": "chain by give-and-take",
+                "ok": true
+              },
+              {
+                "form": "spend",
+                "grade": "checked",
+                "label": "p3",
+                "note": "spend p3",
+                "ok": true
+              },
+              {
+                "form": "close",
+                "grade": "checked",
+                "label": "close",
+                "note": "bound(ward, door)",
+                "ok": true
+              }
+            ],
+            "verdict": "holds"
+          }
+        }
+      },
+      "send": {
+        "dli": "2.0.0",
+        "id": "1",
+        "op": "dli.check-proof",
+        "params": {
+          "document": "warding-vows",
+          "proof": "e01-s04"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

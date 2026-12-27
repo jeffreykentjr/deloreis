@@ -1,0 +1,233 @@
+{
+  "commit": {
+    "schema_version": 5,
+    "authority": null,
+    "parent": "sha256:d2e7f131e4e44e732ba57ef950a741dad7a3003fce35418da35790152773e8d7",
+    "facts": [
+      "sha256:b9a84fa33c3d2772f2dfb6825e7472f330bef820c3b50f5c10ca24c356a8196c",
+      "sha256:5bba03ad60d9eaee8fe5e49e4c173a842ab5fdb495ee476120621a7e63dd2e3e",
+      "sha256:213de1ee9691273d5e0b57d9071333eecd521d9ee23b74ffc9fbdf8fcfa85e2a",
+      "sha256:eb527ecf561338a02a388d7d9cd1b09cd264f2ca0fb1f302a149bf59b8ae07a7",
+      "sha256:30a5224969f44fbb1c0f1800c6e00b89da295d938c3d735231b7fc415414eb2d",
+      "sha256:f869ed0be9e5c28d90097303b71cc67579fc798409770fdd4d0880e0ff89b98d",
+      "sha256:3084cd1a1439af0e17c4733d1165ff0a4a268c15a57bd3e39af6174efe5d2f08"
+    ],
+    "lineage": [],
+    "evidence": [],
+    "interner": [
+      "d-1"
+    ],
+    "decisions": [
+      "d-1"
+    ],
+    "pack_name": "warding-vows"
+  },
+  "facts": [
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:355d0d43023e38002a9dd33d0b73e1b4acc841c6705b1d63f741acf38844cf7b",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Use",
+          "chronology"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "use",
+        "name": "chronology",
+        "body": [
+          "{\"Use\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"target\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"chronology\"}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Use\":{\"span\":{\"end\":34,\"file\":0,\"start\":20},\"target\":{\"span\":{\"end\":34,\"file\":0,\"start\":24},\"text\":\"chronology\"}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:f3d4cdb7cb962ab991d9141f8ab07fd1b01ad6df66e3273dc736e9cdd54b3da5",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Ratify",
+          "d-1"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "ratify",
+        "name": "d-1",
+        "body": [
+          "{\"Ratify\":{\"decision\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-1\"}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Ratify\":{\"decision\":{\"span\":{\"end\":46,\"file\":0,\"start\":43},\"text\":\"d-1\"}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:534ac023094fcbb09617516eef987d1ef01eb64b2946abf26f04f7fe77ed939f",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Cycle",
+          "tide"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "cycle",
+        "name": "tide",
+        "body": [
+          "{\"Cycle\":{\"modulus\":4,\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"tide\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"d-1\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]},\"spokes\":[{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"ebb\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"slack\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"flood\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"high\"}]}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Cycle\":{\"modulus\":4,\"name\":{\"span\":{\"end\":58,\"file\":0,\"start\":54},\"text\":\"tide\"},\"provenance\":{\"citations\":[{\"id\":{\"span\":{\"end\":103,\"file\":0,\"start\":100},\"text\":\"d-1\"}}],\"condition\":null,\"marker\":\"Decided\",\"span\":{\"end\":99,\"file\":0,\"start\":92},\"tags\":[]},\"spokes\":[{\"span\":{\"end\":67,\"file\":0,\"start\":64},\"text\":\"ebb\"},{\"span\":{\"end\":75,\"file\":0,\"start\":70},\"text\":\"slack\"},{\"span\":{\"end\":83,\"file\":0,\"start\":78},\"text\":\"flood\"},{\"span\":{\"end\":90,\"file\":0,\"start\":86},\"text\":\"high\"}]}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:8cced3a7eb037e4be350eed70f06296a8cbffe0b23abd5507617c91f41a2b03a",
+      "atom": {
+        "pred": "warded",
+        "args": [
+          "arden"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+0"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:59404ba25add943fa128aa62c1c5961011aa1d2e1fe9d518381295c315b4a422",
+      "atom": {
+        "pred": "phase",
+        "args": [
+          "tide",
+          "slack"
+        ]
+      },
+      "support": {
+        "monomials": [
+          [
+            "+0"
+          ]
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "provenance": {
+        "marker": "Decided"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:d6324ec11922e6ba5c13d91bb48f35629a2ff3e6e02c45d17270153d3ed9c729",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Practice",
+          "warding-vows"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "practice",
+        "name": "warding-vows",
+        "body": [
+          "{\"Practice\":{\"body\":{\"clauses\":[{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"kind ground = door | field | ore\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"resource debt : linear conserved\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"rule ward-form(ground, fibre)\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"rule give-and-take\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"error fizzle refines L2 premise-not-available where absent\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"error rebound refines L2 premise-not-available where contradicted\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"cost material\"}],\"def\":{\"conditions\":[],\"costs\":[{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"material\"}],\"cycles_in_scope\":[],\"effects\":[],\"errors\":[{\"class\":\"L2\",\"discriminant\":\"premise-not-available where absent\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"fizzle\"},\"on_resource\":null,\"over_cycles\":[],\"refines_token\":\"L2\",\"signal\":null,\"span\":{\"end\":0,\"file\":0,\"start\":0}},{\"class\":\"L2\",\"discriminant\":\"premise-not-available where contradicted\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"rebound\"},\"on_resource\":null,\"over_cycles\":[],\"refines_token\":\"L2\",\"signal\":null,\"span\":{\"end\":0,\"file\":0,\"start\":0}}],\"marker\":\"Proposed\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"warding-vows\"},\"resources\":[{\"arg\":null,\"cap\":null,\"direction\":\"decays\",\"kind\":{\"Linear\":{\"conserved\":true}},\"law_text\":\"linear conserved\",\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"debt\"},\"order\":[],\"span\":{\"end\":0,\"file\":0,\"start\":0}}],\"roles\":[],\"rules\":[{\"args\":[{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"ground\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"fibre\"}],\"form\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"ward-form\"},\"requires\":null,\"span\":{\"end\":0,\"file\":0,\"start\":0}},{\"args\":[],\"form\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"give-and-take\"},\"requires\":null,\"span\":{\"end\":0,\"file\":0,\"start\":0}}],\"sorts\":[{\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"ground\"},\"source\":null,\"span\":{\"end\":0,\"file\":0,\"start\":0},\"variants\":[{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"door\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"field\"},{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"ore\"}]}],\"span\":{\"end\":0,\"file\":0,\"start\":0},\"uses\":[]}},\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"warding-vows\"},\"provenance\":{\"citations\":[],\"condition\":null,\"marker\":\"Proposed\",\"span\":{\"end\":0,\"file\":0,\"start\":0},\"tags\":[]}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Practice\":{\"body\":{\"clauses\":[{\"span\":{\"end\":244,\"file\":0,\"start\":212},\"text\":\"kind ground = door | field | ore\"},{\"span\":{\"end\":279,\"file\":0,\"start\":247},\"text\":\"resource debt : linear conserved\"},{\"span\":{\"end\":311,\"file\":0,\"start\":282},\"text\":\"rule ward-form(ground, fibre)\"},{\"span\":{\"end\":332,\"file\":0,\"start\":314},\"text\":\"rule give-and-take\"},{\"span\":{\"end\":394,\"file\":0,\"start\":335},\"text\":\"error fizzle refines L2 premise-not-available where absent\"},{\"span\":{\"end\":462,\"file\":0,\"start\":397},\"text\":\"error rebound refines L2 premise-not-available where contradicted\"},{\"span\":{\"end\":478,\"file\":0,\"start\":465},\"text\":\"cost material\"}],\"def\":{\"conditions\":[],\"costs\":[{\"span\":{\"end\":478,\"file\":0,\"start\":465},\"text\":\"material\"}],\"cycles_in_scope\":[],\"effects\":[],\"errors\":[{\"class\":\"L2\",\"discriminant\":\"premise-not-available where absent\",\"name\":{\"span\":{\"end\":394,\"file\":0,\"start\":335},\"text\":\"fizzle\"},\"on_resource\":null,\"over_cycles\":[],\"refines_token\":\"L2\",\"signal\":null,\"span\":{\"end\":394,\"file\":0,\"start\":335}},{\"class\":\"L2\",\"discriminant\":\"premise-not-available where contradicted\",\"name\":{\"span\":{\"end\":462,\"file\":0,\"start\":397},\"text\":\"rebound\"},\"on_resource\":null,\"over_cycles\":[],\"refines_token\":\"L2\",\"signal\":null,\"span\":{\"end\":462,\"file\":0,\"start\":397}}],\"marker\":\"Proposed\",\"name\":{\"span\":{\"end\":197,\"file\":0,\"start\":185},\"text\":\"warding-vows\"},\"resources\":[{\"arg\":null,\"cap\":null,\"direction\":\"decays\",\"kind\":{\"Linear\":{\"conserved\":true}},\"law_text\":\"linear conserved\",\"name\":{\"span\":{\"end\":279,\"file\":0,\"start\":247},\"text\":\"debt\"},\"order\":[],\"span\":{\"end\":279,\"file\":0,\"start\":247}}],\"roles\":[],\"rules\":[{\"args\":[{\"span\":{\"end\":311,\"file\":0,\"start\":282},\"text\":\"ground\"},{\"span\":{\"end\":311,\"file\":0,\"start\":282},\"text\":\"fibre\"}],\"form\":{\"span\":{\"end\":311,\"file\":0,\"start\":282},\"text\":\"ward-form\"},\"requires\":null,\"span\":{\"end\":311,\"file\":0,\"start\":282}},{\"args\":[],\"form\":{\"span\":{\"end\":332,\"file\":0,\"start\":314},\"text\":\"give-and-take\"},\"requires\":null,\"span\":{\"end\":332,\"file\":0,\"start\":314}}],\"sorts\":[{\"name\":{\"span\":{\"end\":244,\"file\":0,\"start\":212},\"text\":\"ground\"},\"source\":null,\"span\":{\"end\":244,\"file\":0,\"start\":212},\"variants\":[{\"span\":{\"end\":244,\"file\":0,\"start\":212},\"text\":\"door\"},{\"span\":{\"end\":244,\"file\":0,\"start\":212},\"text\":\"field\"},{\"span\":{\"end\":244,\"file\":0,\"start\":212},\"text\":\"ore\"}]}],\"span\":{\"end\":197,\"file\":0,\"start\":185},\"uses\":[]}},\"name\":{\"span\":{\"end\":197,\"file\":0,\"start\":185},\"text\":\"warding-vows\"},\"provenance\":{\"citations\":[],\"condition\":null,\"marker\":\"Proposed\",\"span\":{\"end\":207,\"file\":0,\"start\":199},\"tags\":[]}}}"
+      }
+    },
+    {
+      "schema_version": 5,
+      "authority": null,
+      "claim_id": "sha256:6dbcfd17a642c3c08e44086f15f083ba6156cc507171a1c8272e092d9c583b99",
+      "atom": {
+        "pred": "__decl",
+        "args": [
+          "Proof",
+          "e01-s04"
+        ]
+      },
+      "support": {
+        "monomials": [
+          []
+        ]
+      },
+      "defeaters": {
+        "monomials": []
+      },
+      "grade": "asserted",
+      "expert_body": {
+        "kind": "proof",
+        "name": "e01-s04",
+        "body": [
+          "{\"Proof\":{\"body\":{\"items\":[{\"clause\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"premise p1 warded(arden) cited d-1 cue \\\"line 112\\\"\"},\"op\":{\"premise\":{\"atom\":\"warded(arden)\",\"atom_expr\":{\"args\":[{\"Sym\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"arden\"}}],\"pred\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"warded\"}},\"label\":\"p1\",\"mods\":[\"cited\",\"d-1\",\"cue\",\"line 112\"]}}},{\"clause\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"premise p2 phase(tide, slack) from-scene cue \\\"line 118\\\"\"},\"op\":{\"premise\":{\"atom\":\"phase(tide, slack)\",\"atom_expr\":{\"args\":[{\"Sym\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"tide\"}},{\"Sym\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"slack\"}}],\"pred\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"phase\"}},\"label\":\"p2\",\"mods\":[\"from-scene\",\"cue\",\"line 118\"]}}},{\"clause\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"premise p3 debt(1) drawn-against p1\"},\"op\":{\"premise\":{\"atom\":\"debt(1)\",\"atom_expr\":{\"args\":[{\"Int\":1}],\"pred\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"debt\"}},\"label\":\"p3\",\"mods\":[\"drawn-against\",\"p1\"]}}},{\"clause\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"step s1 instantiate ward-form with ground = door, fibre = withy\"},\"op\":{\"step\":{\"instantiate\":{\"bindings\":[{\"name\":\"ground\",\"value\":\"door\"},{\"name\":\"fibre\",\"value\":\"withy\"}],\"form\":\"ward-form\",\"label\":\"s1\"}}}},{\"clause\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"step s2 chain from p1, s1 by give-and-take conclusion bound(ward, door)\"},\"op\":{\"step\":{\"chain\":{\"conclusion\":\"bound(ward, door)\",\"joins\":[\"p1\",\"s1\"],\"label\":\"s2\",\"law\":\"give-and-take\"}}}},{\"clause\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"spend p3\"},\"op\":{\"resource\":{\"keyword\":\"spend\",\"label\":\"p3\"}}},{\"clause\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"close bound(ward, door) expect holds\"},\"op\":{\"close\":{\"atom\":\"bound(ward, door)\",\"verdict\":\"holds\"}}}]},\"head\":[\"speaker\",\"arden\",\"in\",\"warding-vows\"],\"name\":{\"span\":{\"end\":0,\"file\":0,\"start\":0},\"text\":\"e01-s04\"}}}"
+        ]
+      },
+      "provenance": {
+        "located_body": "{\"Proof\":{\"body\":{\"items\":[{\"clause\":{\"span\":{\"end\":592,\"file\":0,\"start\":534},\"text\":\"premise p1 warded(arden) cited d-1 cue \\\"line 112\\\"\"},\"op\":{\"premise\":{\"atom\":\"warded(arden)\",\"atom_expr\":{\"args\":[{\"Sym\":{\"span\":{\"end\":12,\"file\":0,\"start\":7},\"text\":\"arden\"}}],\"pred\":{\"span\":{\"end\":6,\"file\":0,\"start\":0},\"text\":\"warded\"}},\"label\":\"p1\",\"mods\":[\"cited\",\"d-1\",\"cue\",\"line 112\"]}}},{\"clause\":{\"span\":{\"end\":653,\"file\":0,\"start\":595},\"text\":\"premise p2 phase(tide, slack) from-scene cue \\\"line 118\\\"\"},\"op\":{\"premise\":{\"atom\":\"phase(tide, slack)\",\"atom_expr\":{\"args\":[{\"Sym\":{\"span\":{\"end\":10,\"file\":0,\"start\":6},\"text\":\"tide\"}},{\"Sym\":{\"span\":{\"end\":17,\"file\":0,\"start\":12},\"text\":\"slack\"}}],\"pred\":{\"span\":{\"end\":5,\"file\":0,\"start\":0},\"text\":\"phase\"}},\"label\":\"p2\",\"mods\":[\"from-scene\",\"cue\",\"line 118\"]}}},{\"clause\":{\"span\":{\"end\":705,\"file\":0,\"start\":656},\"text\":\"premise p3 debt(1) drawn-against p1\"},\"op\":{\"premise\":{\"atom\":\"debt(1)\",\"atom_expr\":{\"args\":[{\"Int\":1}],\"pred\":{\"span\":{\"end\":4,\"file\":0,\"start\":0},\"text\":\"debt\"}},\"label\":\"p3\",\"mods\":[\"drawn-against\",\"p1\"]}}},{\"clause\":{\"span\":{\"end\":776,\"file\":0,\"start\":708},\"text\":\"step s1 instantiate ward-form with ground = door, fibre = withy\"},\"op\":{\"step\":{\"instantiate\":{\"bindings\":[{\"name\":\"ground\",\"value\":\"door\"},{\"name\":\"fibre\",\"value\":\"withy\"}],\"form\":\"ward-form\",\"label\":\"s1\"}}}},{\"clause\":{\"span\":{\"end\":854,\"file\":0,\"start\":779},\"text\":\"step s2 chain from p1, s1 by give-and-take conclusion bound(ward, door)\"},\"op\":{\"step\":{\"chain\":{\"conclusion\":\"bound(ward, door)\",\"joins\":[\"p1\",\"s1\"],\"label\":\"s2\",\"law\":\"give-and-take\"}}}},{\"clause\":{\"span\":{\"end\":867,\"file\":0,\"start\":857},\"text\":\"spend p3\"},\"op\":{\"resource\":{\"keyword\":\"spend\",\"label\":\"p3\"}}},{\"clause\":{\"span\":{\"end\":909,\"file\":0,\"start\":870},\"text\":\"close bound(ward, door) expect holds\"},\"op\":{\"close\":{\"atom\":\"bound(ward, door)\",\"verdict\":\"holds\"}}}]},\"head\":[\"speaker\",\"arden\",\"in\",\"warding-vows\"],\"name\":{\"span\":{\"end\":497,\"file\":0,\"start\":490},\"text\":\"e01-s04\"}}}"
+      }
+    }
+  ]
+}
