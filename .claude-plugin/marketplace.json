@@ -1,0 +1,22 @@
+{
+  "name": "deloreis",
+  "description": "Keep a novel or game world consistent with De Lore Is.",
+  "owner": {
+    "name": "Jeffrey Kent",
+    "url": "https://jeffreykent.dev/software/deloreis/"
+  },
+  "plugins": [
+    {
+      "name": "deloreis",
+      "source": "./skills",
+      "description": "Keep a novel or game world consistent with De Lore Is.",
+      "homepage": "https://jeffreykent.dev/software/deloreis/",
+      "repository": "https://github.com/jeffreykentjr/deloreis",
+      "license": "MIT",
+      "category": "writing",
+      "skills": [
+        "./deloreis"
+      ]
+    }
+  ]
+}
