@@ -75,7 +75,20 @@ Linux archives are available on the [releases page](https://github.com/jeffreyke
 
 ## Use with a writing assistant
 
-Install the agent skill:
+Install the agent skill. In Claude Code:
+
+```sh
+claude plugin install deloreis --marketplace jeffreykentjr/deloreis
+```
+
+In Codex:
+
+```sh
+codex plugin marketplace add jeffreykentjr/deloreis
+codex plugin add deloreis@deloreis
+```
+
+In any other agent:
 
 ```sh
 npx skills add jeffreykentjr/deloreis --skill deloreis
